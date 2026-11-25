@@ -223,15 +223,13 @@ It's hard to enumerate all the ways you can make a mistake, but we'll give a cou
 
 Some examples in this chapter will result in an error from `quarto render`---we've highlighted these examples with a red border, like this:
 
-``` {.yaml .error filename="render_error.qmd"}
----
-title: Bad YAML : (
----
+``` {.yaml .error filename="bad-yaml.qmd"}
+{{< include _examples/mastering-options/errors/bad-yaml.qmd >}}
 ```
 
 ::: callout-note 
 
-The error messages shown in the text are current as of Quarto 1.6.
+The error messages shown in the text are current as of Quarto {{< var error-messages-version >}}.
 
 :::
 
@@ -249,25 +247,14 @@ The YAML remains valid, it just won't be interpreted in the way you intended.
 
 For example, if you forget the space after a colon when setting an option like `code-fold`:
 
-``` {.yaml .error filename="document.qmd"}
----
-title: "Untitled"
-format:
-  html:
-    code-fold:true
----
+``` {.yaml .error filename="code-fold-no-space.qmd"}
+{{< include _examples/mastering-options/errors/code-fold-no-space.qmd >}}
 ```
 
 Then you don't get a `YAMLException` but instead a validation error:
 
-``` default
-Validation of YAML front matter failed.
-(line 5, columns 5--18) Field "html" has value code-fold:true, which must instead be an object
-
-✖ The value code-fold:true is a string.
-ℹ The error happened in location format:html.
-ℹ In YAML, key-value pairs in objects must be separated by a space.
-ℹ Did you mean code-fold: true instead?
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/code-fold-no-space.out.txt >}}
 ```
 
 The YAML has been parsed, but with the missing space `code-fold:true` was interpreted as a string not a mapping.
@@ -280,24 +267,14 @@ Generally, if you get a validation error, first check your syntax carefully.
 There are some instances where when you use the wrong name for an option you'll get an error.
 For example, if you pluralize the `lightbox` option `loop`:
 
-``` {.yaml .error filename="document.qmd"}
-title: "Presentation"
-format: html
-lightbox: 
-  loops: true 
+``` {.yaml .error filename="lightbox-loops.qmd"}
+{{< include _examples/mastering-options/errors/lightbox-loops.qmd >}}
 ```
 
 You'll get a YAML validation error that catches and reports the problem:
 
-``` default
-ERROR: Validation of YAML front matter failed.
-ERROR: In file long-string.qmd
-(line 5, columns 3--8) property name loops is invalid
-4: lightbox: 
-5:   loops: true 
-    ~~~~~~
-ℹ The error happened in location lightbox:loops.
-ℹ Did you mean loop?
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/lightbox-loops.out.txt >}}
 ```
 
 Options where Quarto only allows a certain set of property names are known as **closed schemas**, e.g., the `lightbox` option has a closed schema.
@@ -343,25 +320,14 @@ Checking the type of value you've passed is something Quarto is good at, assumin
 
 For example, consider trying to add a table of contents like this:
 
-``` {.yaml .error filename="document.qmd"}
----
-title: My document
-toc: yes
----
+``` {.yaml .error filename="toc-yes.qmd"}
+{{< include _examples/mastering-options/errors/toc-yes.qmd >}}
 ```
 
 Upon render, Quarto returns the error:
 
-``` default
-ERROR: Validation of YAML front matter failed.
-ERROR: (line 3, columns 6--8) Field "toc" has value yes, which must instead be `true` or `false`
-
-✖ The value yes is a string.
-ℹ The error happened in location toc.
-ℹ Quarto uses YAML 1.2, which interprets booleans strictly.
-ℹ Try using true instead.
-
-ERROR: Render failed due to invalid YAML
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/toc-yes.out.txt >}}
 ```
 
 This is a really useful message---it tells you the YAML front matter validation failed; it tells you where the problem is, `(line 3, columns 6--8) Field "toc"`; and it tells you what the problem was, Quarto expected a boolean, but got a string.
@@ -370,25 +336,14 @@ It even suggests a solution `try using true instead`.
 Not all validation error messages are as illuminating.
 For example, consider trying to add an "Other Link" like this:
 
-``` {.yaml .error filename="document.qmd"}
----
-title: "Untitled"
-format:
-  html:
-    other-links: http://quarto.org
----
+``` {.yaml .error filename="other-links-string.qmd"}
+{{< include _examples/mastering-options/errors/other-links-string.qmd >}}
 ```
 
 The validation error returned is:
 
-``` default
-ERROR: Validation of YAML front matter failed.
-ERROR: In file type-errors.qmd
-(line 5, columns 18--34) Field "other-links" has value http://quarto.org, which must instead be 'false'
-4:   html:
-5:     other-links: http://quarto.org
-                   ~~~~~~~~~~~~~~~~~
-6: ---
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/other-links-string.out.txt >}}
 ```
 
 It's clear where the error is (`(line 5, columns 18--34) Field "other-links"`), and that the wrong type of value has been encountered.
