@@ -4,7 +4,7 @@ tbl-colwidths: [20, 80]
 
 # Websites {#sec-websites}
 
-Quarto websites are a special type of Quarto project for building...well, websites.
+Quarto websites are a special type of Quarto project (@sec-projects) for building...well, websites.
 By adding a single configuration file, you can turn any collection of Quarto documents into a website.
 Quarto websites are a great way to showcase your work, build documentation, or share your learning progress.
 
@@ -81,7 +81,7 @@ This could be a local webserver like the one used for `quarto preview`, or a rem
 You can turn any folder into a Quarto website by adding `_quarto.yml`, but if you are starting from scratch you can make use of the `quarto create` command.
 On the terminal, run:
 
-```{.bash}
+```{.bash filename="Terminal"}
 quarto create project website
 ```
 
@@ -100,10 +100,14 @@ There are a couple of differences to be aware of:
 -   Since your page may contain some elements that depend on other pages (e.g. navigation items), you may see other pages being rendered to generate your preview.
 
 -   Some changes to `_quarto.yml` won't propagate to an already running `preview` session.
-    For instance, when you add items to navigation, you may need to stop the current preview, and restart another preview to see the changes you've made.
+    For instance, when you add items to navigation, you may need to stop the current preview (@sec-quarto-cli), and restart another preview to see the changes you've made .
 
 It's also important to use `quarto preview` (either via the Render/Preview button in your IDE or on the command line) rather than opening a generated `.html` file directly in your browser.
 A file opened directly in your browser will use the `file://` protocol, rather than the `http://` protocol, and some features of Quarto websites may not work, i.e. search.
+
+::: todo
+[CVW] Add a back-reference to the `html.qmd` section on previewing versus opening the `.html` file directly. Do this once the `html` branch is merged.
+:::
 
 ## Website Structure {#sec-website-structure}
 
@@ -121,15 +125,15 @@ The project root is `my-website/`: the top-level directory, defined by the prese
 To the right of each file, you'll see the URL at which the file will be available.
 
 ::: {#fig-website-dir}
-```{.dir-str}
+```{.dir-str .code-overflow-wrap}
 my-website/  
 ├── _quarto.yml
 ├── index.qmd             { base }
-├── about.qmd             { base }/about.html         
-├── reports/                       
-|    ├── index.qmd        { base }/reports            
-|    └── last-month.qmd   { base }/reports/last-month.html                        
-└── data/                         
+├── about.qmd             { base }/about.html     
+├── reports/                 
+|    ├── index.qmd        { base }/reports 
+|    └── last-month.qmd   { base }/reports/last-month.html 
+└── data/                
     └── sales.csv         { base }/data/sales.csv   
 ```
 
@@ -156,9 +160,9 @@ It either needs to be referenced in a way Quarto will detect, e.g., linked to fr
 Later in this section you'll learn two ways to disrupt this direct correspondence between project paths and URL paths.
 You'll see how to:
 
--   Exclude or ignore project files, so they aren't part of the website.
+-   Provide alias URLs, so that visitors are redirected from a URL to a document at a different path (@sec-websites-aliases).
 
--   Provide alias URLs, so that visitors are redirected from a URL to a document at a different path.
+-   Exclude or ignore project files, so they aren't part of the website (@sec-websites-exclude).
 
 ### Links {#sec-websites-links}
 
@@ -181,7 +185,8 @@ You'll learn how to add navigation links, another key kind of link, in @sec-webs
 
 #### Linking to pages
 
-You create a link using the usual markdown syntax, but you can refer to other Quarto documents in your website project.
+You create a link using the usual markdown syntax.
+Websites have the additional feature that you can link to other Quarto documents in your website project.
 For example, from `index.qmd` you might link to the page `about.qmd`:
 
 ``` {.markdown filename="index.qmd"}
@@ -258,27 +263,27 @@ For example, to an image:
 ````
 
 You might recognize that this is very similar to adding a cross-reference,
-except we didn't start the identifier with one of the [recognized cross-reference prefixes](https://quarto.org/docs/authoring/cross-references.html#reserved-prefixes).
+except we didn't start the identifier with one of the recognized cross-reference prefixes (@tbl-crossref-prefixes).
 
 #### External Links
 
 To link to external websites, use the full URL, including the `.html` extension and fragment if applicable:
 
-```{.markdown}
-[Quarto website links](https://quarto.org/docs/websites/#linking)
+```{.markdown .code-overflow-wrap}
+[Quarto website links](https://quarto.org/docs/websites/index.html#linking)
 ```
 
 You can add the class `.external` to give a visual indication that a link will leave your site:
 
-```{.markdown}
-[Quarto website links](https://quarto.org/docs/websites/#linking){.external}
+```{.markdown .code-overflow-wrap}
+[Quarto website links](https://quarto.org/docs/websites/index.html#linking){.external}
 ```
 
 You can additionally supply other attributes to include in the link in the curly braces.
 For example you might add `target="_blank"` to open the link in a new tab or window:
 
-```{.markdown}
-[Quarto website links](https://quarto.org/docs/websites/#linking){.external target="_blank"}
+```{.markdown .code-overflow-wrap}
+[Quarto website links](https://quarto.org/docs/websites/index.html#linking){.external target="_blank"}
 ```
 
 You can learn more about [external links in the Quarto documentation](https://quarto.org/docs/output-formats/html-basics.html#external-links).
@@ -294,9 +299,9 @@ To link to a cross-reference on another page, you could use a link:
 Recall from the [histogram of the data](explore.qmd#fig-dist)...
 ```
 
-If you must have across page cross-references, consider using a `book` project instead.
+If you must have across page cross-references, consider using a `book` project instead (@sec-books).
 
-### Aliases
+### Aliases {#sec-websites-aliases}
 
 Aliases are alternative URLs that point to the same page.
 Typically, you use aliases when you move content so that is it still available from an old URL.
@@ -311,7 +316,7 @@ aliases:
 ---
 ```
 
-### Excluding content from your website
+### Excluding content from your website {#sec-websites-exclude}
 
 The easiest way to exclude a file from your website is to name it with an underscore, or place it in a folder that starts with an `_`.
 For instance, if you are keeping a list of to do in `todo.md` you don't want them rendered as part of your website, you could put them in a `_notes/` folder:
@@ -351,7 +356,7 @@ When you reference a file in your content (like including an image or linking to
 But, if Quarto fails to detect your file, or you want to include a file you don't reference can explicitly include files using the `resources` project option.
 For example, you could include all Excel (`.xlsx`):
 
-``` yaml
+``` {.yaml filename="_quarto.yml"}
 project:
   type: website
   resources: 
@@ -1081,7 +1086,7 @@ CSS rules consist of a selector that identifies which elements the rule applies 
 
 As an example, this rule applies to first level headings (`h1`) and sets the font color (`color`) to purple (`#d0a8d8`):
 
-```{.css}
+```{.css filename="styles.css"}
 h1 {
   color: #d0a8d8;
 }
@@ -1101,7 +1106,7 @@ As another example, a CSS selector can be based on an elements class.
 The website title in the navbar has the class `.navbar-title`, 
 so a CSS rule could change the font of this title:
 
-```{.css}
+```{.css filename="styles.css"}
 .navbar-title {
   font-family: Chango;
 }
@@ -1110,7 +1115,7 @@ so a CSS rule could change the font of this title:
 If you've already used the same font in `_brand.yml`, this is enough.
 Otherwise, you'll also need to include CSS to import the font:
 
-```{.css}
+```{.css filename="styles.css"}
 @import url('https://fonts.googleapis.com/css2?family=Chango&display=swap');
 
 .navbar-title {
@@ -1298,8 +1303,14 @@ To make a link look like a button, use the usual syntax, but add the classes pre
 
 When rendered, you'll get a link that looks like a button:
 
+::: {.content-visible when-format="html"}
 ::: {.border .p-2}
 [See Source](http://github.com){.btn .btn-primary}
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+![](images/websites-bootstrap-button.png){fig-alt="A blue button with white text that reads See Source, inside a light gray border."}
 :::
 
 You'll need to pay attention to the kind of object Bootstrap classes apply to and match to the appropriate Quarto syntax.
@@ -1464,7 +1475,7 @@ The listing is added to the `blog.qmd` page, by adding a `listing` option to the
 The listing will contain any Quarto documents found in `posts/`, or any subfolder. 
 The information to populate the listing items comes directly from the document metadata.
 
-```{.yaml filename="posts/first-post.qmd"}
+```{.yaml .code-overflow-wrap filename="posts/first-post.qmd"}
 {{< include _examples/websites/listings/posts/first-post.qmd >}}
 ```
 
@@ -1476,7 +1487,7 @@ To use a YAML file to populate a listing, provide the path to the YAML file to `
 
 Your YAML file should then contain an array of items:
 
-```{.yaml filename="publications.yml"}
+```{.yaml .code-overflow-wrap filename="publications.yml"}
 {{< include _examples/websites/listings/publications.yml >}}
 ```
 
@@ -1517,7 +1528,7 @@ Metadata that will make a site easier to find and share
 
 An example of a social card built from @lst-website-metadata is shown in @fig-social-card.
 
-![An example social card populated by website metadata: `title`, `description`, `image` and `image-alt`.](images/website-social-card.png){#fig-social-card fig-alt="A screenshot of a social card, showing a large image of a cell filling the top of the card, with the text Drake Lab, and description 'A computational biology lab at Evergreen University led by Soraya Drake' below it."}
+![An example of how a social card populated by website metadata (`site-url`, `title`, `description` and `image`) might look. The exact layout varies by platform.](images/website-social-card.png){#fig-social-card fig-alt="A screenshot of a social card, showing a large image of a cell filling the top of the card, with the text Drake Lab, and description 'A computational biology lab at Evergreen University led by Soraya Drake' below it."}
 
 
 ::: {.callout-tip}
@@ -1534,7 +1545,7 @@ Quarto will prefer the document metadata, but fall back to website metadata if d
 You saw how to use `quarto publish` to publish a single document in @sec-sharing.
 To publish a website using `quarto publish` simply run Quarto publish from the project root:
 
-```{.bash}
+```{.bash filename="Terminal"}
 quarto publish
 ```
 
@@ -1546,7 +1557,7 @@ We've separated out the "render" and "publish" step, but both steps happen when 
 After publishing, you'll find a `_publish.yml` file in your website project which records the details of where you published.
 If you publish again, you'll be asked if you want to publish an update to the destinations recorded in this file, or to a new destination.
 
-The `publish` command is primary just moving `_site/` to the right place on your provider. 
+The `publish` command is primarily just moving `_site/` to the right place on your provider. 
 
 ![The `quarto publish` process for a website. The website project is rendered locally, then the rendered site, `site/` (or `docs/`), is uploaded to the website host.](images/website-publish.jpg){#fig-website-publish fig-alt="A diagram of the publishing process. An arrow labeled 'render' points from a folder called `website/` that contains two files (`index.qmd` and `_quarto.yml`) to a folder called `_site/` containing the file `index.html` and folder `site-libs`. Both folders are inside a box labelled 'Your computer'. An arrow labelled 'publish' points from the `_site` folder to the same folder in a box labelled 'Website host'"}
 
@@ -1554,10 +1565,10 @@ The `publish` command is primary just moving `_site/` to the right place on your
 
 Once you've rendered your website, the `_site/` folder contains everything needed for your website.
 So, if your website host isn't supported by `quarto publish`, you simply need to get the contents of `_site/` to your provider.
-It you go this route, you'll always need to manually run a full render before transferring `_site/`. 
+If you go this route, you'll always need to manually run a full render before transferring `_site/`. 
 From the root of your website project run:
 
-```bash
+```{.bash filename="Terminal"}
 quarto render
 ```
 
@@ -1663,7 +1674,7 @@ Your options are:
 ```
 
 In all three cases, the final outcome is the contents of `_site/` is hosted on the publishing provider:
-```{.default}
+```{.default .dir-str}
 _site/
 ├── index.html
 └── site_libs
