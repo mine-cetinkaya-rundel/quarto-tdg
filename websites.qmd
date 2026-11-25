@@ -106,7 +106,7 @@ It's also important to use `quarto preview` (either via the Render/Preview butto
 A file opened directly in your browser will use the `file://` protocol, rather than the `http://` protocol, and some features of Quarto websites may not work, e.g. search.
 
 ::: todo
-[CVW] Add a back-reference to the `html.qmd` section on previewing versus opening the `.html` file directly. Do this once the `html` branch is merged.
+[CVW] Add a back-reference to `@sec-html-preview` ("Preview, don't open" in `html.qmd`) at the end of the paragraph above. Do this once the `html` branch is merged; the ID doesn't exist on this branch yet.
 :::
 
 ## Website structure {#sec-website-structure}
@@ -627,7 +627,7 @@ The `contents` inside a `section` can contain navigation items, or more sections
 
 ::: {layout-ncol="2"}
 
-![Nested navigation in `sidebar` using a section](images/website-sidebar-deeply-nested.png){#fig-sidebar-deeply-nested fig-alt="Screenshot of a side navigation bar with items 'Air Quality' and 'Wastewater' nested under an item 'Current' which itself is nested under 'Projects'."}
+![Deeply nested navigation in `sidebar` using sections within sections](images/website-sidebar-deeply-nested.png){#fig-sidebar-deeply-nested fig-alt="Screenshot of a side navigation bar with items 'Air Quality' and 'Wastewater' nested under an item 'Current' which itself is nested under 'Projects'."}
 
 
 ::: {#lst-sidebar-deeply-nested}
@@ -1101,7 +1101,7 @@ Quarto gives you two opportunities to inject your own rules in this process:
 
 1. Adding a CSS file to the rendered document using `css`. 
 
-2. Inserting a SCSS file into Quarto's SCSS layering system with `theme`.
+2. Inserting an SCSS file into Quarto's SCSS layering system with `theme`.
 
 You won't learn the details of CSS or SCSS in this book, but we'll show you a couple of examples of the kinds of customization they allow beyond built-in themes and **brand.yml**.
 
@@ -1156,12 +1156,12 @@ The content of these sections is then spliced into Quarto's SCSS before it gets 
 Adding your own SCSS allows you to set (or change) variables that affect many parts of the final CSS.
 
 Here, we'll only touch on the two most commonly edited sections: `rules` and `defaults`.
-You can read more in the Quarto documentation on [More about Quarto Themes](https://quarto.org/docs/output-formats/html-themes-more.html).
+You can read more in [More About Quarto Themes](https://quarto.org/docs/output-formats/html-themes-more.html) in the Quarto documentation.
 
 ##### Rules (`rules`)
 
 The `rules` section is the last section and contains CSS rules, but with the added benefit of SCSS features. 
-For example, you could take a CSS rule from above, and instead place it in a SCSS file, 
+For example, you could take a CSS rule from above, and instead place it in an SCSS file, 
 along with the *required* annotation `/*-- scss:rules --*/`:
 
 ```{.scss filename="styles.scss"}
@@ -1231,8 +1231,8 @@ As an example, you might want to override the use of `primary` from **brand.yml*
 
 ```{.scss filename="styles.scss"}
 /*-- scss:defaults --*/
-$navbar-bg: "#E0EFDE";
-$navbar-fg: "#162627";
+$navbar-bg: #E0EFDE;
+$navbar-fg: #162627;
 ```
 
 ![Overriding the navigation bar color set by brand with SCSS](images/website-scss-defaults.png){#fig-scss-defaults fig-alt="Screenshot of page with light mint navigation bar with dark text."}
@@ -1853,7 +1853,7 @@ jobs:                      #<3>
       contents: write      #<4>
     steps:                 #<5> 
       - name: Check out repository  #<6>
-        uses: actions/checkout@v4   #<6>
+        uses: actions/checkout@v7   #<6>
 
       - name: Set up Quarto #<7>
         uses: quarto-dev/quarto-actions/setup@v2 #<7>
@@ -1895,7 +1895,7 @@ Three common ways you might customize this workflow are as follows:
       - name: Install R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: '4.4.3'
+          r-version: '4.6.1'
 
       - name: Install R Dependencies
         uses: r-lib/actions/setup-renv@v2
@@ -1910,9 +1910,9 @@ Set up R
 
 ```{.yaml filename=".github/workflows/publish.yml"}
       - name: Install Python and Dependencies
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.14'
           cache: 'pip'
 
       - run: pip install jupyter
