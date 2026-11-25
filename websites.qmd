@@ -1004,20 +1004,30 @@ However, if you aren't using **brand.yml** across projects, or formats, it may b
 
 You can read about all the options available in the [Quarto documentation Guide to using **brand.yml**](https://quarto.org/docs/authoring/brand.html). 
 
-#### Dark mode
+#### Light and dark modes
 
-To add a dark mode, and a light/dark toggle, to your site, 
-you can give any color in `color` or `typography` both a `light` and a `dark` value.
-For example, this `_brand.yml` uses the same palette as above, 
-but defines a light mode with a mint background and charcoal text, 
-and a dark mode with a charcoal background and mint text:
+The brand above has a dark background, but as far as Quarto is concerned it's just a single theme:
+there's no "dark mode" and no toggle for viewers.
+To offer viewers both a light and a dark mode, and a toggle to switch between them,
+give any color in `color` or `typography` both a `light` and a `dark` value.
+For example, this `_brand.yml` uses the same palette as above.
+The `dark` values keep the charcoal background and mint text from before,
+and the new `light` values add a light mode with a mint background and charcoal text:
 
 ```{.yaml filename="_brand.yml"}
 {{< include _examples/websites/brand-dark/_brand.yml >}}
 ```
 
 Colors you don't split, like `primary` here, are used in both modes.
-The light mode is the default, and viewers can switch modes with a toggle in the navigation bar.
+The order of `light` and `dark` within `_brand.yml` doesn't matter: 
+when a page first loads, Quarto uses light mode by default.
+Since this site started out dark, you might prefer dark to be the default.
+As with built-in themes, the default is whichever of `light` or `dark` you list first in `theme`, 
+so list `dark` first and use `brand` for both:
+
+```{.yaml filename="_quarto.yml"}
+{{< include _examples/websites/brand-dark/_quarto-dark-default.yml >}}
+```
 
 Colors in `palette` can't have `light` and `dark` values, 
 so define every color you need in `palette`, and then choose between them in the other color settings.
@@ -1059,10 +1069,11 @@ You can fix it by specifying `headings` explicitly in the brand file (@fig-brand
 
 ![Explicitly setting heading color to override `lux`](images/website-brand-layer-headings.png){#fig-brand-layer-heading fig-alt="Screenshot of webpage with purple navbar, dark background, light text and uppercase headings. The primary heading 'Drake Lab' is now visible."}
 
-#### Dark mode
+#### Light and dark modes
 
 If your brand has light and dark colors, you can also layer it with a built-in theme.
-In your website configuration, specify the layering separately for the `light` and `dark` properties of `theme`:
+In your website configuration, specify the layering separately for the `light` and `dark` properties of `theme`, 
+listing first the mode you want as the default:
 
 ```{.yaml filename="_quarto.yml"}
 {{< include _examples/websites/brand-dark-theme/_quarto-layer.yml >}}
