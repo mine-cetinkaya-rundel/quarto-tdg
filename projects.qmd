@@ -450,67 +450,6 @@ If you would like to specify common metadata for documents inside a subdirectory
 
 Using `_quarto.yml` can help reduce duplication in the metadata of your documents, but once you have related documents in a project, you often also find you have duplicated content. You can reduce duplication of content by using the include shortcode described in @sec-includes.
 
-#### Multiple formats
-
-You can set defaults for more than one format in `_quarto.yml` by nesting them under `format`:
-
-```{.yaml filename="_quarto.yml"}
-format:  
-  pdf: 
-    toc: true
-    toc-title: "Contents"
-  html: 
-    toc: true
-    toc-title: "On this page"
-```
-
-If an option applies to all formats, you can set it at the top level. For example, you could move `toc: true` to the top level:
-
-```{.yaml filename="_quarto.yml"}
-toc: true
-
-format:  
-  pdf: 
-    toc-title: Contents
-  html: 
-    toc-title: On this page
-```
-
-If a document doesn't specify a format, rendering the project renders it to all the formats in `_quarto.yml`. However, if a document specifies any formats, Quarto renders only those. For example, you could specify that a document only renders to `html`:
-
-```{.yaml filename="report.qmd"}
----
-title: "Report"
-format: html
----
-```
-
-If you need to override options for one format, but still want the other formats rendered, you'll need to specify all formats. 
-Use `default` as the value for any formats with no options overridden. 
-For example, you might set the table of contents depth for the `html` format, but use all the default settings for `pdf`:
-
-```{.yaml filename="report.qmd"}
----
-title: "Report"
-format: 
-  html:
-    toc-depth: 3
-  pdf: default
----
-```
-
-You can use the same idea to add formats for a single document that aren't specified at all in `_quarto.yml`:
-
-```{.yaml filename="report.qmd"}
----
-title: "Report"
-format: 
-  html: default
-  pdf: default
-  docx: default
----
-```
-
 ## Publishing projects
 
 As well as a single document, you can publish a whole Quarto project.
