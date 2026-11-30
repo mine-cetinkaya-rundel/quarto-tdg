@@ -436,6 +436,17 @@ format:
 ---
 ```
 
+Footers, asides, and footnotes all sit near the bottom of a slide, so it helps to see them together.
+@fig-footer-aside-footnote shows all three on one slide:
+
+```` {.markdown filename="footer-aside-footnote.qmd"}
+{{< include _examples/presentations/authoring/footer-aside-footnote.qmd >}}
+````
+
+![A slide with a footnote, an aside, and a footer](images/presentations-authoring-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Westbrook University' is centered in small type at the very bottom edge."}
+
+The aside and footnote appear in the slide's content area, with the aside first, while the footer sits below them at the bottom edge of the slide.
+
 ## Code
 
 In presentation formats (`revealjs`, `beamer`, `pptx`), Quarto defaults to `echo: false`, so code cells produce output without showing their source. 
@@ -479,6 +490,10 @@ def example():
 ```
 `````
 
+@fig-code-highlighting shows how the highlighted lines stand out while the other lines are dimmed.
+
+![A code block with lines 2 and 4 highlighted](images/presentations-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled Code highlighting with a four-line Python code block. Lines 2 and 4 are shown in full color, while lines 1 and 3 are greyed out."}
+
 #### Height
 
 Set a maximum height for code blocks (content beyond this height will scroll):
@@ -512,7 +527,10 @@ df = df.dropna()  # <3>
 Annotations work the same way in executable (```` ```{python} ````) and non-executable (```` ```{.python} ````) code blocks.
 For executable cells, remember to set `echo: true`; otherwise the code is hidden but the annotation list still appears on its own.
 
-By default, annotations appear as numbered markers that reveal explanations on hover or click. 
+By default, presentations show numbered markers in the code and list the explanations below the code block (@fig-code-annotation).
+
+![A code block with annotations listed below it](images/presentations-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block. Circled numbers 1, 2, and 3 appear at the right edge of lines 1, 3, and 4. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load data from a CSV file, and Remove rows with missing values."}
+
 Use `code-annotations` to change this behavior:
 
 ```{.yaml filename="presentation.qmd"}
@@ -525,9 +543,9 @@ format:
 
 | Value | Behavior |
 |-------|----------|
-| `hover` | Show annotation on hover (default) |
+| `hover` | Show annotation on hover |
 | `select` | Show annotation on click |
-| `below` | Display all annotations below the code block |
+| `below` | Display all annotations below the code block (default) |
 
 ### Controlling output
 
@@ -873,21 +891,21 @@ brand.yml is also a convenient way to set fonts for your presentation using Goog
 You can set the main font (`base`), the font used for headings (`headings`), and the font used for code (`monospace`):
 
 ```{.yaml filename="_brand.yml"}
-color:
-  foreground: "#E0EFDE"
-  background: "#162627"
-  primary: "#8A7090"
-typography:
-  fonts:
-    - family: Chango
-      source: google
-    - family: Abel
-      source: google
-    - family: JetBrains Mono
-  base: Abel
-  headings: Chango
-  monospace: JetBrains Mono
+{{< include _examples/presentations/customizing-appearance/_brand.yml >}}
 ```
+
+@fig-brand shows this `_brand.yml` applied to a short presentation.
+The headings use Chango, body text uses Abel, code uses JetBrains Mono, and the link and progress bar use the `primary` color.
+
+::: {#fig-brand layout-ncol=2}
+
+![Title slide](images/presentations-customizing-appearance-brand-slide-1.png){.border fig-alt="A title slide with a dark green background. The title Route Punctuality is set in a heavy, rounded display font in pale green, with the author name Dr. Sarah Okonkwo below it in a narrow sans-serif font."}
+
+![Content slide](images/presentations-customizing-appearance-brand-slide-2.png){.border fig-alt="A content slide with a dark green background. The heading Recommendations is in the same heavy, rounded display font. Two bullet points follow in a narrow sans-serif font; the words Coastal Express are a link shown in purple. Below the bullets, a one-line Python code block is set in a monospace font. A thin purple progress bar runs along the bottom of the slide."}
+
+Slides styled with `_brand.yml`
+
+:::
 
 Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net)---a GDPR compliant alternative to Google Fonts.
 
@@ -975,12 +993,14 @@ Press 'S' to open speaker view.
 :::
 ```
 
-Speaker view displays:
+Speaker view (@fig-speaker-view) displays:
 
 - Current slide
 - Upcoming slide
 - Elapsed time
 - Speaker notes
+
+![Speaker view for a slide with notes](images/presentations-presenting-speaker-view.png){#fig-speaker-view .border fig-alt="The Reveal speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
 
 ### Navigation
 
