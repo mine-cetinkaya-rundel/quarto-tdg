@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -96,14 +96,15 @@ div.csl-indent {
 <link href="./cover.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e21500bb30e7ce080c64316834ee3be8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6493e26f0b3f89d7b2cdf116b371f116.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3277b2eb43246ba21b9eb1af72411b2a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -131,6 +132,19 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<style>
+div.callout-todo.callout {
+  border-left-color: #bf6bc9;
+}
+div.callout-todo.callout-style-default .callout-header {
+  background-color: rgba(191, 107, 201, 0.13);
+}
+div.callout-todo .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.callout-titled .callout-icon::before {
+  content: '📝';
+  background-image: none;
+}
+</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -164,17 +178,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-going-deeper.html">Mastering Quarto</a></li><li class="breadcrumb-item"><a href="./authoring.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markdown</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-going-deeper.html">Mastering Quarto</a></li><li class="breadcrumb-item"><a href="./authoring.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markdown</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -185,7 +199,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Quarto: The Practical Guide</a> 
@@ -215,12 +229,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./part-getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Getting started</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Getting started">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
@@ -262,12 +276,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./computation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Computation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Computation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Computation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./r.html" class="sidebar-item-text sidebar-link">
@@ -285,12 +299,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./part-formats.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Documents</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Documents</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Documents">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./html.html" class="sidebar-item-text sidebar-link">
@@ -314,12 +328,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./part-going-deeper.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mastering Quarto</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Mastering Quarto</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Mastering Quarto">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./authoring.html" class="sidebar-item-text sidebar-link active">
@@ -360,13 +374,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./jupyter.html" class="sidebar-item-text sidebar-link">
@@ -387,15 +398,15 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
   <li><a href="#markdown-text" id="toc-markdown-text" class="nav-link active" data-scroll-target="#markdown-text"><span class="header-section-number">12.1</span> Markdown text</a></li>
-  <li><a href="#sections" id="toc-sections" class="nav-link" data-scroll-target="#sections"><span class="header-section-number">12.2</span> Sections</a></li>
+  <li><a href="#sec-markdown-sections" id="toc-sec-markdown-sections" class="nav-link" data-scroll-target="#sec-markdown-sections"><span class="header-section-number">12.2</span> Sections</a></li>
   <li><a href="#paragraphs" id="toc-paragraphs" class="nav-link" data-scroll-target="#paragraphs"><span class="header-section-number">12.3</span> Paragraphs</a></li>
-  <li><a href="#text" id="toc-text" class="nav-link" data-scroll-target="#text"><span class="header-section-number">12.4</span> Text</a></li>
-  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists"><span class="header-section-number">12.5</span> Lists</a></li>
+  <li><a href="#sec-markdown-text" id="toc-sec-markdown-text" class="nav-link" data-scroll-target="#sec-markdown-text"><span class="header-section-number">12.4</span> Text</a></li>
+  <li><a href="#sec-markdown-lists" id="toc-sec-markdown-lists" class="nav-link" data-scroll-target="#sec-markdown-lists"><span class="header-section-number">12.5</span> Lists</a></li>
   <li><a href="#sec-code-blocks" id="toc-sec-code-blocks" class="nav-link" data-scroll-target="#sec-code-blocks"><span class="header-section-number">12.6</span> Code blocks</a></li>
   <li><a href="#sec-markdown-tables" id="toc-sec-markdown-tables" class="nav-link" data-scroll-target="#sec-markdown-tables"><span class="header-section-number">12.7</span> Tables</a>
   <ul class="collapse">
@@ -432,9 +443,9 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/edit/main/authoring.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-going-deeper.html">Mastering Quarto</a></li><li class="breadcrumb-item"><a href="./authoring.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markdown</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-going-deeper.html">Mastering Quarto</a></li><li class="breadcrumb-item"><a href="./authoring.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markdown</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-authoring" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markdown</span></span></h1>
 </div>
@@ -461,8 +472,8 @@ window.Quarto = {
 <p>Everything that isn’t the document header or an executable code cell is interpreted as Quarto markdown. Quarto markdown inherits much of Pandoc’s markdown syntax, but uses its own parser. This means you can use familiar markdown syntax, though there are some differences from Pandoc. The rest of this chapter outlines the most useful Quarto markdown syntax.</p>
 <p>While we distinguish between executable code cells and markdown in the source document, this distinction disappears after rendering. When cells execute, their output becomes markdown and is treated identically to other markdown content. Executable code cells produce block-level markdown, so you can only use them where block elements are allowed. For example, as list items, inside fenced divs, or inside table cells. You cannot use code cells inline with text or inside section headings.</p>
 </section>
-<section id="sections" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="sections"><span class="header-section-number">12.2</span> Sections</h2>
+<section id="sec-markdown-sections" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-markdown-sections"><span class="header-section-number">12.2</span> Sections</h2>
 <p>Use markdown headings to structure your document into sections and subsections. Markdown headings are created by prefixing text with one or more <code>#</code> characters, followed by a space, and the heading title:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Section</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -504,14 +515,14 @@ Tip&nbsp;12.1: What are attributes?
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>This is a second paragraph, separated by a blank line.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quarto ignores line breaks within a paragraph, which means you can wrap your text across multiple lines without affecting the final rendered output.</p>
 </section>
-<section id="text" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="text"><span class="header-section-number">12.4</span> Text</h2>
+<section id="sec-markdown-text" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-markdown-text"><span class="header-section-number">12.4</span> Text</h2>
 <p>Beyond plain text, <a href="#tbl-inline-text-elements" class="quarto-xref">Table&nbsp;<span>12.1</span></a> summarizes the most common things you want to put inside a paragraph or heading: formatted text, links, cross-references, citations, math and footnotes.</p>
 <p>These elements are called <strong>inline text elements</strong>, because they are used inline with text, inside what are called <strong>block elements</strong> like paragraphs and headings. You can also use them inside many of the other block-level elements discussed in this chapter like as list items, inside tables, and inside callouts.</p>
 <div id="tbl-inline-text-elements" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inline-text-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12.1: Common syntax for inline text elements in Quarto markdown. TODO: Element column entries will span rows.
+Table&nbsp;12.1: Common syntax for inline text elements in Quarto markdown.
 </figcaption>
 <div aria-describedby="tbl-inline-text-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -530,8 +541,8 @@ Table&nbsp;12.1: Common syntax for inline text elements in Quarto markdown. TODO
 <tbody>
 <tr class="odd">
 <td rowspan="7" style="text-align: left;"> <strong>Text formatting</strong></td>
-<td style="text-align: left;"><em>italics</em>, <strong>bold</strong>, <strong><em>bold italics</em></strong></td>
-<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>*italics*, **bold**, ***bold italics***</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td style="text-align: left;"><em>italics</em>, <strong>bold</strong>, <em><strong>bold italics</strong></em></td>
+<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>_italics_, **bold**, _**bold italics**_</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">superscript<sup>2</sup> / subscript<sub>2</sub></td>
@@ -607,9 +618,22 @@ Table&nbsp;12.1: Common syntax for inline text elements in Quarto markdown. TODO
 </div>
 </figure>
 </div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Element column entries in <a href="#tbl-inline-text-elements" class="quarto-xref">Table&nbsp;<span>12.1</span></a> will span rows.</p>
+</div>
+</div>
 </section>
-<section id="lists" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="lists"><span class="header-section-number">12.5</span> Lists</h2>
+<section id="sec-markdown-lists" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-markdown-lists"><span class="header-section-number">12.5</span> Lists</h2>
 <p>You can create an unordered list by starting each line with <code>-</code> (or <code>*</code> or <code>+</code>) followed by a space, ensuring there is a blank line before the first element:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="an">My list:</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -666,7 +690,7 @@ Figure&nbsp;12.1: List syntax and its rendered output
 </figcaption>
 </figure>
 </div>
-<p>Quarto also supports task lists and definition lists. See the <a href="https://quarto.org/docs/authoring/markdown-basics.html#lists">Quarto documentation</a> for details on these specialized list types.</p>
+<p>Quarto also supports task lists and definition lists. See the <a href="https://quarto.org/docs/authoring/markdown-basics.html#lists" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a> for details on these specialized list types.</p>
 </section>
 <section id="sec-code-blocks" class="level2" data-number="12.6">
 <h2 data-number="12.6" class="anchored" data-anchor-id="sec-code-blocks"><span class="header-section-number">12.6</span> Code blocks</h2>
@@ -722,7 +746,19 @@ Figure&nbsp;12.2: Code block syntax and its rendered output
 <section id="sec-markdown-tables" class="level2" data-number="12.7">
 <h2 data-number="12.7" class="anchored" data-anchor-id="sec-markdown-tables"><span class="header-section-number">12.7</span> Tables</h2>
 <p>The simplest way to add a table to a Quarto document is to create a <strong>markdown pipe table</strong>, however cells in a markdown pipe table cannot contain block content like multiple paragraphs, code cells, or lists. To have cells with complicated cell contents, you can use an alternative syntax called <strong>list tables</strong>. You can also use <strong>HTML table syntax</strong>, regardless of your target format, to create tables in Quarto documents. You won’t usually write HTML syntax by hand, but it is a common output from computational packages that create tables.</p>
-<p>Tables are so important in Quarto documents that we dedicate an entire part of this book to them. For more details, see <span class="quarto-unresolved-ref">?sec-figtab</span>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] This used to say tables get “an entire part of this book” and point to <code>@sec-figtab</code>, but we’re not planning on a full part anymore. Add a reference to wherever tables are covered in more depth.</p>
+</div>
+</div>
 <section id="sec-markdown-pipe-tables" class="level3" data-number="12.7.1">
 <h3 data-number="12.7.1" class="anchored" data-anchor-id="sec-markdown-pipe-tables"><span class="header-section-number">12.7.1</span> Markdown pipe tables</h3>
 <p>The simplest syntax for a table in Quarto markdown is known as the <strong>pipe table</strong>, named because columns are separated by the pipe (<code>|</code>) character. A pipe table consists of column headers, a separator row of dashes (<code>-</code>) and pipes (<code>|</code>), and data rows with pipe-separated cells.</p>
@@ -751,7 +787,19 @@ Figure&nbsp;12.3: Markdown syntax and rendered output for a markdown pipe table
 </section>
 <section id="list-tables" class="level3" data-number="12.7.2">
 <h3 data-number="12.7.2" class="anchored" data-anchor-id="list-tables"><span class="header-section-number">12.7.2</span> List tables</h3>
-<p>TODO: Revisit this once the <code>list-tables</code> extension is bundled with Quarto. Specifically, where does the caption go.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Revisit this once the <code>list-tables</code> extension is bundled with Quarto. Specifically, where does the caption go?</p>
+</div>
+</div>
 <p>List tables use markdown list syntax to create tables where cells can contain multiple paragraphs, code cells, or lists. List tables need to be wrapped in a fenced div with the class <code>list-table</code>. Inside the div, each row is represented as list item, with each cell as an subitem.</p>
 <p>For example, to create the same table content as <a href="#fig-markdown-table" class="quarto-xref">Figure&nbsp;<span>12.3</span></a> using a list table, you would include the following in your document:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>::: {#tbl-perf .list-table}</span>
@@ -774,17 +822,14 @@ Figure&nbsp;12.3: Markdown syntax and rendered output for a markdown pipe table
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>::: {.list-table}</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>- Code</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Model for the mean</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>- </span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="in">```r</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summary</span>(<span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> cyl, <span class="at">data =</span> mtcars))</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="in">```</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span></span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    \beta_0 + \beta_1 \text{wt} + \beta_2 \text{cyl}</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>- ```r</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    summary(lm(mpg ~ wt + cyl, data = mtcars))</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="in">```</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="in">  - $$</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="in">    \beta_0 + \beta_1 \text{wt} + \beta_2 \text{cyl}</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="in">    $$</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-html-tables" class="level3" data-number="12.7.3">
 <h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-html-tables"><span class="header-section-number">12.7.3</span> HTML tables</h3>
@@ -835,7 +880,19 @@ Figure&nbsp;12.3: Markdown syntax and rendered output for a markdown pipe table
 <section id="sec-markdown-figures" class="level2" data-number="12.8">
 <h2 data-number="12.8" class="anchored" data-anchor-id="sec-markdown-figures"><span class="header-section-number">12.8</span> Images and figures</h2>
 <p>You can include images in your document either from an image file, or from the output of an executable code cell.</p>
-<p>Figures are so important in Quarto documents that we dedicate an entire part of this book to them. For more details, see <span class="quarto-unresolved-ref">?sec-figtab</span>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] This used to say figures get “an entire part of this book” and point to <code>@sec-figtab</code>, but we’re not planning on a full part anymore. Add a reference to wherever figures are covered in more depth.</p>
+</div>
+</div>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1025,7 +1082,20 @@ Table&nbsp;12.3: Identifier prefixes for theorem-like and proof-like blocks.
 <li><p><strong>Add an identifier</strong> to the element you want to reference using an identifier that starts with a specific prefix.</p></li>
 <li><p><strong>Reference the element</strong> elsewhere in your document using <code>@</code> followed by the identifier.</p></li>
 </ol>
-<p><a href="#tbl-crossref-prefixes" class="quarto-xref">Table&nbsp;<span>12.4</span></a> give examples of common elements, their prefixes and an example of adding the identifier as an attribute. For computational outputs, like figures and tables generated from code cells, you add the identifier using the <code>label</code> code cell option. You can see an example for a table in <a href="#sec-computational-table" class="quarto-xref"><span>Section 12.7.4</span></a>, a figure in <a href="#sec-computational-figure" class="quarto-xref"><span>Section 12.8.2</span></a>, and many more details in <span class="quarto-unresolved-ref">?sec-figtab-crossrefs</span>.</p>
+<p><a href="#tbl-crossref-prefixes" class="quarto-xref">Table&nbsp;<span>12.4</span></a> give examples of common elements, their prefixes and an example of adding the identifier as an attribute. For computational outputs, like figures and tables generated from code cells, you add the identifier using the <code>label</code> code cell option. You can see an example for a table in <a href="#sec-computational-table" class="quarto-xref"><span>Section 12.7.4</span></a> and a figure in <a href="#sec-computational-figure" class="quarto-xref"><span>Section 12.8.2</span></a>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] This sentence used to end “and many more details in <code>@sec-figtab-crossrefs</code>”, which pointed to <code>figure-table.qmd</code> chapter. Add a new reference if the details live elsewhere.</p>
+</div>
+</div>
 <div id="tbl-crossref-prefixes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-crossref-prefixes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1075,7 +1145,7 @@ Table&nbsp;12.4: Common cross-reference types
 </tr>
 <tr class="even">
 <td style="text-align: left;">Theorem</td>
-<td style="text-align: left;"><code>thm-</code>, see <a href="https://quarto.org/docs/authoring/cross-references.html#theorems-and-proofs">Quarto docs</a> for other theorem-like environments</td>
+<td style="text-align: left;"><code>thm-</code>, see <a href="https://quarto.org/docs/authoring/cross-references.html#theorems-and-proofs" class="quarto-docs"><span class="docs-lead">Quarto</span> docs</a> for other theorem-like environments</td>
 <td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>::: {#thm-main}</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Theorem name</span></span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1137,7 +1207,7 @@ Table&nbsp;12.5: Examples of cross-reference syntax and their rendered output
 </div>
 </figure>
 </div>
-<p>For more details on cross-referencing specific element types, see the <a href="https://quarto.org/docs/authoring/cross-references.html">Quarto documentation</a>.</p>
+<p>For more details on cross-referencing specific element types, see the <a href="https://quarto.org/docs/authoring/cross-references.html" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a>.</p>
 <div class="rendered quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -1455,7 +1525,7 @@ Figure&nbsp;12.8: Syntax and rendered output for a note callout
 </tr>
 </tbody>
 </table>
-<p>See more examples in the <a href="https://quarto.org/docs/authoring/callouts.html">Quarto documentation</a>.</p>
+<p>See more examples in the <a href="https://quarto.org/docs/authoring/callouts.html" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a>.</p>
 </section>
 <section id="sec-layout" class="level2 page-columns page-full" data-number="12.15">
 <h2 data-number="12.15" class="anchored" data-anchor-id="sec-layout"><span class="header-section-number">12.15</span> Layout</h2>
@@ -1499,7 +1569,20 @@ Figure&nbsp;12.9: Two-column layout syntax and rendered output
 </figure>
 </div>
 <p>The content inside each item can be any block content, including paragraphs, lists, code cells, images, or tables. Further items will fill into new rows and Quarto will allocate vertical space as needed. In HTML formats, the layout is responsive so that on smaller screens the items will stack vertically.</p>
-<p>Use the <code>layout-nrow</code> attribute if you’d prefer to specify the grid by the number of rows, or for more complicated layouts use the <code>layout</code> attribute. You can see more examples using figures and tables as content in <span class="quarto-unresolved-ref">?sec-figtab-layout</span>.</p>
+<p>Use the <code>layout-nrow</code> attribute if you’d prefer to specify the grid by the number of rows, or for more complicated layouts use the <code>layout</code> attribute.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Removed “You can see more examples using figures and tables as content in <code>@sec-figtab-layout</code>”; that section was in the removed <code>figure-table.qmd</code> chapter. Add a new reference if those examples live elsewhere.</p>
+</div>
+</div>
 </section>
 <section id="column-classes" class="level3 page-columns page-full" data-number="12.15.2">
 <h3 data-number="12.15.2" class="anchored" data-anchor-id="column-classes"><span class="header-section-number">12.15.2</span> Column classes</h3>
@@ -1536,8 +1619,20 @@ Figure&nbsp;12.11: Column page right syntax and rendered output
 </figcaption>
 </figure>
 </div>
-<p>Additional classes are available to provide more horizontal whitespace, and for <code>format: html</code> columns that expand to the left, and to the full screen width. See the <a href="https://quarto.org/docs/authoring/article-layout.html#available-columns">Quarto documentation</a> for the full list of classes.</p>
-<p>You can also see more examples with figures and tables, including computational outputs in <span class="quarto-unresolved-ref">?sec-figtab-layout</span>.</p>
+<p>Additional classes are available to provide more horizontal whitespace, and for <code>format: html</code> columns that expand to the left, and to the full screen width. See the <a href="https://quarto.org/docs/authoring/article-layout.html#available-columns" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a> for the full list of classes.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Removed “You can also see more examples with figures and tables, including computational outputs in <code>@sec-figtab-layout</code>”; that section was in the removed <code>figure-table.qmd</code> chapter. Add a new reference if those examples live elsewhere.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-raw-blocks" class="level2" data-number="12.16">
@@ -1570,7 +1665,7 @@ Figure&nbsp;12.12: Shortcode syntax and rendered output for the <code>meta</code
 </figcaption>
 </figure>
 </div>
-<p>You can find a list of built-in shortcodes in the <a href="https://quarto.org/docs/authoring/shortcodes.html">Quarto documentation</a>. You can also add shortcodes via extensions (<a href="more.html#sec-extensions" class="quarto-xref"><span>Section 17.3</span></a>).</p>
+<p>You can find a list of built-in shortcodes in the <a href="https://quarto.org/docs/authoring/shortcodes.html" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a>. You can also add shortcodes via extensions (<a href="more.html#sec-extensions" class="quarto-xref"><span>Section 17.1</span></a>).</p>
 </section>
 <section id="sec-includes" class="level2" data-number="12.18">
 <h2 data-number="12.18" class="anchored" data-anchor-id="sec-includes"><span class="header-section-number">12.18</span> Includes</h2>
@@ -1595,7 +1690,7 @@ Figure&nbsp;12.12: Shortcode syntax and rendered output for the <code>meta</code
 <section id="other-features" class="level2" data-number="12.19">
 <h2 data-number="12.19" class="anchored" data-anchor-id="other-features"><span class="header-section-number">12.19</span> Other features</h2>
 <ul>
-<li><strong>Diagrams</strong>: create diagrams directly in your markdown using Mermaid or Graphviz syntax—see the <a href="https://quarto.org/docs/authoring/diagrams.html">Quarto diagrams documentation</a> for details.</li>
+<li><strong>Diagrams</strong>: create diagrams directly in your markdown using Mermaid or Graphviz syntax—see the <a href="https://quarto.org/docs/authoring/diagrams.html" class="quarto-docs"><span class="docs-lead">Quarto</span> diagrams documentation</a> for details.</li>
 </ul>
 </section>
 <section id="wrapping-up" class="level2" data-number="12.20">
@@ -1703,7 +1798,8 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1712,8 +1808,69 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1727,6 +1884,7 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1889,44 +2047,54 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2025,7 +2193,10 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./part-going-deeper.html" class="pagination-link" aria-label="Mastering Quarto">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Mastering Quarto</span>
