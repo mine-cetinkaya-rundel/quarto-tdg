@@ -122,7 +122,7 @@ The title slide is auto-generated from YAML metadata:
 {{< include _examples/presentations/whats-different/title-slide.qmd >}}
 ````
 
-![Title slide for a presentation](images/presentations-whats-different-title-slide-slide-1.png){#fig-title-slide .border fig-alt="A title slide with a title, subtitle, author name, and date formatted as MMMM DD, YYYY."}
+![Title slide for a presentation](images/presentations-whats-different-title-slide-slide-1.png){#fig-title-slide .border fig-alt="A title slide with the title Route Punctuality, the subtitle Highlights of the report, the author Dr. Sarah Okonkwo with the affiliation Fernhollow University below the name, and the date January 1, 2026."}
 
 If you prefer to skip automatic title slide generation, you can omit `title` and `author` fields.
 
@@ -156,7 +156,7 @@ Each item links to the section that covers it, so you can skip to what you need 
 - **Lay out content** by placing it side by side with [Multiple columns], grouping alternatives in [Tabsets], shrinking or scrolling dense slides ([Content overflow]), embedding video and web pages ([Embedding media]), and adding [Asides and footnotes].
 - **Show code** by highlighting lines and stepping through them ([Code highlighting]), explaining code with [Code annotation], and placing output next to the code that produced it ([Output location]).
 - **Reveal content step by step** with [Incremental lists], [Pauses], [Fragments], and [Auto-animate].
-- **Make it look like yours** by choosing from built-in [Themes], applying your organization's [Brand], and adding a [Footer and logo] or [Slide backgrounds].
+- **Make it look like yours** by choosing from built-in [Themes], applying your organization's [Brand], and adding a footer, logo, or slide backgrounds ([Footer and logo], [Slide backgrounds]).
 - **Give the talk** by presenting with [Speaker notes], drawing on slides with the [Chalkboard], and jumping around with [Navigation] tools.
 - **Share it** by distributing your slides as [Self-contained files], exporting them to PDF ([Export to PDF]), or publishing them online ([Publishing]).
 
@@ -170,7 +170,7 @@ Each item links to the section that covers it, so you can skip to what you need 
 
 ![Line highlighting draws attention to specific lines of code](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-tour-code-highlighting .border fig-alt="A slide with a Python code block in which lines 3 and 4 are highlighted and the other lines are dimmed."}
 
-![Code annotations explain code line by line](images/presentations-showing-code-code-annotation-slide-1.png){#fig-tour-code-annotation .border fig-alt="A slide with a Python code block with circled numbers next to three lines, and a numbered list of explanations below the code."}
+![Code annotations explain code line by line](images/presentations-showing-code-code-annotation-slide-1.png){#fig-tour-code-annotation .border fig-alt="A slide with a four-line Python code block with a circled number next to each line, and a numbered list of explanations below the code."}
 
 ![A `_brand.yml` file sets colors and fonts](images/presentations-look-like-yours-brand-slide-2.png){#fig-tour-brand .border fig-alt="A slide with a dark green background, a heading in a heavy rounded display font, bullet points in a narrow sans-serif font, and a one-line code block."}
 
@@ -425,21 +425,21 @@ This is separate from `center: true` in YAML, which centers *all* slides, and `c
 You can add peripheral commentary with asides:
 
 ``` markdown
-## Slide title
+## Route punctuality
 
-Main content here.
+Off-peak services run on time more often than peak services on every route.
 
 ::: {.aside}
-Additional context displayed at bottom.
+Based on Q4 timetable records.
 :::
 ```
 
 For footnotes, use standard markdown syntax:
 
 ``` markdown
-This is a statement[^1].
+Off-peak services run on time more often than peak services on every route[^1].
 
-[^1]: This is the footnote text.
+[^1]: On-time means arriving within five minutes of the scheduled time.
 ```
 
 By default, footnotes appear on the slide where they are defined. 
@@ -802,12 +802,15 @@ Harbour–Airport: 71%
 Coastal Express: 65%
 :::
 
+::: {.fragment}
 ::: {.fragment .highlight-red}
 Coastal Express needs the most attention.
 :::
+:::
 ```
 
-Here, each route fades in (`.fade-in`) or slides up while fading in (`.fade-up`), the Coastal Express line fades in and then dims when the next step appears (`.fade-in-then-semi-out`), and the last line turns red (`.highlight-red`).
+Here, each route fades in (`.fade-in`) or slides up while fading in (`.fade-up`), the Coastal Express line fades in and then dims when the next step appears (`.fade-in-then-semi-out`), and the last line appears and then turns red on the following step (`.highlight-red`).
+Highlight fragments such as `.highlight-red` are visible from the start and only change color when their step is reached, so the last line is nested inside a plain `.fragment` to keep it hidden until it's needed.
 Other available fragment classes include `.fade-out`, `.fade-left`, `.fade-right`, `.fade-down`, `.highlight-blue`, `.strike`, and `.grow`.
 
 ### Auto-animate
@@ -1124,7 +1127,8 @@ Add presenter notes visible only in speaker view:
 Based on these results:
 
 - Investigate causes of delays on the Coastal Express and Harbour–Airport routes
-- Review peak-hour scheduling on Central–East
+- Review peak-hour scheduling on Central–East to close the gap with off-peak performance
+- Use the University Line and West Loop as benchmarks for network-wide improvement
 
 ::: {.notes}
 Remember to explain how each recommendation relates to the table in the previous slide.
@@ -1141,7 +1145,7 @@ Speaker view (@fig-speaker-view) displays:
 - Elapsed time
 - Speaker notes
 
-![Speaker view for a slide with notes](images/presentations-giving-the-talk-speaker-view.png){#fig-speaker-view .border fig-alt="The revealjs speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
+![Speaker view for a slide with notes](images/presentations-giving-the-talk-speaker-view.png){#fig-speaker-view .border fig-alt="The revealjs speaker view for a presentation using the dark moon theme. The left side shows the current slide, titled Recommendations, with three bullet points. The right side shows a smaller preview of the upcoming slide, the Next steps section title, above a timer and the current clock time. Below the timer, a Notes section reads: Remember to explain how each recommendation relates to the table in the previous slide."}
 
 ### Navigation
 
@@ -1343,8 +1347,15 @@ format:
 ---
 ```
 
-Setting `hash-type: number` creates predictable URLs (`#/3` for slide 3 or `#/2/1` for section 2, slide 1), making it easier for attendees to share or return to specific slides.
+Setting `hash-type: number` creates URLs based on each slide's position rather than its title, making it easier for attendees to share or return to specific slides.
+Positions are counted from zero, and each section forms a vertical stack that starts with the section's title slide.
+In `punctuality.qmd`, for example, the title slide is `#/`, the "Punctuality" section slide is `#/1`, and the "On-time performance" slide, the first slide in that section, is `#/1/1`.
 `history: true` pushes each slide change to the browser history, allowing users to navigate back and forth with the browser's back and forward buttons.
+
+::: callout-note
+To count positions from one instead of zero, also set `hash-one-based-index: true`.
+The "Punctuality" section slide then becomes `#/2`, and the "On-time performance" slide becomes `#/2/2`.
+:::
 
 ### Slide tone
 
