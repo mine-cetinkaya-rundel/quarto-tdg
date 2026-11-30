@@ -6,7 +6,7 @@
 # images.
 #
 # Run from any directory:
-#   ./_examples/presentations/presenting/build-speaker-view.sh
+#   ./_examples/presentations/giving-the-talk/build-speaker-view.sh
 #
 # Requirements: Node.js, Playwright (npm install playwright), ImageMagick
 
@@ -14,7 +14,7 @@ set -e
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
-OUT="$ROOT/images/presentations-presenting-speaker-view.png"
+OUT="$ROOT/images/presentations-giving-the-talk-speaker-view.png"
 
 cd "$DIR"
 quarto render _speaker-notes.qmd --to revealjs

@@ -56,30 +56,28 @@ See the Pandoc documentation on [structuring the slide show](https://pandoc.org/
 :::
 
 The rest of this chapter builds on this example, roughly in the order you'll need things as you develop a presentation.
-[Authoring] covers the building blocks of slide content: title slides, slide breaks, columns, tabsets, images, media, and layout helpers.
-[Code] shows how to display code and control its output on slides.
-[Animation] introduces transitions, incremental lists, fragments, and auto-animate for revealing content step by step.
-[Customizing appearance] covers presentation size, slide numbers, themes, brand, and custom CSS.
-[Presenting] walks through the tools you'll use in front of an audience, such as speaker notes, navigation, and the chalkboard.
-[Sharing] explains how to distribute your slides as a self-contained HTML file, as a PDF, or by publishing them online.
-Finally, [Accessibility] offers guidance on making your presentations usable by everyone in your audience.
+[What's different about slides] explains how a Quarto document becomes a slide deck, and [A quick tour] gives you a short look at what's possible, with links to the details.
+The sections after that are organized around what you're trying to do:
+[Fitting content on a slide], [Showing code and results], [Revealing things step by step], [Making it look like yours], and [Giving the talk].
+Finally, [Sharing] explains how to distribute your slides, and [Accessibility] offers guidance on making your presentations usable by everyone in your audience.
 
-## Authoring
+## What's different about slides
 
-### Title slide
+A presentation is still a Quarto document: the same markdown, YAML, and code cells you use elsewhere all work.
+A few things behave differently once the output is a deck of slides, though, and knowing them up front explains why many of the features in this chapter exist:
 
-The title slide is auto-generated from YAML metadata:
-
-````{.yaml .code-overflow-wrap filename="title-slide.qmd"}
-{{< include _examples/presentations/authoring/title-slide.qmd >}}
-````
-
-![Title slide for a presentation](images/presentations-authoring-title-slide-slide-1.png){#fig-title-slide .border fig-alt="A title slide with a title, subtitle, author name, and date formatted as MMMM DD, YYYY."}
-
-If you prefer to skip automatic title slide generation, you can omit `title` and `author` fields.
-
-You can customize the title slide further, for example by changing its alignment or replacing it with your own template.
-See the [title slide documentation](https://quarto.org/docs/presentations/revealjs/advanced.html#title-slide) for details.
+- **Headings demarcate slides and become slide titles.**
+  The structure of your document determines how it's split into slides (see [Section and slide breaks]).
+- **The title slide comes from your metadata.**
+  You don't write a title slide; Quarto builds one from your YAML (see [Title slide]).
+- **Slides have a fixed size.**
+  Content doesn't flow onto the next slide when it runs out of room, so you'll often need to make it fit (see [Presentation size] and [Fitting content on a slide]).
+- **Code is hidden by default.**
+  Presentation formats default to `echo: false`, so code cells show their output but not their source (see [Showing code and results]).
+- **Your audience watches it unfold.**
+  You can reveal content step by step and use speaker tools while you present (see [Revealing things step by step] and [Giving the talk]).
+- **A `revealjs` presentation is a web page.**
+  That makes interactive content possible, but it also affects how you share it (see [Sharing]).
 
 ### Section and slide breaks
 
@@ -108,6 +106,77 @@ Content for second slide in Section 2.
 ```
 
 You can customize this behavior using the `slide-level` option in YAML, e.g., `slide-level: 1` to use level 1 headings for slide breaks. 
+
+### Title slide
+
+The title slide is auto-generated from YAML metadata:
+
+````{.yaml .code-overflow-wrap filename="title-slide.qmd"}
+{{< include _examples/presentations/whats-different/title-slide.qmd >}}
+````
+
+![Title slide for a presentation](images/presentations-whats-different-title-slide-slide-1.png){#fig-title-slide .border fig-alt="A title slide with a title, subtitle, author name, and date formatted as MMMM DD, YYYY."}
+
+If you prefer to skip automatic title slide generation, you can omit `title` and `author` fields.
+
+You can customize the title slide further, for example by changing its alignment or replacing it with your own template.
+See the [title slide documentation](https://quarto.org/docs/presentations/revealjs/advanced.html#title-slide) for details.
+
+### Presentation size
+
+Reveal slides default to 1050 × 700 pixels, an aspect ratio close to most laptop screens. 
+Reveal scales content automatically to fit the viewer's display without changing the layout, but you can adjust the base dimensions, the margin around content, and the scaling limits:
+
+``` {.yaml filename="presentation.qmd"}
+---
+format:
+  revealjs:
+    width: 1050
+    height: 700
+    margin: 0.1
+    min-scale: 0.2
+    max-scale: 2.0
+---
+```
+
+Changing `width` and `height` affects the coordinate space for all absolute positioning and layout calculations, so pick values early and design your slides around them.
+
+## A quick tour
+
+Before getting into the details, here's a quick look at what you can do with a `revealjs` presentation.
+Each item links to the section that covers it, so you can skip to what you need and come back to the rest later.
+
+- **Lay out content** by placing it side by side with [Multiple columns], group alternatives in [Tabsets], shrink or scroll dense slides ([Content overflow]), embed video and web pages ([Embedding media]), and add [Asides and footnotes].
+- **Show code** by highlighting lines and step through them ([Code highlighting]), explain code with [Code annotation], and place output next to the code that produced it ([Output location]).
+- **Reveal content step by step** with [Incremental lists], [Pauses], [Fragments], and [Auto-animate].
+- **Make it look like yours** by choosing from built-in [Themes], apply your organization's [Brand], and add a [Footer and logo] or [Slide backgrounds].
+- **Give the talk** by presenting with [Speaker notes], draw on slides with the [Chalkboard], and jump around with [Navigation] tools.
+- **Share it** by distributing your slides as [Self-contained files], [Export to PDF], or publish them online ([Publishing]).
+
+@fig-tour shows a few of these features in action.
+
+::: {#fig-tour layout-ncol=3}
+
+![Tabsets group related content into panels on one slide](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tour-tabsets .border fig-alt="A slide with tabbed content panels, where only the first tab is visible."}
+
+![A footer, an aside, and a footnote hold peripheral content](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-tour-footer-aside-footnote .border fig-alt="A slide with body text, a smaller aside and a numbered footnote near the bottom, and a footer centered at the bottom edge."}
+
+![Line highlighting draws attention to specific lines of code](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-tour-code-highlighting .border fig-alt="A slide with a Python code block in which lines 2 and 4 are highlighted and the other lines are dimmed."}
+
+![Code annotations explain code line by line](images/presentations-showing-code-code-annotation-slide-1.png){#fig-tour-code-annotation .border fig-alt="A slide with a Python code block with circled numbers next to three lines, and a numbered list of explanations below the code."}
+
+![A `_brand.yml` file sets colors and fonts](images/presentations-look-like-yours-brand-slide-2.png){#fig-tour-brand .border fig-alt="A slide with a dark green background, a heading in a heavy rounded display font, bullet points in a narrow sans-serif font, and a one-line code block."}
+
+![Speaker view shows notes, the next slide, and a timer](images/presentations-giving-the-talk-speaker-view.png){#fig-tour-speaker-view .border fig-alt="The Reveal speaker view, showing the current slide on the left and the upcoming slide, a timer, and speaker notes on the right."}
+
+A few of the features available in `revealjs` presentations
+
+:::
+
+## Fitting content on a slide
+
+Because slides have a fixed size, much of the work of building a presentation is deciding how to arrange content so it fits.
+This section covers tools for arranging content on a slide: columns and tabsets, options for dense slides and images, embedded media, helpers for stacking and positioning elements, and asides and footnotes for peripheral content.
 
 ### Multiple columns
 
@@ -158,10 +227,10 @@ The same syntax can be used to create more than two columns, e.g., three columns
 You can create tabbed content panels:
 
 ``` markdown
-{{< include _examples/presentations/authoring/tabbed-content.qmd >}}
+{{< include _examples/presentations/fitting-content/tabbed-content.qmd >}}
 ```
 
-![Slide with tabbed content](images/presentations-authoring-tabbed-content-slide-1.png){#fig-tabbed-content .border fig-alt="A slide with tabbed content panels, where only the first tab is visible."}
+![Slide with tabbed content](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tabbed-content .border fig-alt="A slide with tabbed content panels, where only the first tab is visible."}
 
 ::: callout-note
 When printing to PDF, only the first tab will be visible.
@@ -323,82 +392,6 @@ This content will be vertically centered.
 
 This is separate from `center: true` in YAML, which centers *all* slides, and `center-title-slide`, which controls only the title slide.
 
-### Slide backgrounds
-
-You can customize individual slide backgrounds using heading attributes.
-Some options include:
-
-- Color backgrounds:
-
-    ``` markdown
-    ## Slide title {background-color="aquamarine"}
-    
-    Content on colored background.
-    ```
-
-- Gradient backgrounds:
-
-``` markdown
-## Gradient slide {background-gradient="linear-gradient(to right, red, blue)"}
-```
-
-- Image backgrounds:
-
-``` markdown
-## Image background {background-image="image.jpg" background-size="cover" background-opacity="0.5"}
-```
-
-- Video backgrounds:
-
-``` markdown
-## Video background {background-video="video.mp4" background-video-loop="true" background-video-muted="true"}
-```
-
-For title slides, use `title-slide-attributes` in YAML to set background options:
-
-``` {.yaml filename="presentation.qmd"}
----
-title: My Presentation
-format: revealjs
-title-slide-attributes:
-  data-background-image: images/background.jpg
-  data-background-size: cover
----
-```
-
-### Footer and logo
-
-You can add consistent branding across slides:
-
-``` {.yaml filename="presentation.qmd"}
----
-format:
-  revealjs:
-    footer: Company Name - Conference 2024
-    logo: 
-      path: images/logo.png
-      alt: Company Name logo
----
-```
-
-Remove footer from specific slides:
-
-``` markdown
-## Full screen slide {footer="false"}
-```
-
-Or use a custom footer on individual slides:
-
-``` markdown
-## Custom footer slide
-
-Content here.
-
-::: footer
-Custom footer for this slide only.
-:::
-```
-
 ### Asides and footnotes
 
 You can add peripheral commentary with asides:
@@ -436,18 +429,18 @@ format:
 ---
 ```
 
-Footers, asides, and footnotes all sit near the bottom of a slide, so it helps to see them together.
+Footers (see [Footer and logo]), asides, and footnotes all sit near the bottom of a slide, so it helps to see them together.
 @fig-footer-aside-footnote shows all three on one slide:
 
 ```` {.markdown filename="footer-aside-footnote.qmd"}
-{{< include _examples/presentations/authoring/footer-aside-footnote.qmd >}}
+{{< include _examples/presentations/fitting-content/footer-aside-footnote.qmd >}}
 ````
 
-![A slide with a footnote, an aside, and a footer](images/presentations-authoring-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Westbrook University' is centered in small type at the very bottom edge."}
+![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Westbrook University' is centered in small type at the very bottom edge."}
 
 The aside and footnote appear in the slide's content area, with the aside first, while the footer sits below them at the bottom edge of the slide.
 
-## Code
+## Showing code and results
 
 In presentation formats (`revealjs`, `beamer`, `pptx`), Quarto defaults to `echo: false`, so code cells produce output without showing their source. 
 To display the code, set `echo: true` globally in YAML or per cell with `#| echo: true`.
@@ -492,7 +485,7 @@ def example():
 
 @fig-code-highlighting shows how the highlighted lines stand out while the other lines are dimmed.
 
-![A code block with lines 2 and 4 highlighted](images/presentations-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled Code highlighting with a four-line Python code block. Lines 2 and 4 are shown in full color, while lines 1 and 3 are greyed out."}
+![A code block with lines 2 and 4 highlighted](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled Code highlighting with a four-line Python code block. Lines 2 and 4 are shown in full color, while lines 1 and 3 are greyed out."}
 
 #### Height
 
@@ -529,7 +522,7 @@ For executable cells, remember to set `echo: true`; otherwise the code is hidden
 
 By default, presentations show numbered markers in the code and list the explanations below the code block (@fig-code-annotation).
 
-![A code block with annotations listed below it](images/presentations-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block. Circled numbers 1, 2, and 3 appear at the right edge of lines 1, 3, and 4. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load data from a CSV file, and Remove rows with missing values."}
+![A code block with annotations listed below it](images/presentations-showing-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block. Circled numbers 1, 2, and 3 appear at the right edge of lines 1, 3, and 4. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load data from a CSV file, and Remove rows with missing values."}
 
 Use `code-annotations` to change this behavior:
 
@@ -663,63 +656,10 @@ The app runs on its own server, so your presentation stays a static HTML file:
 ```
 ````
 
-## Animation
+## Revealing things step by step
 
-### Slide transitions
-
-Reveal can animate the change between slides. 
-Set a global transition style in YAML:
-
-``` {.yaml filename="presentation.qmd"}
----
-format:
-  revealjs:
-    transition: slide
-    transition-speed: fast
----
-```
-
-The available transition types are:
-
-| Type | Effect |
-|------|--------|
-| `none` | Switch instantly |
-| `fade` | Cross fade |
-| `slide` | Slide horizontally |
-| `convex` | Slide at a convex angle |
-| `concave` | Slide at a concave angle |
-| `zoom` | Scale in from the center of the screen |
-
-Override the transition on individual slides using heading attributes:
-
-``` markdown
-## Slide title {transition="fade" transition-speed="slow"}
-```
-
-You can also specify separate in and out transitions:
-
-``` markdown
-## Slide title {transition="fade-in slide-out"}
-```
-
-Use `background-transition` to control the transition for slide backgrounds independently of content.
-
-### Pauses
-
-You can use three dots to create pauses within slides:
-
-``` markdown
-## Slide title
-
-Content before pause.
-
-. . .
-
-Content after pause.
-```
-
-These pauses work with all content types, including text, images, and code blocks.
-They can also be used to break up revealing bullet points, though we recommend using incremental lists for that purpose instead.
+Unlike a document, a presentation unfolds over time.
+Rather than showing everything on a slide at once, you can reveal it piece by piece to match what you're saying, from simple incremental lists to fine-grained fragments and animations between slides.
 
 ### Incremental lists
 
@@ -753,6 +693,23 @@ Or disable incremental for specific lists when globally enabled:
 - Appear at once
 :::
 ```
+
+### Pauses
+
+You can use three dots to create pauses within slides:
+
+``` markdown
+## Slide title
+
+Content before pause.
+
+. . .
+
+Content after pause.
+```
+
+These pauses work with all content types, including text, images, and code blocks.
+They can also be used to break up revealing bullet points, though we recommend using incremental lists for that purpose instead.
 
 ### Fragments
 
@@ -809,51 +766,49 @@ format:
 ---
 ```
 
-## Customizing appearance
+### Slide transitions
 
-### Presentation size
-
-Reveal slides default to 1050 × 700 pixels, an aspect ratio close to most laptop screens. 
-Reveal scales content automatically to fit the viewer's display without changing the layout, but you can adjust the base dimensions, the margin around content, and the scaling limits:
+Reveal can animate the change between slides. 
+Set a global transition style in YAML:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
 format:
   revealjs:
-    width: 1050
-    height: 700
-    margin: 0.1
-    min-scale: 0.2
-    max-scale: 2.0
+    transition: slide
+    transition-speed: fast
 ---
 ```
 
-Changing `width` and `height` affects the coordinate space for all absolute positioning and layout calculations, so pick values early and design your slides around them.
+The available transition types are:
 
-### Slide numbers
+| Type | Effect |
+|------|--------|
+| `none` | Switch instantly |
+| `fade` | Cross fade |
+| `slide` | Slide horizontally |
+| `convex` | Slide at a convex angle |
+| `concave` | Slide at a concave angle |
+| `zoom` | Scale in from the center of the screen |
 
-Enable slide numbers with `slide-number`. 
-Rather than just `true`, you can also specify a format string:
+Override the transition on individual slides using heading attributes:
 
-| Value | Display |
-|-------|---------|
-| `true` | Slide number only |
-| `c/t` | Current slide / total slides |
-| `c` | Current slide only |
-| `h/v` | Horizontal / vertical slide number |
-| `h.v` | Horizontal . vertical slide number |
-
-You can control when slide numbers are visible using `show-slide-number`:
-
-``` {.yaml filename="presentation.qmd"}
----
-format:
-  revealjs:
-    slide-number: c/t
-    show-slide-number: speaker   # all | print | speaker
----
+``` markdown
+## Slide title {transition="fade" transition-speed="slow"}
 ```
 
+You can also specify separate in and out transitions:
+
+``` markdown
+## Slide title {transition="fade-in slide-out"}
+```
+
+Use `background-transition` to control the transition for slide backgrounds independently of content.
+
+## Making it look like yours
+
+The default `revealjs` look is clean and readable, but you'll often want slides that match your organization, event, or personal style.
+This section starts with the quickest options, built-in themes and brand.yml, then moves on to elements like footers, slide numbers, and backgrounds, and ends with custom CSS for full control.
 
 ### Themes
 
@@ -891,7 +846,7 @@ brand.yml is also a convenient way to set fonts for your presentation using Goog
 You can set the main font (`base`), the font used for headings (`headings`), and the font used for code (`monospace`):
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/presentations/customizing-appearance/_brand.yml >}}
+{{< include _examples/presentations/look-like-yours/_brand.yml >}}
 ```
 
 @fig-brand shows this `_brand.yml` applied to a short presentation.
@@ -899,9 +854,9 @@ The headings use Chango, body text uses Abel, code uses JetBrains Mono, and the 
 
 ::: {#fig-brand layout-ncol=2}
 
-![Title slide](images/presentations-customizing-appearance-brand-slide-1.png){.border fig-alt="A title slide with a dark green background. The title Route Punctuality is set in a heavy, rounded display font in pale green, with the author name Dr. Sarah Okonkwo below it in a narrow sans-serif font."}
+![Title slide](images/presentations-look-like-yours-brand-slide-1.png){.border fig-alt="A title slide with a dark green background. The title Route Punctuality is set in a heavy, rounded display font in pale green, with the author name Dr. Sarah Okonkwo below it in a narrow sans-serif font."}
 
-![Content slide](images/presentations-customizing-appearance-brand-slide-2.png){.border fig-alt="A content slide with a dark green background. The heading Recommendations is in the same heavy, rounded display font. Two bullet points follow in a narrow sans-serif font; the words Coastal Express are a link shown in purple. Below the bullets, a one-line Python code block is set in a monospace font. A thin purple progress bar runs along the bottom of the slide."}
+![Content slide](images/presentations-look-like-yours-brand-slide-2.png){.border fig-alt="A content slide with a dark green background. The heading Recommendations is in the same heavy, rounded display font. Two bullet points follow in a narrow sans-serif font; the words Coastal Express are a link shown in purple. Below the bullets, a one-line Python code block is set in a monospace font. A thin purple progress bar runs along the bottom of the slide."}
 
 Slides styled with `_brand.yml`
 
@@ -911,6 +866,107 @@ Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://
 
 If you are using brand.yml across your organization's projects (e.g., for both a website and presentations), you can place `_brand.yml` in a parent directory and it will be found automatically.
 You can read about all the options available in the [Quarto documentation Guide to using brand.yml](https://quarto.org/docs/authoring/brand.html).
+
+### Footer and logo
+
+You can add consistent branding across slides:
+
+``` {.yaml filename="presentation.qmd"}
+---
+format:
+  revealjs:
+    footer: Company Name - Conference 2024
+    logo: 
+      path: images/logo.png
+      alt: Company Name logo
+---
+```
+
+Remove footer from specific slides:
+
+``` markdown
+## Full screen slide {footer="false"}
+```
+
+Or use a custom footer on individual slides:
+
+``` markdown
+## Custom footer slide
+
+Content here.
+
+::: footer
+Custom footer for this slide only.
+:::
+```
+
+### Slide numbers
+
+Enable slide numbers with `slide-number`. 
+Rather than just `true`, you can also specify a format string:
+
+| Value | Display |
+|-------|---------|
+| `true` | Slide number only |
+| `c/t` | Current slide / total slides |
+| `c` | Current slide only |
+| `h/v` | Horizontal / vertical slide number |
+| `h.v` | Horizontal . vertical slide number |
+
+You can control when slide numbers are visible using `show-slide-number`:
+
+``` {.yaml filename="presentation.qmd"}
+---
+format:
+  revealjs:
+    slide-number: c/t
+    show-slide-number: speaker   # all | print | speaker
+---
+```
+
+
+### Slide backgrounds
+
+You can customize individual slide backgrounds using heading attributes.
+Some options include:
+
+- Color backgrounds:
+
+    ``` markdown
+    ## Slide title {background-color="aquamarine"}
+    
+    Content on colored background.
+    ```
+
+- Gradient backgrounds:
+
+``` markdown
+## Gradient slide {background-gradient="linear-gradient(to right, red, blue)"}
+```
+
+- Image backgrounds:
+
+``` markdown
+## Image background {background-image="image.jpg" background-size="cover" background-opacity="0.5"}
+```
+
+- Video backgrounds:
+
+``` markdown
+## Video background {background-video="video.mp4" background-video-loop="true" background-video-muted="true"}
+```
+
+For title slides, use `title-slide-attributes` in YAML to set background options:
+
+``` {.yaml filename="presentation.qmd"}
+---
+title: My Presentation
+format: revealjs
+title-slide-attributes:
+  data-background-image: images/background.jpg
+  data-background-size: cover
+---
+```
 
 ### Custom CSS
 
@@ -976,7 +1032,9 @@ Common SCSS variables include:
 
 See the [Reveal Themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for the full list of available variables.
 
-## Presenting
+## Giving the talk
+
+Once your slides are ready, Reveal provides tools to help you while you're in front of an audience: notes only you can see, ways to move around the presentation, and options for drawing on or zooming into slides.
 
 ### Speaker notes
 
@@ -1000,7 +1058,7 @@ Speaker view (@fig-speaker-view) displays:
 - Elapsed time
 - Speaker notes
 
-![Speaker view for a slide with notes](images/presentations-presenting-speaker-view.png){#fig-speaker-view .border fig-alt="The Reveal speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
+![Speaker view for a slide with notes](images/presentations-giving-the-talk-speaker-view.png){#fig-speaker-view .border fig-alt="The Reveal speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
 
 ### Navigation
 
