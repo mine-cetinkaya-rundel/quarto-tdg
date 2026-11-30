@@ -7,11 +7,11 @@ format: revealjs
 ```{.python}
 import pandas as pd  # <1>
 arrivals = pd.read_csv("arrivals.csv")  # <2>
-arrivals["on_time"] = arrivals["delay"] <= 3  # <3>
+arrivals["on_time"] = arrivals["delay"] <= 5  # <3>
 on_time_rate = arrivals.groupby("route")["on_time"].mean()  # <4>
 ```
 
 1. Import the pandas library
 2. Load arrival records from a CSV file
-3. Flag arrivals within three minutes of schedule as on time
+3. Flag arrivals within five minutes of schedule as on time
 4. Compute the on-time rate for each route

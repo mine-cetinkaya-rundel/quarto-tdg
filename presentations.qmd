@@ -232,7 +232,7 @@ By default, this will give you two columns with equal width, but you can customi
 
 ::: {.column width="30%"}
 
-The Coastal Express has the largest gap between peak and off-peak.
+The Coastal Express and Harbour–Airport have the largest gaps between peak and off-peak.
 
 :::
 
@@ -460,7 +460,7 @@ Footers (see [Footer and logo]), asides, and footnotes all sit near the bottom o
 {{< include _examples/presentations/fitting-content/footer-aside-footnote.qmd >}}
 ````
 
-![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Fernhollow University' is centered in small type at the very bottom edge."}
+![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within five minutes of the scheduled time.' Below both, the footer 'Fernhollow University' is centered in small type at the very bottom edge."}
 
 The aside and footnote appear in the slide's content area, with the aside first, while the footer sits below them at the bottom edge of the slide.
 
@@ -481,9 +481,8 @@ The examples in this section compute each route's on-time rate from a file of ar
 #| echo: true
 #| code-line-numbers: "3,4"
 import pandas as pd
-
 arrivals = pd.read_csv("arrivals.csv")
-arrivals["on_time"] = arrivals["delay"] <= 3
+arrivals["on_time"] = arrivals["delay"] <= 5
 on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
@@ -495,9 +494,8 @@ For progressive highlighting through slide steps, use the pipe separator:
 #| echo: true
 #| code-line-numbers: "|2|3|4"
 import pandas as pd
-
 arrivals = pd.read_csv("arrivals.csv")
-arrivals["on_time"] = arrivals["delay"] <= 3
+arrivals["on_time"] = arrivals["delay"] <= 5
 on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
@@ -508,7 +506,7 @@ For non-executable code blocks, set `code-line-numbers` as an attribute instead:
 ```{.python code-line-numbers="3,4"}
 import pandas as pd
 arrivals = pd.read_csv("arrivals.csv")
-arrivals["on_time"] = arrivals["delay"] <= 3
+arrivals["on_time"] = arrivals["delay"] <= 5
 on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
@@ -538,13 +536,13 @@ Add numbered markers in code comments, then provide explanations in a list below
 ```{.python}
 import pandas as pd  # <1>
 arrivals = pd.read_csv("arrivals.csv")  # <2>
-arrivals["on_time"] = arrivals["delay"] <= 3  # <3>
+arrivals["on_time"] = arrivals["delay"] <= 5  # <3>
 on_time_rate = arrivals.groupby("route")["on_time"].mean()  # <4>
 ```
 
 1. Import the pandas library
 2. Load arrival records from a CSV file
-3. Flag arrivals within three minutes of schedule as on time
+3. Flag arrivals within five minutes of schedule as on time
 4. Compute the on-time rate for each route
 ````
 
@@ -553,7 +551,7 @@ For executable cells, remember to set `echo: true`; otherwise the code is hidden
 
 By default, presentations show numbered markers in the code and list the explanations below the code block (@fig-code-annotation).
 
-![A code block with annotations listed below it](images/presentations-showing-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block that reads arrival records with pandas. Circled numbers 1 to 4 appear at the right edge of each line. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load arrival records from a CSV file, Flag arrivals within three minutes of schedule as on time, and Compute the on-time rate for each route."}
+![A code block with annotations listed below it](images/presentations-showing-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block that reads arrival records with pandas. Circled numbers 1 to 4 appear at the right edge of each line. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load arrival records from a CSV file, Flag arrivals within five minutes of schedule as on time, and Compute the on-time rate for each route."}
 
 Use `code-annotations` to change this behavior:
 
@@ -763,7 +761,7 @@ Or disable incremental for specific lists when globally enabled:
 ``` markdown
 ::: {.nonincremental}
 - Data source: Q4 timetable records
-- On time: within three minutes of schedule
+- On time: within five minutes of schedule
 :::
 ```
 
@@ -778,7 +776,7 @@ Off-peak services run on time more often than peak services on every route.
 
 . . .
 
-The Coastal Express shows the largest gap: 65% at peak versus 79% off-peak.
+The Coastal Express shows one of the largest gaps: 65% at peak versus 79% off-peak.
 ```
 
 These pauses work with all content types, including text, images, and code blocks.
