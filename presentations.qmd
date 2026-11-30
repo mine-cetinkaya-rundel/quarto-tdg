@@ -44,10 +44,25 @@ The rendered output of `punctuality.qmd`
 
 :::
 
+Where the preview opens depends on your tool: in Positron and RStudio it appears in the Viewer pane, while from the command line it opens in your web browser.
+In RStudio, you can change where the preview appears using the settings (gear) menu on the editor toolbar: choose *Preview in Viewer Pane*, *Preview in Window* to open it in your browser, or *(No Preview)*.
+Since a `revealjs` presentation is just an HTML file, you can always open it in a full browser window too, which is often easier for reviewing slides at their intended size.
+Use the arrow keys (or Space) to move between slides, and press `F` to go full screen or `S` to open speaker view.
+See [Navigation] for more ways to move around a presentation.
+
 ::: callout-note
 Throughout this chapter, we use level 1 headings for section breaks and level 2 headings for slide breaks.
 See the Pandoc documentation on [structuring the slide show](https://pandoc.org/MANUAL.html#structuring-the-slide-show) for additional details on how headings map to slides.
 :::
+
+The rest of this chapter builds on this example, roughly in the order you'll need things as you develop a presentation.
+[Authoring] covers the building blocks of slide content: title slides, slide breaks, columns, tabsets, images, media, and layout helpers.
+[Code] shows how to display code and control its output on slides.
+[Animation] introduces transitions, incremental lists, fragments, and auto-animate for revealing content step by step.
+[Customizing appearance] covers presentation size, slide numbers, themes, brand, and custom CSS.
+[Presenting] walks through the tools you'll use in front of an audience, such as speaker notes, navigation, and the chalkboard.
+[Sharing] explains how to distribute your slides as a self-contained HTML file, as a PDF, or by publishing them online.
+Finally, [Accessibility] offers guidance on making your presentations usable by everyone in your audience.
 
 ## Authoring
 
@@ -63,20 +78,8 @@ The title slide is auto-generated from YAML metadata:
 
 If you prefer to skip automatic title slide generation, you can omit `title` and `author` fields.
 
-By default, the title slide is centered while all other slides are top-aligned. 
-To disable centering on the title slide, set `center-title-slide: false`. 
-For full control, you can replace the title slide entirely by supplying a custom `title-slide.html` template partial:
-
-````{.yaml .code-overflow-wrap filename="title-slide.qmd"}
----
-title: Route Punctuality
-author: Dr. Sarah Okonkwo
-format:
-  revealjs:
-    template-partials:
-      - title-slide.html
----
-````
+You can customize the title slide further, for example by changing its alignment or replacing it with your own template.
+See the [title slide documentation](https://quarto.org/docs/presentations/revealjs/advanced.html#title-slide) for details.
 
 ### Section and slide breaks
 
@@ -209,39 +212,42 @@ Some introductory text.
 Note that `.r-stretch` only applies to non-nested images. 
 Images inside columns, fragments, or other custom divs are ignored unless you add `.r-stretch` to the outer div explicitly.
 
+If you'd rather keep images at their natural size, you can opt out of auto-stretching.
+Add the `.nostretch` class to a slide heading to turn it off for that slide, or set `auto-stretch: false` to turn it off for the whole presentation:
+
+``` {.yaml filename="presentation.qmd"}
+---
+format:
+  revealjs:
+    auto-stretch: false
+---
+```
+
+``` markdown
+## Slide title {.nostretch}
+
+![](my-image.png)
+```
+
 ### Embedding media
 
 Beyond background videos (see [Slide backgrounds]), you can embed media directly in slide content.
 
 #### Videos
 
-Use standard markdown image syntax with a video file:
+Use Quarto's `video` shortcode to embed a local video file:
 
 ```markdown
 ## Video demo
 
-![](demo.mp4)
+{{{< video demo.mp4 width="600" >}}}
 ```
 
-For more control, use HTML5 video attributes:
+The `video` shortcode also supports YouTube, Vimeo, and other hosted videos:
 
 ```markdown
 ## Video demo
 
-<video src="demo.mp4" controls width="600"></video>
-```
-
-Or use a fenced div with Quarto's video shortcode:
-
-```markdown
-## Video demo
-
-{{< video demo.mp4 width="600" >}}
-```
-
-The video shortcode also supports YouTube, Vimeo, and other hosted videos:
-
-```markdown
 {{{< video https://www.youtube.com/embed/VIDEO_ID >}}}
 ```
 
@@ -249,13 +255,13 @@ The video shortcode also supports YouTube, Vimeo, and other hosted videos:
 
 Embed external web content using HTML iframes:
 
-```markdown
+````markdown
 ## Live demo
 
 ```{=html}
 <iframe src="https://example.com/app" width="900" height="500" frameborder="0"></iframe>
 ```
-```
+````
 
 For interactive applications that need to respond to user input during a presentation, set `sandbox="allow-scripts allow-same-origin"` if the iframe content requires JavaScript.
 
@@ -283,7 +289,7 @@ Positions are relative to the slide's coordinate space (1050 × 700 by default; 
 #### Stacking
 
 The `.r-stack` class centers multiple elements on top of each other. 
-Combine it with fragments to incrementally reveal layered content:
+Combine it with fragments (see [Fragments]) to incrementally reveal layered content:
 
 ``` markdown
 ::: {.r-stack}
@@ -480,7 +486,7 @@ Quarto's code annotation feature helps you explain code step-by-step.
 Add numbered markers in code comments, then provide explanations in a list below:
 
 ````markdown
-```{.python code-line-numbers="true"}
+```{.python}
 import pandas as pd  # <1>
 
 df = pd.read_csv("data.csv")  # <2>
@@ -491,6 +497,9 @@ df = df.dropna()  # <3>
 2. Load data from a CSV file
 3. Remove rows with missing values
 ````
+
+Annotations work the same way in executable (```` ```{python} ````) and non-executable (```` ```{.python} ````) code blocks.
+For executable cells, remember to set `echo: true`; otherwise the code is hidden but the annotation list still appears on its own.
 
 By default, annotations appear as numbered markers that reveal explanations on hover or click. 
 Use `code-annotations` to change this behavior:
@@ -508,18 +517,6 @@ format:
 | `hover` | Show annotation on hover (default) |
 | `select` | Show annotation on click |
 | `below` | Display all annotations below the code block |
-
-For executable code cells, place annotations in the source code rather than using cell options:
-
-````markdown
-```{python}
-import pandas as pd  # <1>
-df = pd.read_csv("data.csv")  # <2>
-```
-
-1. Import pandas
-2. Load the data
-````
 
 ### Controlling output
 
@@ -573,7 +570,7 @@ ax.plot([1, 2, 3])
 ```
 ````
 
-To control the *displayed* size of the output image independently of its generated dimensions, use `out-width` and `out-height`, which accept CSS values and work at the cell level with both engines:
+To control the *displayed* size of the output image independently of its generated dimensions, use `out-width` and `out-height` (`knitr` only), which accept CSS values and are set at the cell level:
 
 ```` markdown
 ```{r}
@@ -614,6 +611,7 @@ Example:
 ```{python}
 #| output-location: column
 import matplotlib.pyplot as plt
+
 plt.plot([1, 2, 3])
 plt.show()
 ```
@@ -625,7 +623,16 @@ Presentations can incorporate interactive content using Observable JS or Shiny.
 This allows you to embed reactive inputs and outputs directly in slides, turning a presentation into a live application. 
 See the [Observable](https://quarto.org/docs/interactive/ojs/) and [Shiny](https://quarto.org/docs/interactive/shiny/) documentation for details.
 
-An alternative approach is to add an interactive document hosted on Posit Connect or another platform as an iframe.
+An alternative approach is to add an interactive document hosted on Posit Connect or another platform as an iframe (see [iframes]).
+The app runs on its own server, so your presentation stays a static HTML file:
+
+````markdown
+## Route explorer
+
+```{=html}
+<iframe src="https://connect.example.com/route-explorer/" width="100%" height="550" frameborder="0"></iframe>
+```
+````
 
 ## Animation
 
@@ -1026,7 +1033,7 @@ format:
 
 ::: callout-note
 The Chalkboard plugin is not compatible with `embed-resources: true`. 
-Using both will result in an error.
+Using both will cause rendering to fail with an error.
 :::
 
 ### Other presenting features
