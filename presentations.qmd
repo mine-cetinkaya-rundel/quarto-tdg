@@ -26,7 +26,7 @@ This chapter focuses on the `revealjs` format, though the basic syntax we descri
 ## Your first presentation
 
 The best way to learn Quarto presentations is to start with a working example. 
-The following presentation demonstrates many of the features you'll use most often: a custom theme, incremental bullet points, code with side-by-side output, and speaker notes. 
+The following presentation demonstrates several features you'll use often: a built-in theme, a section break, a cross-referenced table, a footer and slide numbers, and speaker notes. 
 You can copy this into a new `.qmd` file and render it to see the result immediately, then modify it to explore how each option works. 
 
 ````{.markdown .code-overflow-wrap filename="punctuality.qmd"}
@@ -53,11 +53,6 @@ Since a `revealjs` presentation is just an HTML file, you can always open it in 
 
 Once the preview is open, use the arrow keys (or Space) to move between slides, and press `F` to go full screen or `S` to open speaker view.
 See [Navigation] for more ways to move around a presentation.
-
-::: callout-note
-Throughout this chapter, we use level 1 headings for section breaks and level 2 headings for slide breaks.
-See the Pandoc documentation on [structuring the slide show](https://pandoc.org/MANUAL.html#structuring-the-slide-show) for additional details on how headings map to slides.
-:::
 
 The rest of this chapter builds on this example, roughly in the order you'll need things as you develop a presentation.
 [What's different about slides] explains how a Quarto document becomes a slide deck, and [A quick tour] gives you a short look at what's possible, with links to the details.
@@ -111,6 +106,11 @@ Content for second slide in Section 2.
 
 You can customize this behavior using the `slide-level` option in YAML, e.g., `slide-level: 1` to use level 1 headings for slide breaks. 
 
+::: callout-note
+Throughout this chapter, we use level 1 headings for section breaks and level 2 headings for slide breaks.
+See the Pandoc documentation on [structuring the slide show](https://pandoc.org/MANUAL.html#structuring-the-slide-show) for additional details on how headings map to slides.
+:::
+
 ### Title slide
 
 The title slide is auto-generated from YAML metadata:
@@ -128,8 +128,8 @@ See the [title slide documentation](https://quarto.org/docs/presentations/reveal
 
 ### Presentation size
 
-Reveal slides default to 1050 × 700 pixels, an aspect ratio close to most laptop screens. 
-Reveal scales content automatically to fit the viewer's display without changing the layout, but you can adjust the base dimensions, the margin around content, and the scaling limits:
+`revealjs` slides default to 1050 × 700 pixels, an aspect ratio close to most laptop screens. 
+`revealjs` scales content automatically to fit the viewer's display without changing the layout, but you can adjust the base dimensions, the margin around content, and the scaling limits:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
@@ -150,12 +150,12 @@ Changing `width` and `height` affects the coordinate space for all absolute posi
 Before getting into the details, here's a quick look at what you can do with a `revealjs` presentation.
 Each item links to the section that covers it, so you can skip to what you need and come back to the rest later.
 
-- **Lay out content** by placing it side by side with [Multiple columns], group alternatives in [Tabsets], shrink or scroll dense slides ([Content overflow]), embed video and web pages ([Embedding media]), and add [Asides and footnotes].
-- **Show code** by highlighting lines and step through them ([Code highlighting]), explain code with [Code annotation], and place output next to the code that produced it ([Output location]).
+- **Lay out content** by placing it side by side with [Multiple columns], grouping alternatives in [Tabsets], shrinking or scrolling dense slides ([Content overflow]), embedding video and web pages ([Embedding media]), and adding [Asides and footnotes].
+- **Show code** by highlighting lines and stepping through them ([Code highlighting]), explaining code with [Code annotation], and placing output next to the code that produced it ([Output location]).
 - **Reveal content step by step** with [Incremental lists], [Pauses], [Fragments], and [Auto-animate].
-- **Make it look like yours** by choosing from built-in [Themes], apply your organization's [Brand], and add a [Footer and logo] or [Slide backgrounds].
-- **Give the talk** by presenting with [Speaker notes], draw on slides with the [Chalkboard], and jump around with [Navigation] tools.
-- **Share it** by distributing your slides as [Self-contained files], [Export to PDF], or publish them online ([Publishing]).
+- **Make it look like yours** by choosing from built-in [Themes], applying your organization's [Brand], and adding a [Footer and logo] or [Slide backgrounds].
+- **Give the talk** by presenting with [Speaker notes], drawing on slides with the [Chalkboard], and jumping around with [Navigation] tools.
+- **Share it** by distributing your slides as [Self-contained files], exporting them to PDF ([Export to PDF]), or publishing them online ([Publishing]).
 
 @fig-tour shows a few of these features in action.
 
@@ -171,7 +171,7 @@ Each item links to the section that covers it, so you can skip to what you need 
 
 ![A `_brand.yml` file sets colors and fonts](images/presentations-look-like-yours-brand-slide-2.png){#fig-tour-brand .border fig-alt="A slide with a dark green background, a heading in a heavy rounded display font, bullet points in a narrow sans-serif font, and a one-line code block."}
 
-![Speaker view shows notes, the next slide, and a timer](images/presentations-giving-the-talk-speaker-view.png){#fig-tour-speaker-view .border fig-alt="The Reveal speaker view, showing the current slide on the left and the upcoming slide, a timer, and speaker notes on the right."}
+![Speaker view shows notes, the next slide, and a timer](images/presentations-giving-the-talk-speaker-view.png){#fig-tour-speaker-view .border fig-alt="The revealjs speaker view, showing the current slide on the left and the upcoming slide, a timer, and speaker notes on the right."}
 
 A few of the features available in `revealjs` presentations
 
@@ -250,7 +250,7 @@ For slides with dense content, use the `.smaller` class to reduce font size:
 Lots of content here...
 ```
 
-You can enable scrolling for slides that exceed the viewport:
+You can enable scrolling for slides whose content is taller than the slide:
 
 ``` markdown
 ## Scrollable slide {.scrollable}
@@ -336,7 +336,9 @@ Embed external web content using HTML iframes:
 ```
 ````
 
-For interactive applications that need to respond to user input during a presentation, set `sandbox="allow-scripts allow-same-origin"` if the iframe content requires JavaScript.
+By default, content in an iframe can run JavaScript, so interactive applications work without any extra attributes.
+If you want to limit what embedded content can do, add a `sandbox` attribute, which blocks most capabilities, and then list the ones to allow back.
+For example, `sandbox="allow-scripts allow-same-origin"` lets the embedded page run its scripts while blocking things like pop-ups and form submission.
 
 ::: callout-tip
 Consider using `preview-links: auto` (see [Preview links]) for simpler cases where you just want to show a linked webpage without leaving the presentation.
@@ -344,7 +346,7 @@ Consider using `preview-links: auto` (see [Preview links]) for simpler cases whe
 
 ### Layout helpers
 
-Reveal provides several utility classes for positioning and sizing content on slides.
+`revealjs` provides several utility classes for positioning and sizing content on slides.
 
 #### Absolute positioning
 
@@ -401,7 +403,6 @@ This is separate from `center: true` in YAML, which centers *all* slides, and `c
 You can add peripheral commentary with asides:
 
 ``` markdown
-
 ## Slide title
 
 Main content here.
@@ -409,17 +410,14 @@ Main content here.
 ::: {.aside}
 Additional context displayed at bottom.
 :::
-
 ```
 
 For footnotes, use standard markdown syntax:
 
 ``` markdown
-
 This is a statement[^1].
 
 [^1]: This is the footnote text.
-
 ```
 
 By default, footnotes appear on the slide where they are defined. 
@@ -453,10 +451,11 @@ To display the code, set `echo: true` globally in YAML or per cell with `#| echo
 
 #### Code highlighting
 
-You can highlight specific lines in code blocks:
+You can highlight specific lines in code blocks (remember that executable cells also need `echo: true` to show their code on a slide):
 
 ````` markdown
 ```{python}
+#| echo: true
 #| code-line-numbers: "2,4"
 def example():
     highlighted = True  # Line 2
@@ -469,6 +468,7 @@ For progressive highlighting through slide steps, use the pipe separator:
 
 ````` markdown
 ```{python}
+#| echo: true
 #| code-line-numbers: "|1|2|3"
 first_step = 1
 second_step = 2
@@ -552,7 +552,7 @@ As described in [Image sizing], Quarto's `auto-stretch` feature expands a single
 This applies to computational output as well.
 Disable it globally with `auto-stretch: false` in YAML, or per-slide by adding `.nostretch` to the slide heading.
 
-By default, `revealjs` generates figures at 9 × 5 inches.
+By default, `revealjs` generates figures at 9 × 5 inches (see [figure options](https://quarto.org/docs/computations/execution-options.html#figure-options) in the Quarto documentation for the defaults in other formats).
 For explicit control, use `fig-width` and `fig-height` (in inches) to set the physical dimensions of generated figures.
 At the document level, these apply to both engines:
 
@@ -585,7 +585,7 @@ plot(cars)
 ```
 ````
 
-With the `jupyter` engine, `fig-width` and `fig-height` have no effect at the cell level therefore they must be set at the document or project level.
+With the `jupyter` engine, `fig-width` and `fig-height` have no effect at the cell level, so they must be set at the document or project level.
 For cell-level control with Matplotlib, set the figure size directly in Python:
 
 ```` markdown
@@ -636,6 +636,7 @@ Example:
 
 ````` markdown
 ```{python}
+#| echo: true
 #| output-location: column
 import matplotlib.pyplot as plt
 
@@ -744,7 +745,7 @@ Other available fragment classes include `.fade-out`, `.fade-right`, `.fade-down
 ### Auto-animate
 
 Quarto can automatically animate elements across adjacent slides. 
-Add the `auto-animate` attribute to two consecutive slides, and Reveal will animate all matching elements between them:
+Add the `auto-animate` attribute to two consecutive slides, and `revealjs` will animate all matching elements between them:
 
 ``` markdown
 ## Slide 1 {auto-animate=true}
@@ -773,7 +774,7 @@ format:
 
 ### Slide transitions
 
-Reveal can animate the change between slides. 
+`revealjs` can animate the change between slides. 
 Set a global transition style in YAML:
 
 ``` {.yaml filename="presentation.qmd"}
@@ -817,7 +818,7 @@ This section starts with the quickest options, built-in themes and brand.yml, th
 
 ### Themes
 
-Reveal includes twelve built-in themes: `default`, `beige`, `blood`, `dark`, `dracula`, `league`, `moon`, `night`, `serif`, `simple`, `sky`, and `solarized`.
+`revealjs` includes twelve built-in themes: `default`, `beige`, `blood`, `dark`, `dracula`, `league`, `moon`, `night`, `serif`, `simple`, `sky`, and `solarized`.
 
 Set a theme in YAML:
 
@@ -830,7 +831,7 @@ format:
 ```
 
 Beyond the built-in themes, you can customize any theme using SCSS variables or create entirely new themes. 
-See the [Reveal Themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for details.
+See the [`revealjs` themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for details.
 
 ### Brand
 
@@ -869,7 +870,7 @@ Slides styled with `_brand.yml`
 
 Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net), which is a GDPR compliant alternative to Google Fonts.
 
-If you are using brand.yml across your organization's projects (e.g., for both a website and presentations), you can place `_brand.yml` in a parent directory and it will be found automatically.
+If your presentation is part of a Quarto project (e.g., alongside a website), you can place `_brand.yml` at the root of the project and it will be applied to every document in the project, including presentations in subdirectories.
 You can read about all the options available in the [Quarto documentation Guide to using brand.yml](https://quarto.org/docs/authoring/brand.html).
 
 ### Footer and logo
@@ -929,7 +930,6 @@ format:
 ---
 ```
 
-
 ### Slide backgrounds
 
 You can customize individual slide backgrounds using heading attributes.
@@ -979,22 +979,21 @@ Beyond brand.yml and built-in themes, you can add custom styles using CSS or SCS
 
 #### Adding a stylesheet
 
-Reference a CSS file in YAML:
+Reference a plain CSS file with the `css` option:
 
 ```{.yaml filename="presentation.qmd"}
 ---
 format:
   revealjs:
-    theme: [default, custom.css]
+    css: custom.css
 ---
 ```
 
-The `theme` option accepts a list, applying styles in order. 
-Place your custom file after the base theme to override its defaults.
+Rules in this file are applied after the theme's styles, so they override its defaults.
 
 #### SCSS variables
 
-RevealJS themes use SCSS variables for key design tokens. 
+`revealjs` themes use SCSS variables for key design tokens. 
 Create a `.scss` file to override them:
 
 ```{.scss filename="custom.scss"}
@@ -1023,6 +1022,9 @@ format:
 ---
 ```
 
+The `theme` option accepts a list, applying styles in order. 
+Place your custom file after the base theme to override its defaults.
+
 Common SCSS variables include:
 
 | Variable | Purpose |
@@ -1035,11 +1037,11 @@ Common SCSS variables include:
 | `$code-block-bg` | Code block background |
 | `$code-color` | Inline code color |
 
-See the [Reveal Themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for the full list of available variables.
+See the [`revealjs` themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for the full list of available variables.
 
 ## Giving the talk
 
-Once your slides are ready, Reveal provides tools to help you while you're in front of an audience: notes only you can see, ways to move around the presentation, and options for drawing on or zooming into slides.
+Once your slides are ready, `revealjs` provides tools to help you while you're in front of an audience: notes only you can see, ways to move around the presentation, and options for drawing on or zooming into slides.
 
 ### Speaker notes
 
@@ -1063,11 +1065,11 @@ Speaker view (@fig-speaker-view) displays:
 - Elapsed time
 - Speaker notes
 
-![Speaker view for a slide with notes](images/presentations-giving-the-talk-speaker-view.png){#fig-speaker-view .border fig-alt="The Reveal speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
+![Speaker view for a slide with notes](images/presentations-giving-the-talk-speaker-view.png){#fig-speaker-view .border fig-alt="The revealjs speaker view. The left side shows the current slide, titled Recommendations, with two bullet points. The right side shows a smaller preview of the upcoming slide, titled Next steps, above a timer reading 00:00:01 and the current clock time. Below the timer, a Notes section reads: Remind the audience how each recommendation relates to the on-time table. Pause for questions before moving on."}
 
 ### Navigation
 
-When presenting, Reveal provides several navigation tools:
+When presenting, `revealjs` provides several navigation tools:
 
 - The slide menu (bottom-left button, or press `M`) lets you jump to any slide and access presentation tools.
 - Jump to Slide (press `G`) opens a modal where you can navigate directly to a slide by number or ID.
@@ -1153,7 +1155,7 @@ Once your presentation is ready, you can share it as a self-contained HTML file,
 
 ### Self-contained files
 
-By default, a Reveal presentation references external CSS and JavaScript assets. 
+By default, a `revealjs` presentation references external CSS and JavaScript assets. 
 To produce a single portable HTML file, use `embed-resources`:
 
 ``` {.yaml filename="presentation.qmd"}
@@ -1168,7 +1170,7 @@ Note that this can slow rendering, so it's best to enable it only when you're re
 
 ### Export to PDF
 
-Reveal presentations can be exported to PDF directly from the browser:
+`revealjs` presentations can be exported to PDF directly from the browser:
 
 1. Open the presentation in Chrome, Chromium, or Firefox.
 2. Append `?print-pdf` to the URL to enter print mode, or press `E` in the open presentation.
