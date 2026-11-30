@@ -22,7 +22,6 @@ The most flexible and feature-rich of these formats is `revealjs`, which support
 HTML slides created with `revealjs` can also be printed to PDF for easier distribution, though if you have interactive features in your presentation, they will be lost in the PDF version.
 
 This chapter focuses on the `revealjs` format, though the basic syntax we describe applies to all formats.
-We will close the chapter with a complete example of a `revealjs` presentation and some tips for sharing your presentation with others as well as callouts for commonly used format-specific features in `pptx` and `beamer`.
 
 ## Your first presentation
 
@@ -44,10 +43,15 @@ The rendered output of `punctuality.qmd`
 
 :::
 
+::: callout-tip
+## Previewing your slides
+
 Where the preview opens depends on your tool: in Positron and RStudio it appears in the Viewer pane, while from the command line it opens in your web browser.
 In RStudio, you can change where the preview appears using the settings (gear) menu on the editor toolbar: choose *Preview in Viewer Pane*, *Preview in Window* to open it in your browser, or *(No Preview)*.
 Since a `revealjs` presentation is just an HTML file, you can always open it in a full browser window too, which is often easier for reviewing slides at their intended size.
-Use the arrow keys (or Space) to move between slides, and press `F` to go full screen or `S` to open speaker view.
+:::
+
+Once the preview is open, use the arrow keys (or Space) to move between slides, and press `F` to go full screen or `S` to open speaker view.
 See [Navigation] for more ways to move around a presentation.
 
 ::: callout-note
@@ -180,7 +184,7 @@ This section covers tools for arranging content on a slide: columns and tabsets,
 
 ### Multiple columns
 
-You can create side-by-side content by nesting fenced divs with the `.column` class inside a fenced div with the `.columns` class :
+You can create side-by-side content by nesting fenced divs with the `.column` class inside a fenced div with the `.columns` class:
 
 ``` markdown
 ::: {.columns}
@@ -267,7 +271,7 @@ format:
 
 ### Image sizing
 
-When a slide contains a single top-level image, Quarto's `auto-stretch` feature automatically expands it to fill the remaining vertical space (see [Image size] for details on how this applies to computational figures). 
+When a slide contains a single top-level image, Quarto's `auto-stretch` feature automatically expands it to fill the remaining vertical space (see [Figure size for code output] for details on how this applies to computational figures). 
 For manual control, use `.r-stretch` on an image to opt in to the same behavior:
 
 ``` markdown
@@ -328,7 +332,7 @@ Embed external web content using HTML iframes:
 ## Live demo
 
 ```{=html}
-<iframe src="https://example.com/app" width="900" height="500" frameborder="0"></iframe>
+<iframe src="https://example.com/app" width="900" height="500" style="border:0"></iframe>
 ```
 ````
 
@@ -542,12 +546,13 @@ format:
 
 ### Controlling output
 
-#### Image size
+#### Figure size for code output
 
 As described in [Image sizing], Quarto's `auto-stretch` feature expands a single top-level figure to fill the remaining vertical space on a slide. 
 This applies to computational output as well.
 Disable it globally with `auto-stretch: false` in YAML, or per-slide by adding `.nostretch` to the slide heading.
 
+By default, `revealjs` generates figures at 9 × 5 inches.
 For explicit control, use `fig-width` and `fig-height` (in inches) to set the physical dimensions of generated figures.
 At the document level, these apply to both engines:
 
@@ -580,7 +585,7 @@ plot(cars)
 ```
 ````
 
-With the `jupyter` engine, `fig-width` and `fig-height` have no effect at the cell level — they must be set at the document or project level.
+With the `jupyter` engine, `fig-width` and `fig-height` have no effect at the cell level therefore they must be set at the document or project level.
 For cell-level control with Matplotlib, set the figure size directly in Python:
 
 ```` markdown
@@ -613,8 +618,8 @@ format:
 
 Alternatively, set `fig-format: retina` to render at 2x resolution without choosing a specific DPI value.
 
-Like `fig-width` and `fig-height`, both `fig-dpi` and `fig-format` have no effect at the cell level with the Jupyter engine and must be set at the document or project level.
-For knitr, they can be set per cell, e.g., `#| fig-dpi: 192` or `#| fig-format: retina`.
+For knitr, `fig-dpi` and `fig-format` can also be set per cell, e.g., `#| fig-dpi: 192` or `#| fig-format: retina`.
+With the Jupyter engine, set them at the document or project level.
 
 #### Output location
 
@@ -652,7 +657,7 @@ The app runs on its own server, so your presentation stays a static HTML file:
 ## Route explorer
 
 ```{=html}
-<iframe src="https://connect.example.com/route-explorer/" width="100%" height="550" frameborder="0"></iframe>
+<iframe src="https://connect.example.com/route-explorer/" width="100%" height="550" style="border:0"></iframe>
 ```
 ````
 
@@ -812,7 +817,7 @@ This section starts with the quickest options, built-in themes and brand.yml, th
 
 ### Themes
 
-Reveal includes eleven built-in themes: `default`, `beige`, `blood`, `dark`, `dracula`, `league`, `moon`, `night`, `serif`, `simple`, `sky`, and `solarized`.
+Reveal includes twelve built-in themes: `default`, `beige`, `blood`, `dark`, `dracula`, `league`, `moon`, `night`, `serif`, `simple`, `sky`, and `solarized`.
 
 Set a theme in YAML:
 
@@ -862,7 +867,7 @@ Slides styled with `_brand.yml`
 
 :::
 
-Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net)---a GDPR compliant alternative to Google Fonts.
+Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net), which is a GDPR compliant alternative to Google Fonts.
 
 If you are using brand.yml across your organization's projects (e.g., for both a website and presentations), you can place `_brand.yml` in a parent directory and it will be found automatically.
 You can read about all the options available in the [Quarto documentation Guide to using brand.yml](https://quarto.org/docs/authoring/brand.html).
@@ -940,21 +945,21 @@ Some options include:
 
 - Gradient backgrounds:
 
-``` markdown
-## Gradient slide {background-gradient="linear-gradient(to right, red, blue)"}
-```
+    ``` markdown
+    ## Gradient slide {background-gradient="linear-gradient(to right, red, blue)"}
+    ```
 
 - Image backgrounds:
 
-``` markdown
-## Image background {background-image="image.jpg" background-size="cover" background-opacity="0.5"}
-```
+    ``` markdown
+    ## Image background {background-image="image.jpg" background-size="cover" background-opacity="0.5"}
+    ```
 
 - Video backgrounds:
 
-``` markdown
-## Video background {background-video="video.mp4" background-video-loop="true" background-video-muted="true"}
-```
+    ``` markdown
+    ## Video background {background-video="video.mp4" background-video-loop="true" background-video-muted="true"}
+    ```
 
 For title slides, use `title-slide-attributes` in YAML to set background options:
 
@@ -1068,8 +1073,8 @@ When presenting, Reveal provides several navigation tools:
 - Jump to Slide (press `G`) opens a modal where you can navigate directly to a slide by number or ID.
 - Overview mode (press `O`) shows a bird's-eye view of all slides.
 - Scroll View is an alternative view that presents slides as a vertically scrolled page rather than a click-through deck. 
-Toggle it by appending `?view=scroll` to the presentation URL, or set it as the default with `scroll-view: true` in YAML. 
-It activates automatically on small screens such as mobile devices.
+  Toggle it by appending `?view=scroll` to the presentation URL, or set it as the default with `scroll-view: true` in YAML. 
+  It activates automatically on small screens such as mobile devices.
 
 Enable browser history and disable the progress bar:
 
@@ -1127,19 +1132,20 @@ Using both will cause rendering to fail with an error.
 
 ### Other presenting features
 
-- **Slide tone** plays a subtle sound when you change slides---a helpful auditory cue, particularly for presenters who are blind or low-vision. 
-Enable it with `slide-tone: true`.
+- **Slide tone** plays a subtle sound when you change slides.
+  This auditory cue can be particularly helpful for presenters who are blind or low-vision. 
+  Enable it with `slide-tone: true`.
 
 - **Auto-slide** advances slides on a timer without any user input. 
-Set `auto-slide` to a value in milliseconds (e.g. `auto-slide: 5000` for 5 seconds). 
-Add `loop: true` to repeat the presentation continuously. 
-A play/pause control appears automatically; press `A` to toggle it.
+  Set `auto-slide` to a value in milliseconds (e.g. `auto-slide: 5000` for 5 seconds). 
+  Add `loop: true` to repeat the presentation continuously. 
+  A play/pause control appears automatically; press `A` to toggle it.
 
 - **Slide zoom** lets you zoom into any element on a slide by holding `Alt` (or `Ctrl`) and clicking on it. 
-Click again to zoom back out.
+  Click again to zoom back out.
 
 - The **Multiplex** plugin allows your audience to follow along on their own devices as you advance through slides. 
-See the [Presenting Slides documentation](https://quarto.org/docs/presentations/revealjs/presenting.html) for setup instructions.
+  See the [Presenting Slides documentation](https://quarto.org/docs/presentations/revealjs/presenting.html) for setup instructions.
 
 ## Sharing
 
@@ -1165,7 +1171,7 @@ Note that this can slow rendering, so it's best to enable it only when you're re
 Reveal presentations can be exported to PDF directly from the browser:
 
 1. Open the presentation in Chrome, Chromium, or Firefox.
-2. Append `?print-pdf` to the URL to enter print mode.
+2. Append `?print-pdf` to the URL to enter print mode, or press `E` in the open presentation.
 3. Open the browser print dialog (`Ctrl+P` / `Cmd+P`).
 4. Set Destination to **Save as PDF**, Layout to **Landscape**, Margins to **None**, and enable **Background graphics**.
 5. Save.
@@ -1179,14 +1185,14 @@ You can customize PDF export behavior with these YAML options:
 format:
   revealjs:
     pdf-separate-fragments: true
-    pdf-max-pages-per-slide: 1
+    pdf-max-pages-per-slide: 2
 ---
 ```
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `pdf-separate-fragments` | `true` | Each fragment step becomes a separate PDF page |
-| `pdf-max-pages-per-slide` | `20` | Maximum pages generated per slide (limits runaway fragment expansion) |
+| `pdf-separate-fragments` | `false` | Print each fragment step as its own PDF page; by default, all fragments appear together on one page |
+| `pdf-max-pages-per-slide` | No limit | Slides too tall for one page expand onto extra pages; this sets the maximum number of pages |
 
 To include speaker notes in the PDF, append `?print-pdf&showNotes=true` to the URL before printing. 
 Alternatively, use `?print-pdf&showNotes=separate-page` to place notes on their own pages after each slide.
@@ -1220,7 +1226,7 @@ Accessible presentations ensure all audience members can engage with your conten
 ### Structure and semantics
 
 Consider using heading levels consistently throughout your presentation, as they define the slide structure for screen readers and other assistive technologies. 
-Keeping slide content concise helps everyone follow along—not just those using assistive technologies. 
+Keeping slide content concise helps everyone follow along, not just those using assistive technologies. 
 
 ### Images and media
 
@@ -1240,7 +1246,7 @@ If your presentation includes video or audio content, consider adding captions o
 
 ### Color and contrast
 
-You should maintain sufficient contrast between text and background—WCAG recommends a minimum ratio of 4.5:1 for normal text. 
+You should maintain sufficient contrast between text and background; WCAG recommends a minimum ratio of 4.5:1 for normal text. 
 Rather than relying on color alone to convey meaning, you can pair color with text labels, patterns, or icons so that color-blind users can distinguish elements. 
 Testing your theme with a contrast checker before presenting can help catch issues early.
 
@@ -1263,7 +1269,7 @@ Setting `hash-type: number` creates predictable URLs (`#/3` for slide 3 or `#/2/
 
 ### Slide tone
 
-Presenters who are blind or low-vision may find it helpful to enable auditory feedback when slides change:
+Presenters who are blind or low-vision may find it helpful to enable auditory feedback when slides change (see [Other presenting features]):
 
 ```{.yaml filename="presentation.qmd"}
 ---
@@ -1277,4 +1283,4 @@ format:
 
 Before presenting, consider navigating your presentation using only the keyboard (arrow keys, Tab, Enter) to verify that all content is reachable. 
 If possible, you can use a screen reader to confirm that slide content is announced correctly and in a logical order. 
-You'll also want to check that all interactive elements—links, tabs, and buttons—are focusable and have appropriate labels.
+You'll also want to check that all interactive elements (e.g., links, tabs, and buttons) are focusable and have appropriate labels.
