@@ -82,26 +82,29 @@ A few things behave differently once the output is a deck of slides, though, and
 
 By default, level 1 headings (`#`) create section breaks and level 2 headings (`##`) create slide breaks.
 
-``` {.markdown filename="presentation.qmd"}
-# Section 1
+For example, `punctuality.qmd` has one section with two slides.
+If you added a second section on next steps, the outline would look like this:
 
-## Section 1, Slide 1
+``` {.markdown filename="punctuality.qmd"}
+# Punctuality
 
-Content for first slide in Section 1.
+## On-time performance
 
-## Section 1, Slide 2
+On-time rates by route, for peak and off-peak services.
 
-Content for second slide in Section 1.
+## Recommendations
 
-# Section 2
+Actions based on these results.
 
-## Section 2, Slide 1
+# Next steps
 
-Content for first slide in Section 2.
+## Timeline
 
-## Section 2, Slide 2
+When each recommendation will be reviewed.
 
-Content for second slide in Section 2.
+## Questions
+
+Discussion with route managers.
 ```
 
 You can customize this behavior using the `slide-level` option in YAML, e.g., `slide-level: 1` to use level 1 headings for slide breaks. 
@@ -161,11 +164,11 @@ Each item links to the section that covers it, so you can skip to what you need 
 
 ::: {#fig-tour layout-ncol=3}
 
-![Tabsets group related content into panels on one slide](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tour-tabsets .border fig-alt="A slide with tabbed content panels, where only the first tab is visible."}
+![Tabsets group related content into panels on one slide](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tour-tabsets .border fig-alt="A slide titled On-time rates by service with two tabs, Peak and Off-peak. The Peak tab is selected and shows a table of on-time rates for three routes: Coastal Express 65, Harbour–Airport 71, and Central–East 78."}
 
 ![A footer, an aside, and a footnote hold peripheral content](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-tour-footer-aside-footnote .border fig-alt="A slide with body text, a smaller aside and a numbered footnote near the bottom, and a footer centered at the bottom edge."}
 
-![Line highlighting draws attention to specific lines of code](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-tour-code-highlighting .border fig-alt="A slide with a Python code block in which lines 2 and 4 are highlighted and the other lines are dimmed."}
+![Line highlighting draws attention to specific lines of code](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-tour-code-highlighting .border fig-alt="A slide with a Python code block in which lines 3 and 4 are highlighted and the other lines are dimmed."}
 
 ![Code annotations explain code line by line](images/presentations-showing-code-code-annotation-slide-1.png){#fig-tour-code-annotation .border fig-alt="A slide with a Python code block with circled numbers next to three lines, and a numbered list of explanations below the code."}
 
@@ -187,17 +190,23 @@ This section covers tools for arranging content on a slide: columns and tabsets,
 You can create side-by-side content by nesting fenced divs with the `.column` class inside a fenced div with the `.columns` class:
 
 ``` markdown
+## Peak vs. off-peak
+
 ::: {.columns}
 
 ::: {.column}
 
-Left column content goes here.
+**Peak**
+
+Lowest on-time rate: Coastal Express (65%)
 
 :::
 
 ::: {.column}
 
-Right column content goes here.
+**Off-peak**
+
+Lowest on-time rate: Coastal Express (79%)
 
 :::
 
@@ -207,17 +216,23 @@ Right column content goes here.
 By default, this will give you two columns with equal width, but you can customize column widths using the `width` attribute:
 
 ``` markdown
+## On-time performance
+
 ::: {.columns}
 
 ::: {.column width="70%"}
 
-Wider left column content goes here.
+| Route           | Peak (%) | Off-peak (%) |
+|:----------------|:--------:|:------------:|
+| Coastal Express | 65       | 79           |
+| Harbour–Airport | 71       | 85           |
+| Central–East    | 78       | 88           |
 
 :::
 
 ::: {.column width="30%"}
 
-Narrower right column content goes here.
+The Coastal Express has the largest gap between peak and off-peak.
 
 :::
 
@@ -234,7 +249,7 @@ You can create tabbed content panels:
 {{< include _examples/presentations/fitting-content/tabbed-content.qmd >}}
 ```
 
-![Slide with tabbed content](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tabbed-content .border fig-alt="A slide with tabbed content panels, where only the first tab is visible."}
+![Slide with tabbed content](images/presentations-fitting-content-tabbed-content-slide-1.png){#fig-tabbed-content .border fig-alt="A slide titled On-time rates by service with two tabs, Peak and Off-peak. The Peak tab is selected and shows a table of on-time rates for three routes: Coastal Express 65, Harbour–Airport 71, and Central–East 78."}
 
 ::: callout-note
 When printing to PDF, only the first tab will be visible.
@@ -242,20 +257,21 @@ When printing to PDF, only the first tab will be visible.
 
 ### Content overflow
 
-For slides with dense content, use the `.smaller` class to reduce font size:
+For slides with dense content, use the `.smaller` class to reduce font size.
+The "On-time performance" slide in `punctuality.qmd` uses it so that the six-route table and the text around it fit on one slide:
 
 ``` markdown
-## Dense slide {.smaller}
+## On-time performance {.smaller}
 
-Lots of content here...
+@tbl-punctuality shows the on-time rate for six routes during Q4...
 ```
 
 You can enable scrolling for slides whose content is taller than the slide:
 
 ``` markdown
-## Scrollable slide {.scrollable}
+## Delays by stop {.scrollable}
 
-Very long content...
+A long table listing average delays at every stop on the Coastal Express...
 ```
 
 Apply globally in YAML:
@@ -275,11 +291,11 @@ When a slide contains a single top-level image, Quarto's `auto-stretch` feature 
 For manual control, use `.r-stretch` on an image to opt in to the same behavior:
 
 ``` markdown
-## Slide title
+## On-time rates by route
 
-Some introductory text.
+Off-peak services outperform peak services on every route.
 
-![](my-image.png){.r-stretch}
+![](on-time-by-route.png){.r-stretch}
 ```
 
 Note that `.r-stretch` only applies to non-nested images. 
@@ -297,9 +313,9 @@ format:
 ```
 
 ``` markdown
-## Slide title {.nostretch}
+## On-time rates by route {.nostretch}
 
-![](my-image.png)
+![](on-time-by-route.png)
 ```
 
 ### Embedding media
@@ -329,10 +345,10 @@ The `video` shortcode also supports YouTube, Vimeo, and other hosted videos:
 Embed external web content using HTML iframes:
 
 ````markdown
-## Live demo
+## Live timetable
 
 ```{=html}
-<iframe src="https://example.com/app" width="900" height="500" style="border:0"></iframe>
+<iframe src="https://fernhollow.example.edu/timetables/coastal-express/" width="900" height="500" style="border:0"></iframe>
 ```
 ````
 
@@ -354,9 +370,11 @@ The `.absolute` class places elements at exact positions on a slide.
 Specify `top`, `left`, `bottom`, and/or `right` along with optional `width` and `height` (values without units are treated as pixels):
 
 ``` markdown
-![](image1.png){.absolute top=200 left=0 width="350" height="300"}
+## Coastal Express
 
-![](image2.png){.absolute top=50 right=50 width="450" height="250"}
+![](route-map.png){.absolute top=200 left=0 width="350" height="300"}
+
+![](on-time-by-stop.png){.absolute top=50 right=50 width="450" height="250"}
 ```
 
 Positions are relative to the slide's coordinate space (1050 × 700 by default; see [Presentation size]).
@@ -367,12 +385,14 @@ The `.r-stack` class centers multiple elements on top of each other.
 Combine it with fragments (see [Fragments]) to incrementally reveal layered content:
 
 ``` markdown
+## Where the delays happen
+
 ::: {.r-stack}
-![](image1.png){.fragment width="450"}
+![](network-map.png){.fragment width="450"}
 
-![](image2.png){.fragment width="300"}
+![](coastal-express-route.png){.fragment width="300"}
 
-![](image3.png){.fragment width="400"}
+![](delay-hotspots.png){.fragment width="400"}
 :::
 ```
 
@@ -381,8 +401,10 @@ Combine it with fragments (see [Fragments]) to incrementally reveal layered cont
 The `.r-fit-text` class scales text to be as large as possible without overflowing the slide:
 
 ``` markdown
+## Coastal Express at peak
+
 ::: {.r-fit-text}
-Big Text
+65% on time
 :::
 ```
 
@@ -391,9 +413,9 @@ Big Text
 Add the `.center` class to a slide heading to vertically center its content:
 
 ``` markdown
-## Centered slide {.center}
+## Key takeaway {.center}
 
-This content will be vertically centered.
+Off-peak services run on time more often than peak services on every route.
 ```
 
 This is separate from `center: true` in YAML, which centers *all* slides, and `center-title-slide`, which controls only the title slide.
@@ -438,7 +460,7 @@ Footers (see [Footer and logo]), asides, and footnotes all sit near the bottom o
 {{< include _examples/presentations/fitting-content/footer-aside-footnote.qmd >}}
 ````
 
-![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Westbrook University' is centered in small type at the very bottom edge."}
+![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within three minutes of the scheduled time.' Below both, the footer 'Fernhollow University' is centered in small type at the very bottom edge."}
 
 The aside and footnote appear in the slide's content area, with the aside first, while the footer sits below them at the bottom edge of the slide.
 
@@ -451,16 +473,18 @@ To display the code, set `echo: true` globally in YAML or per cell with `#| echo
 
 #### Code highlighting
 
-You can highlight specific lines in code blocks (remember that executable cells also need `echo: true` to show their code on a slide):
+You can highlight specific lines in code blocks (remember that executable cells also need `echo: true` to show their code on a slide).
+The examples in this section compute each route's on-time rate from a file of arrival records, like the numbers behind the table in `punctuality.qmd`:
 
 ````` markdown
 ```{python}
 #| echo: true
-#| code-line-numbers: "2,4"
-def example():
-    highlighted = True  # Line 2
-    not_highlighted = False
-    also_highlighted = True  # Line 4
+#| code-line-numbers: "3,4"
+import pandas as pd
+
+arrivals = pd.read_csv("arrivals.csv")
+arrivals["on_time"] = arrivals["delay"] <= 3
+on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
 
@@ -469,27 +493,29 @@ For progressive highlighting through slide steps, use the pipe separator:
 ````` markdown
 ```{python}
 #| echo: true
-#| code-line-numbers: "|1|2|3"
-first_step = 1
-second_step = 2
-third_step = 3
+#| code-line-numbers: "|2|3|4"
+import pandas as pd
+
+arrivals = pd.read_csv("arrivals.csv")
+arrivals["on_time"] = arrivals["delay"] <= 3
+on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
 
 For non-executable code blocks, set `code-line-numbers` as an attribute instead:
 
 ````` markdown
-```{.python code-line-numbers="2,4"}
-def example():
-    highlighted = True  # Line 2
-    not_highlighted = False
-    also_highlighted = True  # Line 4
+```{.python code-line-numbers="3,4"}
+import pandas as pd
+arrivals = pd.read_csv("arrivals.csv")
+arrivals["on_time"] = arrivals["delay"] <= 3
+on_time_rate = arrivals.groupby("route")["on_time"].mean()
 ```
 `````
 
 @fig-code-highlighting shows how the highlighted lines stand out while the other lines are dimmed.
 
-![A code block with lines 2 and 4 highlighted](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled Code highlighting with a four-line Python code block. Lines 2 and 4 are shown in full color, while lines 1 and 3 are greyed out."}
+![A code block with lines 3 and 4 highlighted](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled On-time rates with a four-line Python code block that reads arrival records with pandas. Lines 3 and 4, which flag on-time arrivals and compute the on-time rate per route, are shown in full color, while lines 1 and 2 are greyed out."}
 
 #### Height
 
@@ -511,14 +537,15 @@ Add numbered markers in code comments, then provide explanations in a list below
 ````markdown
 ```{.python}
 import pandas as pd  # <1>
-
-df = pd.read_csv("data.csv")  # <2>
-df = df.dropna()  # <3>
+arrivals = pd.read_csv("arrivals.csv")  # <2>
+arrivals["on_time"] = arrivals["delay"] <= 3  # <3>
+on_time_rate = arrivals.groupby("route")["on_time"].mean()  # <4>
 ```
 
 1. Import the pandas library
-2. Load data from a CSV file
-3. Remove rows with missing values
+2. Load arrival records from a CSV file
+3. Flag arrivals within three minutes of schedule as on time
+4. Compute the on-time rate for each route
 ````
 
 Annotations work the same way in executable (```` ```{python} ````) and non-executable (```` ```{.python} ````) code blocks.
@@ -526,7 +553,7 @@ For executable cells, remember to set `echo: true`; otherwise the code is hidden
 
 By default, presentations show numbered markers in the code and list the explanations below the code block (@fig-code-annotation).
 
-![A code block with annotations listed below it](images/presentations-showing-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block. Circled numbers 1, 2, and 3 appear at the right edge of lines 1, 3, and 4. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load data from a CSV file, and Remove rows with missing values."}
+![A code block with annotations listed below it](images/presentations-showing-code-code-annotation-slide-1.png){#fig-code-annotation .border fig-alt="A slide titled Code annotation with a four-line Python code block that reads arrival records with pandas. Circled numbers 1 to 4 appear at the right edge of each line. Below the code block, a list pairs each circled number with its explanation: Import the pandas library, Load arrival records from a CSV file, Flag arrivals within three minutes of schedule as on time, and Compute the on-time rate for each route."}
 
 Use `code-annotations` to change this behavior:
 
@@ -565,13 +592,29 @@ format:
 ---
 ```
 
-With the `knitr` engine, you can also override these per cell:
+With the `knitr` engine, you can also override these per cell.
+The R examples below plot the peak on-time rates from the table in `punctuality.qmd`, stored in a named vector created in an earlier cell:
+
+```` markdown
+```{r}
+peak <- c(
+  "Central–North" = 82,
+  "Central–East" = 78,
+  "Harbour–Airport" = 71,
+  "West Loop" = 88,
+  "Coastal Express" = 65,
+  "University Line" = 90
+)
+```
+````
+
+To make the figure smaller than the default, set `fig-width` and `fig-height` on the cell that draws it:
 
 ```` markdown
 ```{r}
 #| fig-width: 6
 #| fig-height: 4
-plot(cars)
+barplot(peak)
 ```
 ````
 
@@ -581,7 +624,7 @@ The `fig-asp` option (`knitr` only) sets the height-to-width aspect ratio and ov
 ```{r}
 #| fig-width: 6
 #| fig-asp: 0.618
-plot(cars)
+barplot(peak)
 ```
 ````
 
@@ -592,8 +635,18 @@ For cell-level control with Matplotlib, set the figure size directly in Python:
 ```{python}
 import matplotlib.pyplot as plt
 
+routes = [
+    "Central–North",
+    "Central–East",
+    "Harbour–Airport",
+    "West Loop",
+    "Coastal Express",
+    "University Line",
+]
+peak = [82, 78, 71, 88, 65, 90]
+
 fig, ax = plt.subplots(figsize=(6, 4))
-ax.plot([1, 2, 3])
+ax.bar(routes, peak)
 ```
 ````
 
@@ -602,7 +655,7 @@ To control the *displayed* size of the output image independently of its generat
 ```` markdown
 ```{r}
 #| out-width: "70%"
-plot(cars)
+barplot(peak)
 ```
 ````
 
@@ -640,7 +693,18 @@ Example:
 #| output-location: column
 import matplotlib.pyplot as plt
 
-plt.plot([1, 2, 3])
+routes = [
+    "Central–North",
+    "Central–East",
+    "Harbour–Airport",
+    "West Loop",
+    "Coastal Express",
+    "University Line",
+]
+peak = [82, 78, 71, 88, 65, 90]
+
+plt.bar(routes, peak)
+plt.xticks(rotation=45)
 plt.show()
 ```
 `````
@@ -674,20 +738,23 @@ Enable incremental display globally:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
-title: My Presentation
+title: Route Punctuality
 format:
   revealjs:
     incremental: true
 ---
 ```
 
-For per-list control, use div classes:
+For per-list control, use div classes.
+For example, to reveal the recommendations in `punctuality.qmd` one at a time:
 
 ``` markdown
+## Recommendations
+
 ::: {.incremental}
-- First item appears
-- Second item appears
-- Third item appears
+- Investigate causes of delays on the Coastal Express and Harbour–Airport routes
+- Review peak-hour scheduling on Central–East to close the gap with off-peak performance
+- Use the University Line and West Loop as benchmarks for network-wide improvement
 :::
 ```
 
@@ -695,8 +762,8 @@ Or disable incremental for specific lists when globally enabled:
 
 ``` markdown
 ::: {.nonincremental}
-- All items
-- Appear at once
+- Data source: Q4 timetable records
+- On time: within three minutes of schedule
 :::
 ```
 
@@ -705,13 +772,13 @@ Or disable incremental for specific lists when globally enabled:
 You can use three dots to create pauses within slides:
 
 ``` markdown
-## Slide title
+## On-time performance
 
-Content before pause.
+Off-peak services run on time more often than peak services on every route.
 
 . . .
 
-Content after pause.
+The Coastal Express shows the largest gap: 65% at peak versus 79% off-peak.
 ```
 
 These pauses work with all content types, including text, images, and code blocks.
@@ -723,24 +790,27 @@ Fragments provide more granular control over incremental animation than pauses o
 Any element with the class `fragment` will be stepped through before moving on to the next slide, and you can apply a variety of animation effects:
 
 ``` markdown
+## Lowest peak on-time rates
+
 ::: {.fragment .fade-in}
-Fade in
+Central–East: 78%
 :::
 
 ::: {.fragment .fade-up}
-Slide up while fading in
-:::
-
-::: {.fragment .fade-left}
-Slide left while fading in
+Harbour–Airport: 71%
 :::
 
 ::: {.fragment .fade-in-then-semi-out}
-Fade in then semi out
+Coastal Express: 65%
+:::
+
+::: {.fragment .highlight-red}
+Coastal Express needs the most attention.
 :::
 ```
 
-Other available fragment classes include `.fade-out`, `.fade-right`, `.fade-down`, `.highlight-red`, `.highlight-blue`, `.strike`, and `.grow`.
+Here, each route fades in (`.fade-in`) or slides up while fading in (`.fade-up`), the Coastal Express line fades in and then dims when the next step appears (`.fade-in-then-semi-out`), and the last line turns red (`.highlight-red`).
+Other available fragment classes include `.fade-out`, `.fade-left`, `.fade-right`, `.fade-down`, `.highlight-blue`, `.strike`, and `.grow`.
 
 ### Auto-animate
 
@@ -748,16 +818,14 @@ Quarto can automatically animate elements across adjacent slides.
 Add the `auto-animate` attribute to two consecutive slides, and `revealjs` will animate all matching elements between them:
 
 ``` markdown
-## Slide 1 {auto-animate=true}
+## Recommendations {auto-animate=true}
 
-- Item one
-- Item two
+- Investigate delays on the Coastal Express
 
-## Slide 2 {auto-animate=true}
+## Recommendations {auto-animate=true}
 
-- Item one
-- Item two
-- Item three
+- Investigate delays on the Coastal Express
+- Review peak-hour scheduling on Central–East
 ```
 
 You can fine-tune animation behavior globally or per-slide:
@@ -820,13 +888,14 @@ This section starts with the quickest options, built-in themes and brand.yml, th
 
 `revealjs` includes twelve built-in themes: `default`, `beige`, `blood`, `dark`, `dracula`, `league`, `moon`, `night`, `serif`, `simple`, `sky`, and `solarized`.
 
-Set a theme in YAML:
+Set a theme in YAML.
+`punctuality.qmd` uses the dark `moon` theme:
 
-``` {.yaml filename="presentation.qmd"}
+``` {.yaml filename="punctuality.qmd"}
 ---
 format:
   revealjs:
-    theme: dark
+    theme: moon
 ---
 ```
 
@@ -875,16 +944,17 @@ You can read about all the options available in the [Quarto documentation Guide 
 
 ### Footer and logo
 
-You can add consistent branding across slides:
+You can add consistent branding across slides.
+`punctuality.qmd` sets `footer: Fernhollow University`; adding a `logo` puts the university's logo in the corner of every slide too:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
 format:
   revealjs:
-    footer: Company Name - Conference 2024
+    footer: Fernhollow University
     logo: 
-      path: images/logo.png
-      alt: Company Name logo
+      path: images/fernhollow-logo.png
+      alt: Fernhollow University logo
 ---
 ```
 
@@ -897,19 +967,19 @@ Remove footer from specific slides:
 Or use a custom footer on individual slides:
 
 ``` markdown
-## Custom footer slide
+## Recommendations
 
-Content here.
+Based on these results...
 
 ::: footer
-Custom footer for this slide only.
+Draft recommendations for discussion
 :::
 ```
 
 ### Slide numbers
 
 Enable slide numbers with `slide-number`. 
-Rather than just `true`, you can also specify a format string:
+Rather than just `true`, you can also specify a format string; `punctuality.qmd` uses `slide-number: c/t` to show the current slide out of the total:
 
 | Value | Display |
 |-------|---------|
@@ -961,14 +1031,16 @@ Some options include:
     ## Video background {background-video="video.mp4" background-video-loop="true" background-video-muted="true"}
     ```
 
-For title slides, use `title-slide-attributes` in YAML to set background options:
+For title slides, use `title-slide-attributes` in YAML to set background options.
+`punctuality.qmd` uses this to give its title slide a solid dark background with `data-background-color: "#1a1a2e"`.
+To use an image instead:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
-title: My Presentation
+title: Route Punctuality
 format: revealjs
 title-slide-attributes:
-  data-background-image: images/background.jpg
+  data-background-image: images/bus-depot.jpg
   data-background-size: cover
 ---
 ```
@@ -994,15 +1066,16 @@ Rules in this file are applied after the theme's styles, so they override its de
 #### SCSS variables
 
 `revealjs` themes use SCSS variables for key design tokens. 
-Create a `.scss` file to override them:
+Create a `.scss` file to override them.
+For example, to style a presentation in Fernhollow University colors, using the same dark navy as the title slide background in `punctuality.qmd`:
 
 ```{.scss filename="custom.scss"}
 /*-- scss:defaults --*/
-$presentation-heading-color: #2a9d8f;
-$body-bg: #264653;
-$body-color: #e9c46a;
-$link-color: #e76f51;
-$code-block-bg: #1a1a2e;
+$presentation-heading-color: #1a1a2e;
+$body-bg: #fdfdfb;
+$body-color: #222222;
+$link-color: #b5122e;
+$code-block-bg: #f2f3f7;
 
 /*-- scss:rules --*/
 .reveal .slide-number {
@@ -1048,15 +1121,20 @@ Once your slides are ready, `revealjs` provides tools to help you while you're i
 Add presenter notes visible only in speaker view:
 
 ``` markdown
-## Slide title
+## Recommendations
 
-Slide content visible to audience.
+Based on these results:
+
+- Investigate causes of delays on the Coastal Express and Harbour–Airport routes
+- Review peak-hour scheduling on Central–East
 
 ::: {.notes}
-Speaker notes only visible to presenter.
-Press 'S' to open speaker view.
+Remember to explain how each recommendation relates to the table in the previous slide.
 :::
 ```
+
+This is the "Recommendations" slide from `punctuality.qmd`.
+Press `S` while presenting to open speaker view.
 
 Speaker view (@fig-speaker-view) displays:
 
@@ -1091,7 +1169,8 @@ format:
 
 ### Preview links
 
-The `preview-links` option opens hyperlinks in an iframe overlaid on the current slide, so you can navigate to a website without leaving the presentation:
+The `preview-links` option opens hyperlinks in an iframe overlaid on the current slide, so you can navigate to a website without leaving the presentation.
+`punctuality.qmd` turns it on with `preview-links: auto`:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
@@ -1235,7 +1314,7 @@ Keeping slide content concise helps everyone follow along, not just those using 
 You should provide alt text for all images that convey information:
 
 ```markdown
-![](chart.png){fig-alt="A bar chart showing sales growth from 2020 to 2024."}
+![](on-time-by-route.png){fig-alt="A bar chart of on-time rates for six routes, comparing peak and off-peak services. Off-peak rates are higher on every route."}
 ```
 
 For decorative images that don't convey information, you can use empty alt text to indicate they should be skipped:
