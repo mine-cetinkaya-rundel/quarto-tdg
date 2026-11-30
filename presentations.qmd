@@ -481,6 +481,7 @@ The examples in this section compute each route's on-time rate from a file of ar
 #| echo: true
 #| code-line-numbers: "3,4"
 import pandas as pd
+
 arrivals = pd.read_csv("arrivals.csv")
 arrivals["on_time"] = arrivals["delay"] <= 5
 on_time_rate = arrivals.groupby("route")["on_time"].mean()
@@ -494,6 +495,7 @@ For progressive highlighting through slide steps, use the pipe separator:
 #| echo: true
 #| code-line-numbers: "|2|3|4"
 import pandas as pd
+
 arrivals = pd.read_csv("arrivals.csv")
 arrivals["on_time"] = arrivals["delay"] <= 5
 on_time_rate = arrivals.groupby("route")["on_time"].mean()
@@ -577,7 +579,7 @@ As described in [Image sizing], Quarto's `auto-stretch` feature expands a single
 This applies to computational output as well.
 Disable it globally with `auto-stretch: false` in YAML, or per-slide by adding `.nostretch` to the slide heading.
 
-By default, `revealjs` generates figures at 9 × 5 inches (see [figure options](https://quarto.org/docs/computations/execution-options.html#figure-options) in the Quarto documentation for the defaults in other formats).
+By default, `revealjs` generates figures at 10 × 5 inches (see [figure options](https://quarto.org/docs/computations/execution-options.html#figure-options) in the Quarto documentation for the defaults in other formats).
 For explicit control, use `fig-width` and `fig-height` (in inches) to set the physical dimensions of generated figures.
 At the document level, these apply to both engines:
 
