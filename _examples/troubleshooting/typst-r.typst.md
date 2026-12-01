@@ -1,9 +1,10 @@
 ---
 title: My document
-format: pdf
+format: typst
 ---
 
 ## Some computation
+
 
 ::: {.cell}
 
@@ -21,8 +22,10 @@ format: pdf
 :::
 :::
 
+
+
 ::: {.cell}
 ::: {.cell-output-display}
-![](pdf-r_files/figure-pdf/unnamed-chunk-2-1.pdf)
+![](typst-r_files/figure-typst/unnamed-chunk-2-1.svg)
 :::
 :::

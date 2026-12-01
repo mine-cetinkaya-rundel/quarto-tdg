@@ -25,7 +25,7 @@ At a high level, rendering a Quarto document involves two steps:
 2.  **Format conversion via Pandoc:** The markdown file generated in the previous step is passed to Pandoc, which converts from markdown to the required output format.
 
 To help you understand this process, you'll follow a series of documents through these steps.
-You'll start with a document that targets the HTML format and has only R code chunks, then see how the process alters for a document with Python code cells and a document that targets PDF.
+You'll start with a document that targets the HTML format and has only R code chunks, then see how the process alters for a document with Python code cells and a document that targets PDF with Typst.
 
 ## An HTML document with R code cells
 
@@ -156,7 +156,7 @@ However, now there is no "echo", because the code cell included the option `echo
 
 The name of the intermediate file, `html-r.html.md`, includes the format, `.html`, because the engine is run separately for each format.
 The markdown output and supporting files are format-specific.
-You'll see an example of this in @sec-pdf-r.
+You'll see an example of this in @sec-typst-r.
 
 If you receive an error from the computational engine, you won't get the intermediate markdown file.
 Common errors that arise during execution by the computational engine are discussed in @sec-computational-errors.
@@ -376,39 +376,39 @@ Output created: html-python.html     #<4>
 The output printed by `quarto render` when run on `html-python.qmd`.
 ::::
 
-## A PDF document with R code cells {#sec-pdf-r}
+## A PDF document with R code cells {#sec-typst-r}
 
-Now consider the document `pdf-r.qmd` shown in @lst-render-pdf-r-raw.
-This document is identical to `html-r.qmd` except instead of targeting the HTML format, it targets PDF.
+Now consider the document `typst-r.qmd` shown in @lst-render-typst-r-raw.
+This document is identical to `html-r.qmd` except instead of targeting HTML, it targets PDF via the `typst` format.
 
-::: {#lst-render-pdf-r-raw}
+::: {#lst-render-typst-r-raw}
 ```` {.markdown}
-{{< include _examples/troubleshooting/pdf-r.qmd >}}
+{{< include _examples/troubleshooting/typst-r.qmd >}}
 ````
 
-`pdf-r.qmd`, a Quarto document with R code cells that targets the PDF format.
+`typst-r.qmd`, a Quarto document with R code cells that targets the Typst format.
 :::
 
-@fig-render-pdf-r shows the process of rendering `pdf-r.qmd`, again greying those parts that are the same as the process for `html-r.qmd`.
+@fig-render-typst-r shows the process of rendering `typst-r.qmd`, again greying those parts that are the same as the process for `html-r.qmd`.
 
-![The `quarto render` process for `pdf-r.qmd`](images/troubleshooting-render-pdf-r.jpg){#fig-render-pdf-r fig-alt="Diagram showing a `.qmd` file entering a box labelled Quarto, it flows through `knitr` to a `.pdf.md` file, through Pandoc to a `.tex` file, then through TeX and exiting the box as a `.pdf` file. Everything is greyed out except the `.pdf.md`, `.tex` and `.pdf` files, and the TeX box."}
+![The `quarto render` process for `typst-r.qmd`](images/troubleshooting-render-typst-r.jpg){#fig-render-typst-r fig-alt="Diagram showing a `.qmd` file entering a box labelled Quarto, it flows through `knitr` to a `.typst.md` file, through Pandoc to a `.typ` file, then through Typst and exiting the box as a `.pdf` file. Everything is greyed out except the `.typst.md`, `.typ` and `.pdf` files, and the Typst box."}
 
 ### Before the computational engine
 
-Quarto identifies the target format as PDF, and selects the `knitr` engine.
+Quarto identifies the target format as Typst, and selects the `knitr` engine.
 
 ### Computational engine
 
-There isn't any difference in how the computational engine, `knitr`, is run compared to when the target format was HTML, but the engine is aware the target format is now PDF.
+There isn't any difference in how the computational engine, `knitr`, is run compared to when the target format was HTML, but the engine is aware the target format is now Typst.
 This means the engine can tailor output to the target format.
-In @lst-render-pdf-r-md you can see the intermediate markdown file that is produced.
+In @lst-render-typst-r-md you can see the intermediate markdown file that is produced.
 
-::: {#lst-render-pdf-r-md}
+::: {#lst-render-typst-r-md}
 ```` {.markdown}
-{{< include _examples/troubleshooting/pdf-r.pdf.md >}}
+{{< include _examples/troubleshooting/typst-r.typst.md >}}
 ````
 
-`pdf-r.pdf.md`, the intermediate markdown file after the `knitr` engine has executed the code in `pdf-r.qmd`.
+`typst-r.typst.md`, the intermediate markdown file after the `knitr` engine has executed the code in `typst-r.qmd`.
 :::
 
 It is mostly identical to that produced when the target format was HTML, but there are some differences.
@@ -423,87 +423,86 @@ In particular, compare the markdown used to include the plot (@fig-plot-md).
 Targeting HTML
 :::
 
-::: {#fig-plot-pdf}
+::: {#fig-plot-typst}
 ``` markdown
-![](pdf-r_files/figure-pdf/unnamed-chunk-2-1.pdf){fig-pos='H'}
+![](typst-r_files/figure-typst/unnamed-chunk-2-1.svg)
 ```
 
-Targeting PDF
+Targeting Typst
 :::
 
-Markdown produced by the `knitr` engine when targeting (a) HTML, and (b) PDF.
+Markdown produced by the `knitr` engine when targeting (a) HTML, and (b) Typst.
 :::::
 
-When targeting PDF there is a LaTeX-specific attribute added, `fig-pos='H'`, and the file included is a PDF, compared to a PNG.
+When targeting Typst, the plot is saved in a `figure-typst` folder as an SVG, a vector format that Typst can include directly, rather than as a PNG, and there's no `width` attribute.
 
 ### Pandoc
 
 When the target format was HTML, Pandoc handled the conversion, and Quarto returned the HTML document directly from Pandoc.
-When the target format is PDF, Pandoc only converts to LaTeX, and Quarto handles the remaining conversion from LaTeX to PDF.
+When the target format is Typst, Pandoc only converts to Typst markup, and Quarto handles the remaining conversion from Typst markup to PDF.
 
-This means Pandoc is called on `pdf-r.pdf.md` in the same way as on `html-r.html.md`, but with the format set to `latex`.
-You can examine the `.tex` file Pandoc returns by setting `keep-tex` to `true`:
+You can examine the `.typ` file Pandoc returns by setting `keep-typ` to `true`:
 
 ``` yaml
 ---
 title: My document
-format: pdf
-keep-tex: true
+format: typst
+keep-typ: true
 ---
 ```
 
-An excerpt of the resulting `.tex` file is shown in @lst-render-pdf-r-tex.
-Above this excerpt are almost 200 lines of other TeX commands setting up the document.
+An excerpt of the resulting `.typ` file is shown in @lst-render-typst-r-typ.
+Above this excerpt are more than 400 lines of other Typst code setting up the document.
 
-::: {#lst-render-pdf-r-tex}
-``` tex
-\subsection{Some computation}\label{some-computation}
-
-\begin{Shaded}
-\begin{Highlighting}[numbers=left,,]
-\DecValTok{1} \SpecialCharTok{+} \DecValTok{1}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-[1] 2
-\end{verbatim}
-
-\includegraphics{pdf-r_files/figure-pdf/unnamed-chunk-2-1.pdf}
+::: {#lst-render-typst-r-typ}
+``` typst
+= Some computation
+<some-computation>
+#block[
+#Skylighting(number: true, start: 1, ([#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" ");#DecValTok("1");],));
+#block[
+#Skylighting(([#NormalTok("[1] 2");],));
+]
+]
+#box(image("typst-r_files/figure-typst/unnamed-chunk-2-1.svg"))
 ```
 
-An **excerpt** from `pdf-r.tex`, the TeX file created after passing `pdf-r.pdf.md` through Pandoc.
+An **excerpt** from `typst-r.typ`, the Typst file created after passing `typst-r.typst.md` through Pandoc.
 :::
 
-Now the markdown syntax has been converted to TeX syntax: section headings are created with the TeX command `\subsection`, code cells use `Shaded` and `Highlighting` environments, and output uses appropriate commands like the `verbatim` environment for code output, and the `\includegraphics` command for the image file.
+Now the markdown syntax has been converted to Typst syntax: the section heading is created with `=` followed by the label `<some-computation>`, the fenced divs become `#block[]` elements, code and output are passed to a `Skylighting()` function that applies syntax highlighting, and the plot is included with the `image()` function.
 
 ### After Pandoc
 
-There is an additional step now required---Quarto runs the `.tex` document through LaTeX to produce the PDF.
+There is an additional step now required---Quarto runs the `.typ` document through Typst to produce the PDF.
 
-Quarto will look for and use an installation of TeX.
-If TeX is not installed, you can install it with:
+You don't need to install anything for this step: Typst is bundled with Quarto, and Quarto runs its own copy.
+This is equivalent to:
+
 ``` {.bash filename="Terminal"}
-quarto install tinytex
+quarto typst compile typst-r.typ
 ```
-Quarto will prefer the version installed this way over other installations.
 
-Quarto will use the detected installation and process the `.tex` file as many times as needed to resolve all cross-references and citations.
+You'll see this step near the end of the messages Quarto prints:
 
-@fig-render-process-pdf shows part of the PDF output that results for `pdf-r.qmd`.
+``` {.default filename="Terminal"}
+[typst]: Compiling typst-r.typ to typst-r.pdf...DONE
+```
 
-![A portion of the final PDF document produced by pdf-r.qmd](images/troubleshooting-pdf.png){#fig-render-process-pdf fig-alt="A screenshot of a PDF document with the title 'My document'. Below the title is a table of contents followed by a section called `A computation`."}
+@fig-render-process-typst shows part of the PDF output that results for `typst-r.qmd`.
+
+![A portion of the final PDF document produced by `typst-r.qmd`](images/troubleshooting-typst.png){#fig-render-process-typst .border fig-alt="A screenshot of a PDF document with the title 'My document'. Below the title is a section called 'Some computation' with a numbered code block containing `1 + 1`, its output `[1] 2`, and a scatterplot of the numbers 1 to 10."}
 
 ## A multi-format document
 
 You've seen what happens when a single format is declared.
 But what if more than one is declared?
-For example, you might have specified both PDF and HTML in your document header:
+For example, you might have specified both Typst and HTML in your document header:
 
 ``` yaml
 ---
 format: 
-  pdf: default
+  typst: default
   html: default
 ---
 ```
@@ -512,7 +511,7 @@ format:
 Before the computational engine, Quarto recognizes that more than one format is a target.
 Each format is then generated in series and passes through the render process independently: the computational engine is run for each format; an intermediate markdown file is generated for each format; Pandoc is run for each format; and any post-Pandoc steps are completed for each format.
 
-![The process for rendering a file that targets both HTML and PDF](images/troubleshooting-render-multiformat.jpg){#fig-render-multiformat fig-alt="Diagram of a quarto file entering Quarto and splitting into two processes: render to HTML; and render to PDF."}
+![The process for rendering a file that targets both HTML and Typst](images/troubleshooting-render-multiformat.jpg){#fig-render-multiformat fig-alt="Diagram of a quarto file entering Quarto and splitting into two processes: render to HTML; and render to PDF via Typst."}
 
 ## Other variations
 
@@ -542,14 +541,19 @@ quarto render document.ipynb --execute
 
 Most formats are like HTML: they are simply passed along to Pandoc with the markdown file, Pandoc handles the conversion to the target format, and Quarto does no further processing.
 
-One exception is Typst.
-Typst is like PDF: Pandoc handles the conversion into the Typst format `.typ`, and Quarto handles the final conversion to PDF.
-In contrast to `format: pdf` where Quarto looks for an external TeX installation, for `format: typst` Quarto runs the Typst version provided internally with Quarto.
-This is equivalent to:
+One exception is `format: pdf`, which creates a PDF via LaTeX rather than Typst.
+It is like Typst: Pandoc handles the conversion into LaTeX (`.tex`), and Quarto handles the final conversion to PDF.
+In contrast to `format: typst`, where Quarto runs its bundled copy of Typst, for `format: pdf` Quarto looks for an external TeX installation.
+If TeX is not installed, you can install it with:
 
 ``` {.bash filename="Terminal"}
-quarto typst compile document.typ
+quarto install tinytex
 ```
+
+Quarto will prefer the version installed this way over other installations.
+Quarto processes the `.tex` file as many times as needed to resolve all cross-references and citations.
+You can examine the intermediate `.tex` file by setting `keep-tex: true`.
+See the [PDF Basics](https://quarto.org/docs/output-formats/pdf-basics.html) guide in the Quarto documentation for more on `format: pdf`.
 
 ### Preview vs. render
 
@@ -599,7 +603,7 @@ quarto check
     You can also check these tools by running `quarto tools`, which will inform you if they are out of date.
     You can update them with `quarto update`.
 
--   **LaTeX**: Information about the TeX distribution Quarto will use.
+-   **LaTeX**: Information about the TeX distribution Quarto will use for `format: pdf`; `format: typst` doesn't need it.
     If you are having trouble with `format: pdf` output, and this isn't TinyTeX, you should install TinyTeX with `quarto install tinytex`.
 
 -   **R**: The R interpreter discovered by Quarto—check it is the R you expect.
@@ -852,7 +856,7 @@ Some good venues to ask questions are the [discussion board on the `quarto-cli` 
 ## Wrapping up
 
 Every document you followed through this chapter took the same path, whatever its language or format, with Quarto directing each step.
-Quarto read the header and chose an engine, the engine ran the code and wrote markdown, Pandoc converted that markdown with help from Quarto's filters, and for formats like PDF and Typst, Quarto ran LaTeX or Typst on Pandoc's output to produce the final file.
+Quarto read the header and chose an engine, the engine ran the code and wrote markdown, Pandoc converted that markdown with help from Quarto's filters, and for Typst, Quarto ran Typst on Pandoc's output to produce the final file.
 When something goes wrong, the first question is where along that path it happened:
 
 -   Errors about your YAML happen before the engine runs.
