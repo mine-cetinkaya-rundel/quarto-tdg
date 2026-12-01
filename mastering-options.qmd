@@ -56,17 +56,17 @@ The Reference has a section for each:
 -   [**Code Cells**](https://quarto.org/docs/reference/cells/index.html): We use the term **execution options** for the options listed here.
     Since the set of options available depends on your execution engine, the Reference lists them separately: [Code Cells: Knitr](https://quarto.org/docs/reference/cells/cells-knitr.html) and [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html).
 
--   [**Formats**](https://quarto.org/docs/reference/formats/index.html): There is a page for each format, like [HTML](https://quarto.org/docs/reference/formats/html.html), that lists the options the format supports.
+-   [**Formats**](https://quarto.org/docs/reference/formats/index.html): There is a page for each format, like [HTML Options](https://quarto.org/docs/reference/formats/html.html), that lists the options the format supports.
     We call these **format options**.
 
 -   [**Projects**](https://quarto.org/docs/reference/projects/index.html): We use the term **project options** for the options you write in `_quarto.yml` to configure a project.
-    Options shared by all project types, written under `project`, are listed on the [Options](https://quarto.org/docs/reference/projects/options.html) page.
-    Options for a specific project type, written under its own key, are listed on that type's page, like [Websites](https://quarto.org/docs/reference/projects/websites.html) for options under `website`.
+    Options shared by all project types, written under `project`, are listed on the [Project Options](https://quarto.org/docs/reference/projects/options.html) page.
+    Options for a specific project type, written under its own key, are listed on that type's page, like [Website Options](https://quarto.org/docs/reference/projects/websites.html) for options under `website`.
 
 The definitive answer to "can I use this option?" comes from the Reference.
-For example, you can't use an execution option with the `jupyter` engine unless it's listed on the [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html) page, and you can't use a format option for an HTML document unless it's listed on the [HTML](https://quarto.org/docs/reference/formats/html.html) page.
+For example, you can't use an execution option with the `jupyter` engine unless it's listed on the [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html) page, and you can't use a format option for an HTML document unless it's listed on the [HTML Options](https://quarto.org/docs/reference/formats/html.html) page.
 
-### The reference tells you where options can go
+### The Reference tells you where options can go
 
 The scopes that define the sections of the Reference also map to where you write the option: execution options go inside a code cell, format options go in the document header, and project options go in `_quarto.yml`.
 This means the page that lists an option also describes where you can write it.
@@ -75,7 +75,7 @@ For example, if you find an option listed on a format page, you can write it in 
 However, there are two reasons an option listed in one scope can sometimes be written in another:
 
 1.  Some options are allowed in more than one scope, and consequently appear on more than one page in the Reference.
-    For example, `code-fold` appears in both the [Code Output](https://quarto.org/docs/reference/cells/cells-knitr.html#code-output) section of Code Cells: Knitr and the [Code](https://quarto.org/docs/reference/formats/html.html#code) section of HTML.
+    For example, `code-fold` appears in both the [Code Output](https://quarto.org/docs/reference/cells/cells-knitr.html#code-output) section of Code Cells: Knitr and the [Code](https://quarto.org/docs/reference/formats/html.html#code) section of HTML Options.
     That means you can write it inside a code cell or in the document header (assuming you are using the `knitr` engine and targeting HTML).
 
 2.  You can increase the scope of any format option by moving it to `_quarto.yml`.
@@ -96,19 +96,19 @@ You'll learn more about choosing the right location in @sec-yaml-where.
 ::: callout-note
 ## Websites are a bit different
 
-Most options in a website project follow the conventions described in this section: project options are listed on [Websites](https://quarto.org/docs/reference/projects/websites.html) and format options on [HTML](https://quarto.org/docs/reference/formats/html.html).
+Most options in a website project follow the conventions described in this section: project options are listed on [Website Options](https://quarto.org/docs/reference/projects/websites.html) and format options on [HTML Options](https://quarto.org/docs/reference/formats/html.html).
 However, there are two exceptions:
 
--   Some options listed on the [Websites](https://quarto.org/docs/reference/projects/websites.html) page under Projects are actually format options, specifically for HTML pages in a website.
+-   Some options listed on the [Website Options](https://quarto.org/docs/reference/projects/websites.html) page under Projects are actually format options, specifically for HTML pages in a website.
     For example, `listing` and `about` go in the document header of the page they apply to, not in `_quarto.yml` (see @sec-websites-listings and @sec-websites-about-pages).
 
--   Some project options have a format option counterpart that isn't listed on the HTML page.
+-   Some project options have a format option counterpart that isn't listed on the HTML Options page.
     For example, you set up `navbar` and `sidebar` under `website` in `_quarto.yml`, but you can hide them on a single page with `navbar: false` or `sidebar: false` in its document header (see @sec-navbar and @sec-sidebar).
 :::
 
 ### Completing option names in your editor {#sec-yaml-completion}
 
-If you are using RStudio, Positron, or VS Code with the Quarto extension you can also get help with options from YAML intelligence.
+If you are using RStudio, Positron, or VS Code with the Quarto extension, you can also get help with options from   YAML intelligence.
 YAML intelligence includes two tools to help you get your YAML right: YAML completion and YAML validation.
 
 YAML completion suggests code completions when you are editing YAML in your Quarto documents and projects.
@@ -251,7 +251,7 @@ There are a couple of consequences of this behavior to be aware of:
 -   YAML completion will suggest options at the top level that are supported by at least one format, but that might not be the format you are targeting.
     For example, the completion `fig-pos` is suggested at the top level, but it only applies to `format: pdf`.
 
-Both are reminders that it's up to you to check whether a format supports an option in the Reference.
+Both are reminders that it's up to you to check the Reference to see whether a format supports an option.
 
 #### Takeaways
 
@@ -380,7 +380,7 @@ The only difference is that, in a code cell, you write options using YAML syntax
 You need to set code cell options before any code.
 Start each line with the comment character for the code cell language (`#` for R and Python), followed by a pipe (`|`) and a space.
 
-We've organized this section by the shape a value can take, using the names you'll see in Quarto's reference documentation and error messages: string, number, boolean, array, and object.
+We've organized this section by the shape a value can take, using the names you'll see in the Reference and in Quarto's error messages: string, number, boolean, array, and object.
 Each type also has a name in the YAML specification, and we'll mention it once so you can connect what you learn here to other YAML documentation.
 
 ### Strings, numbers, and booleans
@@ -389,7 +389,7 @@ The simplest values are strings, numbers, and booleans:
 
 ``` {.yaml filename="document.qmd"}
 ---
-title: My Document  # A string
+title: My document  # A string
 toc: true           # A boolean, `true`/`false`
 toc-depth: 2        # A number
 ---
@@ -403,7 +403,7 @@ YAML calls these simple values **scalars**.
 The hash symbol (`#`) starts a comment, which runs to the end of the line.
 :::
 
-The only values recognized as boolean are `true` and `false`; numbers can be integers (`2`), decimals (`2.1`), or scientific (`2.1e+2`), and anything else is treated as a string.
+The only values recognized as boolean are `true` and `false`; numbers can be integers (`2`), decimals (`2.1`), or in scientific notation (`2.1e+2`), and anything else is treated as a string.
 
 #### Quotes
 
@@ -417,7 +417,7 @@ subtitle: "100"
 ---
 ```
 
-In YAML, double-quoted strings (`"`) allow escape characters in them, whereas single-quoted strings (`'`) are interpreted literally:
+In YAML, double-quoted strings (`"`) interpret escape sequences, like `\t`, whereas single-quoted strings (`'`) are interpreted literally:
 
 ::: {layout-ncol="2"}
 ``` {.yaml filename="double.qmd"}
@@ -445,7 +445,7 @@ For strings that are longer than you'd comfortably put on a single line, or need
 
 There are two styles: literal and folded.
 
-Literal strings are indicated by a pipe (`|`), and line breaks are considered significant, whereas folded strings are indicated by a greater-than symbol (`>`), and line breaks are collapsed to spaces.
+A pipe (`|`) starts a literal string, which keeps line breaks, whereas a greater-than symbol (`>`) starts a folded string, which collapses line breaks to spaces.
 
 In both cases, start your string on a new line indented under the key:
 
@@ -492,7 +492,7 @@ theme: [cosmo, styles.scss]
 ---
 ```
 
-The alternate syntax puts each value on its own line, and adds a dash prefix followed by a space:
+The alternative syntax puts each value on its own line, starting with a dash and a space:
 
 ``` {.yaml filename="document.qmd"}
 ---
@@ -507,7 +507,7 @@ theme:
 An **object** is a collection of key-value pairs, each written as `key: value`.
 In YAML terms, an object is a **mapping**.
 Values can be simple, like a string, boolean, or number, or more complicated, like another object.
-When the value of a key is another object, indentation is used to keep track of scope.
+When the value of a key is another object, YAML uses indentation to keep track of scope.
 For example, here the value of the `author` key is an object, setting `name` to the value `Soraya Drake`:
 
 ``` {.yaml filename="document.qmd"}
@@ -519,7 +519,7 @@ author:
 ```
 
 It doesn't matter how many spaces you indent as long as you use spaces (as opposed to tabs), and use the same number consistently.
-A common style convention, and the one we follow in this book and in Quarto documentation, is to use two spaces for each level of indentation.
+A common style convention, and the one we follow in this book and in the Quarto documentation, is to use two spaces for each level of indentation.
 For example, the `name` key nested under `author` is indented two spaces, whereas the `name` key nested under `affiliation`, which itself is nested under `author`, is indented four spaces:
 
 ``` {.yaml filename="document.qmd"}
@@ -600,7 +600,7 @@ The validation error returned is:
 
 It's clear where the error is (`(line 5, columns 18--34) Field "other-links"`), and that the wrong type of value has been encountered.
 But it's unclear what Quarto actually wants.
-It says it was expecting `false`, but that doesn't help you figure out how to actually specify a link.
+It says it was expecting `false`, but that doesn't help you figure out how to specify a link.
 
 ::: callout-tip
 ## Messages that are too brief
@@ -611,8 +611,8 @@ Messages that end with `which must instead be x` are often too brief to help.
 Quarto reports one value, `x`, often the first alphabetically, but in reality the option could take many values.
 :::
 
-For validation errors like this, look for an example in the Guide section of the Quarto documentation.
-In the [Code Links and Other Links](https://quarto.org/docs/output-formats/html-basics.html#code-links-and-other-links) section of the Quarto documentation, you can see an example showing Quarto was expecting an array of objects---in YAML terms, a sequence of mappings:
+For validation errors like this, look for an example in the Guide.
+The [Code Links and Other Links](https://quarto.org/docs/output-formats/html-basics.html#code-links-and-other-links) section of the Quarto documentation has an example that shows Quarto was expecting an array of objects---in YAML terms, a sequence of mappings:
 
 ``` {.yaml filename="document.qmd"}
 ---
@@ -621,7 +621,7 @@ format:
   html:
     other-links:
       - text: Quarto
-        href: http://quarto.org
+        href: https://quarto.org
 ---
 ```
 
@@ -647,8 +647,8 @@ We've split the examples by the kind of mistake you make:
 ### Using the wrong YAML syntax
 
 When Quarto can't parse your YAML, you get a `YAMLException` error.
-These are actually surprisingly rare, not because everyone is great at YAML, but because most YAML syntax mistakes don't result in invalid YAML.
-The YAML remains valid, it just won't be interpreted in the way you intended.
+These are surprisingly rare, not because everyone is great at YAML, but because most YAML syntax mistakes don't result in invalid YAML.
+The YAML remains valid; it just won't be interpreted in the way you intended.
 
 For example, if you forget the space after a colon when setting an option like `code-fold`:
 
@@ -698,7 +698,7 @@ format:
 ```
 
 Even though `code_fold` isn't a recognized option for `html`, you'll get no error.
-But, you also won't get any code folding.
+But you also won't get any code folding.
 Why does Quarto have open schemas?
 There are lots of places where it makes sense to let users define their own keys, for example, when you want to use the `meta` shortcode and define some custom keys in your metadata.
 
@@ -743,14 +743,14 @@ When the message isn't this helpful, like the one for `other-links` you saw in @
 ### Catching mistakes with validation {#sec-yaml-validation}
 
 You don't have to wait for a render to see these errors.
-YAML validation, the other half of YAML intelligence (@sec-yaml-completion), performs the same validation that occurs when you render, but provides feedback and help where and when you are editing.
-It is activated when you save your file.
+YAML validation, the other half of YAML intelligence (@sec-yaml-completion), runs the same checks as a render, but shows the results in your editor, where you are working.
+It runs when you save your file.
 
 It will warn you when:
 
--   a value has the incorrect type
--   a value isn't one of the enumerated allowable values
--   the name of an option isn't valid (but only in situations where free-form options aren't allowed)
+-   a value has the wrong type
+-   a value isn't one of the allowed values
+-   the name of an option isn't valid (but only where the schema is closed)
 -   indentation is inconsistent
 
 ## Wrapping up
