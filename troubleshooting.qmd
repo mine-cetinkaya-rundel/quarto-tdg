@@ -855,15 +855,6 @@ Some good venues to ask questions are the [discussion board on the `quarto-cli` 
 
 ## Wrapping up
 
-Every document you followed through this chapter took the same path, whatever its language or format, with Quarto directing each step.
-Quarto read the header and chose an engine, the engine ran the code and wrote markdown, Pandoc converted that markdown with help from Quarto's filters, and for Typst, Quarto ran Typst on Pandoc's output to produce the final file.
-When something goes wrong, the first question is where along that path it happened:
-
--   Errors about your YAML happen before the engine runs.
--   Errors from your code come from the engine.
--   For output that doesn't look right, look at the intermediate markdown (`keep-md: true`).
-    If the markdown is already wrong, the problem started in your source or the engine.
-    If the markdown looks right, the problem is in the conversion, by Pandoc and Quarto's filters, or in what Quarto does after it, for example a format option that is misspelled or nested in the wrong place (@sec-yaml-errors).
-
-Once you know the step, use `quarto check` and a minimal example to narrow the problem down.
-If you still can't solve it, you'll have everything you need to ask a good question.
+In this chapter, you followed documents through `quarto render`: a computational engine runs the code and writes markdown, then Pandoc, with help from Quarto, converts that markdown to the output format.
+The details depend on the engine, the format, and whether you render a project, so come back to the relevant example when you need to work out which step a problem comes from.
+Then use the tips in @sec-troubleshooting-tips to narrow it down, or to ask a good question.
