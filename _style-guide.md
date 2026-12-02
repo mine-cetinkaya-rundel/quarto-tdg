@@ -140,6 +140,21 @@ In this chapter, you'll dive into the three big components of a website:
 - **Italics** for occasional emphasis (e.g., "...things you *do* want") - use sparingly
 - **Tool/language capitalization**: Capitalize names such as Julia, Jupyter, Markdown, Pandoc, Knitr (use lower case only when talking about particular commands, e.g., "running the pandoc command")
 
+#### Format Terminology
+
+Output from `revealjs` is HTML too, and `typst` is not the only way to make a PDF, so keep the format, the output and the tool distinct:
+
+- **The format**: Use code formatting, either `format: html` or just `html`, `typst`, `revealjs`. Don't capitalize format names as words (avoid "Revealjs", "RevealJS").
+- **The output**: Use the terms from the chapter titles: **HTML documents**, **PDF documents**, and **presentations** (or **slides**). In this book, "PDF" means output from `typst` unless the text says otherwise (e.g., when comparing with `format: pdf`).
+- **The underlying tool**: Use **Typst** (the typesetting system) and **reveal.js** (the JavaScript framework) only when you mean the tool itself, not the Quarto format.
+
+**Examples:**
+- ✅ "This book covers three formats: `html`, `typst` and `revealjs`."
+- ✅ "Add `format: typst` to your document header to make a PDF document."
+- ✅ "Typst's scripting language is similar to R and Python."
+- ❌ "This book covers HTML, Typst and Revealjs."
+- ❌ "Make an HTML presentation with RevealJS."
+
 #### Metadata Terminology
 
 - The chunk at the top of a `.qmd` that starts and ends with `---` is called the **document header**.
