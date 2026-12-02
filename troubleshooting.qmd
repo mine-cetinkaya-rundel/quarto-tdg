@@ -1,0 +1,860 @@
+---
+engine: markdown
+code-overflow: wrap
+---
+
+# Troubleshooting {#sec-troubleshooting}
+
+So far, we haven't talked much about what happens behind the scenes when you run `quarto render`.
+
+In this chapter, you'll learn more about what Quarto does under the hood, so you can troubleshoot problems when they occur.
+You'll start by following a few documents through the render process, step by step.
+Then, in @sec-troubleshooting-tips, you'll use what you've learned to track down problems.
+
+This chapter comes late in the book because it draws on almost everything before it.
+The render process involves code cells and computational engines (@sec-code, @sec-r and @sec-python), output formats (@sec-html and @sec-typst), and options (@sec-yaml).
+Most of the chapter is about single documents, but we'll point out where projects fit in too.
+
+## What does Quarto do?
+
+At a high level, rendering a Quarto document involves two steps:
+
+1.  **Code execution via the computational engine (`knitr`, `jupyter`, or `julia`):** The computational engine executes all the code cells in the source document and replaces the cells with static markdown content containing the results.
+    The result is a markdown file (`.md`).
+
+2.  **Format conversion via Pandoc:** The markdown file generated in the previous step is passed to Pandoc, which converts from markdown to the required output format.
+
+To help you understand this process, you'll follow a series of documents through these steps.
+You'll start with a document that targets the HTML format and has only R code chunks, then see how the process alters for a document with Python code cells and a document that targets PDF with Typst.
+
+## An HTML document with R code cells
+
+The document in @lst-render-html-r-raw, `html-r.qmd`, is a Quarto document that targets the HTML format and contains two R code cells.
+
+::: {#lst-render-html-r-raw}
+````{.markdown}
+{{< include _examples/troubleshooting/html-r.qmd >}}
+````
+
+`html-r.qmd` is a Quarto document with R code cells and placeholder text, targeting HTML output.
+:::
+
+The process this file undergoes when you call `quarto render` is illustrated in @fig-render-html-r.
+You'll dive into the details of each step below.
+
+![The `quarto render` process for `html-r.qmd`](images/troubleshooting-render-html-r.jpg){#fig-render-html-r fig-alt="Diagram showing a `.qmd` file entering a box labelled Quarto, it flows through `knitr` to a `.html.md` file, then through Pandoc, exiting the box as a `.html` file along with a folder with the name `_files.`."}
+
+### Before the computational engine {#sec-engine-selection}
+
+Before anything else, Quarto parses your file to extract the document header and code cells.
+Quarto determines the set of formats that need to be rendered and selects the appropriate computational engine.
+
+::: callout-tip
+## Include shortcodes are also resolved
+
+Include shortcodes (@sec-includes) are also resolved at this stage because they may contribute code cells to the document.
+:::
+
+It's at this stage you'll get errors about malformed YAML in your document header---these start with `ERROR: YAMLError:`.
+You can learn more about common YAML issues in @sec-yaml-errors.
+
+Each input file is only ever run through one computational engine: `knitr`, `jupyter`, or `julia`.[^troubleshooting-1]
+With no additional information from the metadata (e.g. none of the options `engine`, `jupyter`, nor `knitr` are set), Quarto will choose the engine based on the file extension and the language of executable code cells in the document.
+
+[^troubleshooting-1]: We use lower-case engine names, e.g. `knitr` vs. Knitr, because a computational engine is more than the tool that does the execution.
+    For example, although the Jupyter project [NBClient](https://github.com/jupyter/nbclient) does the execution when the engine is `jupyter`, the `jupyter` engine also encompasses translating the `.qmd` to an `.ipynb` and back again after execution---tasks that are handled by Quarto itself.
+
+For `.qmd` documents, Quarto will use:
+
+-   `knitr`, if there are **any** `{r}` code cells.
+
+-   `jupyter`, if there are any executable code cells other than `{r}`.
+    The Jupyter kernel will be chosen based on the first executable code cell.
+
+-   The `markdown` engine, equivalent to using no computational engine, if there are no executable cells.
+
+See the [Engine Binding](https://quarto.org/docs/computations/execution-options.html#engine-binding) section of Execution Options in the Quarto documentation for more details.
+
+For `html-r.qmd`, HTML is the only format specified in the header, and assuming no `--to` argument was specified in the `quarto render` call, Quarto will know to target it.
+Since `html-r.qmd` contains executable R code cells (and doesn't specify an engine otherwise), Quarto selects the `knitr` engine.
+
+### Computational engine
+
+The selected computational engine is informed of the target format. 
+It runs the executable code cells and any inline code expressions, replacing them with appropriate markdown, abiding by the execution options specified in the metadata and code cells.
+The result is a markdown file.
+You can examine this markdown file by adding `keep-md` to your document metadata:
+
+``` yaml
+---
+title: My document
+keep-md: true
+---
+```
+
+The [Intermediates](https://quarto.org/docs/computations/execution-options.html#intermediates) section of Execution Options in the Quarto documentation lists other options for keeping intermediate files.
+
+@lst-render-html-r-md shows the resulting markdown file for `html-r.qmd`.
+Notice that the document header and markdown content have passed through unchanged.
+However, there are now no `{r}` code cells.
+These are replaced by markdown, albeit with some special classes attached.
+
+::: {#lst-render-html-r-md}
+```` markdown
+{{< include _examples/troubleshooting/html-r.html.md >}}
+````
+
+`html-r.html.md`, the intermediate markdown created after passing `html-r.qmd` through the `knitr` engine.
+:::
+
+For example, the executable code cell that does some addition in @lst-code-cell-raw is replaced in @lst-code-cell-md by a fenced div with the class `.cell` that contains:
+
+1.  A non-executable code cell `{.r}` with class `.cell-code` and the attribute `code-line-numbers="true"` that contains the code---this is the "echo".
+
+2.  A fenced div with classes `.cell-output` and `.cell-output-stdout` that contains a code cell with the result.
+
+::::: {#fig-code-cell .column-body-outset layout-ncol="2"}
+::: {#lst-code-cell-raw}
+```` markdown
+```{r}
+#| code-line-numbers: true
+
+1 + 1
+``` 
+````
+
+The original code cell.
+:::
+
+::: {#lst-code-cell-md}
+```` markdown
+::: {.cell}
+
+```{.r .cell-code  code-line-numbers="true"}
+1 + 1
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 2
+```
+
+
+:::
+:::
+````
+
+The code cell after being processed by the `knitr` engine.
+:::
+
+A code cell in `html-r.qmd` before and after being processed by the `knitr` computational engine.
+:::::
+
+You can see a similar transformation has occurred on the code cell creating a plot.
+However, now there is no "echo", because the code cell included the option `echo: false`, and the output is an image stored in `html-r_files/figure-html/`.
+
+The name of the intermediate file, `html-r.html.md`, includes the format, `.html`, because the engine is run separately for each format.
+The markdown output and supporting files are format-specific.
+You'll see an example of this in @sec-typst-r.
+
+If you receive an error from the computational engine, you won't get the intermediate markdown file.
+Common errors that arise during execution by the computational engine are discussed in @sec-computational-errors.
+
+### Pandoc
+
+The markdown file is passed along to Pandoc[^troubleshooting-2] for conversion into the desired output format.
+Pandoc's role in rendering provides many of the features for [authoring](#sec-authoring) Quarto documents.
+For example, the syntax you learned for headings, quotations, lists, tables, links and footnotes is the syntax defined by Pandoc (see [Pandoc's Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) on the Pandoc documentation site).
+Other more complicated features, like the default handling of citations with `citeproc`, also come directly from Pandoc (see [Citations](https://pandoc.org/MANUAL.html#citations) on the Pandoc documentation site).
+
+[^troubleshooting-2]: Quarto includes a particular version of Pandoc.
+    You don't need to install or manage it separately, and it won't interfere with any other version of Pandoc you have installed.
+    If you ever need to run Quarto's Pandoc, you can with `quarto pandoc`.
+
+However, Quarto adds many of its own features beyond those available in Pandoc.
+These are added via an established mechanism for customizing Pandoc output: **filters**.
+When Pandoc reads an input file, it translates it into an abstract representation known as an abstract syntax tree.
+Filters are functions that operate on this abstract syntax tree, transforming it before it is written out to the desired format.
+Cross-references, shortcodes[^troubleshooting-3], and code annotation are examples of features that Quarto adds via filters.
+
+[^troubleshooting-3]: Most shortcodes are implemented as filters, but there are two exceptions: `include` and `embed`.
+
+For documents targeting the HTML format, the output file returned to you is the output returned from Pandoc.
+An excerpt from `html-r.html`, the HTML file returned from `quarto render html-r.qmd`, is shown in @lst-render-html-r-html.
+There are more than 100 lines of HTML prior to this excerpt, but we've excluded that code here to focus on the part of the document that reflects our content.
+
+::: {#lst-render-html-r-html}
+``` html
+<section id="some-computation" class="level2">
+<h2 class="anchored" data-anchor-id="some-computation">Some computation</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="html-r_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+```
+
+An excerpt from `html-r.html`---the final output file from rendering `html-r.qmd`.
+:::
+
+The markdown is now converted to HTML.
+For example, the markdown section heading `## Some computation` is represented by a `<h2>` heading:
+
+``` html
+<h2 class="anchored" data-anchor-id="some-computation">Some computation</h2>
+```
+
+The fenced divs have been literally converted to `<div>` elements, and code blocks to `<pre>` elements.
+
+This HTML file requires some additional resources for a browser to correctly render it, but Quarto provides them all in `html-r_files/`.
+When you open `html-r.html` in a browser you'll see the final rendered document (@fig-html-r-html).
+
+![The HTML document that is produced with `quarto render html-r.qmd`](images/troubleshooting-r-html.png){#fig-html-r-html fig-alt="Screenshot of a webpage. Page starts with the heading 'My document', shows the output of two R code cells, and ends with a paragraph of text."}
+
+::: callout-tip
+## Templates contribute document boilerplate
+
+Converting the markdown to HTML isn't enough to produce a complete HTML document.
+The converted content is pasted into a template that adds the boilerplate required to form a complete document.
+Quarto has default templates it uses unless otherwise specified.
+
+::: todo
+[CVW] Removed "You'll learn more about templates and customizing them in `@sec-templates`"; `templates.qmd` was removed in commit 4313b54. Point to the Typst templates section (`@sec-typst-templates`) or another chapter, or leave it out.
+:::
+:::
+
+### Monitoring the process on the command line
+
+You can also see this process in the messages Quarto prints as it runs.
+These messages are generated when you run `quarto render` or `quarto preview`, but you may have missed them because they scroll quickly past or are hidden in a pane in your IDE.
+In @fig-r-output, you can see the messages Quarto prints in the Terminal during a successful render of `html-r.qmd`.
+
+Knitr generates the first chunk of output as it processes the document and runs the code in the two (unnamed) chunks.
+The remaining output gives some information on the settings being passed along to Pandoc.
+
+:::: {#fig-r-output}
+::: {style="text-align: left"}
+``` {.default filename="Terminal"}
+$ quarto render html-r.qmd     #<1>
+
+processing file: html-r.qmd    #<2>
+1/5                            #<2>
+2/5 [unnamed-chunk-1]          #<2>
+3/5                            #<2>
+4/5 [unnamed-chunk-2]          #<2>
+5/5                            #<2>
+output file: html-r.knit.md    #<2>
+
+pandoc                         #<3>
+  to: html                     #<3>
+  output-file: html-r.html     #<3>
+  standalone: true             #<3> 
+  section-divs: true           #<3>
+  html-math-method: mathjax    #<3>
+  wrap: none                   #<3>  
+  default-image-extension: png #<3>
+                               #<3>
+metadata                       #<3>
+  document-css: false          #<3>
+  link-citations: true         #<3>
+  date-format: long            #<3>
+  lang: en                     #<3>
+  title: My document           #<3>
+                                
+Output created: html-r.html    #<4>
+```
+
+1.  Quarto starts working; you may hang here for a while as Quarto parses what it needs to plan its work.
+2.  The `knitr` engine executes the code cells
+3.  The information passed along to Pandoc
+4.  A final message from Quarto indicating success
+:::
+
+The output printed by `quarto render` when run on `html-r.qmd`.
+::::
+
+## An HTML document with Python code cells
+
+@lst-render-html-python-raw shows `html-python.qmd`, a file that is very similar to `html-r.qmd` except instead of R code cells, it has Python code cells.
+
+::: {#lst-render-html-python-raw}
+```` {.markdown}
+{{< include _examples/troubleshooting/html-python.qmd >}}
+````
+
+`html-python.qmd`, a Quarto document with Python code cells and placeholder text, targeting HTML output.
+:::
+
+In @fig-render-html-python we show the process of rendering `html-python.qmd`, greying those parts that are the same as the process for `html-r.qmd`.
+
+![The `quarto render` process for `html-python.qmd`](images/troubleshooting-render-html-python.jpg){#fig-render-html-python fig-alt="Diagram showing a `.qmd` file entering a box labelled Quarto, it flows through `jupyter` to a `.html.md` file, then through Pandoc, exiting the box as a `.html` file along with a folder with the name `_files.`. Everything is greyed out except the `jupyter` box."}
+
+### Before the computational engine
+
+Like `html-r.qmd`, the only format specified in the header of `html-python.qmd` is HTML.
+Unlike `html-r.qmd`, `html-python.qmd` contains only Python code cells, so Quarto will select the `jupyter` engine.
+Since the first code cell is a Python code cell, the `python` kernel will be selected.
+
+### Computational engine
+
+Now rather than `knitr`, the `jupyter` engine is responsible for executing the code cells and replacing them with markdown.
+
+The intermediate file `html-python.html.md` is shown in @lst-render-html-python-md.
+Just like when `knitr` processed `html-r.qmd`, the `jupyter` engine has replaced the executable code cells (`{python}`) with non-executable ones (`{.python}`), and placed the code and output in fenced divs with appropriate classes.
+
+::: {#lst-render-html-python-md}
+```` {.markdown}
+{{< include _examples/troubleshooting/html-python.html.md >}}
+````
+
+`html-python.html.md`, the intermediate markdown created after passing `html-python.qmd` through the `jupyter` engine.
+:::
+
+Functionally, the different engines should produce very similar output given the same code, but they do have their own idiosyncrasies.
+For instance, you can see the `jupyter` engine has added unique code cell identifiers and an `execution_count` attribute to the code cells.
+
+### Pandoc
+
+Nothing changes in the Pandoc step.
+The intermediate markdown is passed to Pandoc with the exact same settings as in the `html-r.qmd` example.
+
+### Monitoring the process on the command line
+
+You can also see the similarities in the process through messages Quarto prints on the command line (@fig-render-html-python-output).
+The only difference is where the computational engine runs.
+
+:::: {#fig-render-html-python-output}
+::: {style="text-align: left"}
+``` {.default filename="Terminal"}
+$ quarto render html-python.qmd      #<1>
+
+Starting python3 kernel...Done       #<2>
+                                     #<2>
+Executing 'html-python.quarto_ipynb' #<2>
+  Cell 1/3: ''...Done                #<2>
+  Cell 2/3: ''...Done                #<2>
+  Cell 3/3: ''...Done                #<2>
+    
+pandoc                               #<3> 
+  to: html                           #<3>
+  output-file: html-python.html      #<3>
+  standalone: true                   #<3>
+  section-divs: true                 #<3>
+  html-math-method: mathjax          #<3>
+  wrap: none                         #<3>
+  default-image-extension: png       #<3>
+  toc: true                          #<3>
+                                     #<3>
+metadata                             #<3>
+  document-css: false                #<3>
+  link-citations: true               #<3>
+  date-format: long                  #<3>
+  lang: en                           #<3>
+  title: My document                 #<3>
+  
+Output created: html-python.html     #<4>
+```
+
+1.  Quarto starts working
+2.  The `jupyter` engine executes the code cells
+3.  The information passed along to Pandoc
+4.  A final message from Quarto indicating success
+:::
+
+The output printed by `quarto render` when run on `html-python.qmd`.
+::::
+
+## A PDF document with R code cells {#sec-typst-r}
+
+Now consider the document `typst-r.qmd` shown in @lst-render-typst-r-raw.
+This document is identical to `html-r.qmd` except instead of targeting HTML, it targets PDF via the `typst` format.
+
+::: {#lst-render-typst-r-raw}
+```` {.markdown}
+{{< include _examples/troubleshooting/typst-r.qmd >}}
+````
+
+`typst-r.qmd`, a Quarto document with R code cells that targets the Typst format.
+:::
+
+@fig-render-typst-r shows the process of rendering `typst-r.qmd`, again greying those parts that are the same as the process for `html-r.qmd`.
+
+![The `quarto render` process for `typst-r.qmd`](images/troubleshooting-render-typst-r.jpg){#fig-render-typst-r fig-alt="Diagram showing a `.qmd` file entering a box labelled Quarto, it flows through `knitr` to a `.typst.md` file, through Pandoc to a `.typ` file, then through Typst and exiting the box as a `.pdf` file. Everything is greyed out except the `.typst.md`, `.typ` and `.pdf` files, and the Typst box."}
+
+### Before the computational engine
+
+Quarto identifies the target format as Typst, and selects the `knitr` engine.
+
+### Computational engine
+
+There isn't any difference in how the computational engine, `knitr`, is run compared to when the target format was HTML, but the engine is aware the target format is now Typst.
+This means the engine can tailor output to the target format.
+In @lst-render-typst-r-md you can see the intermediate markdown file that is produced.
+
+::: {#lst-render-typst-r-md}
+```` {.markdown}
+{{< include _examples/troubleshooting/typst-r.typst.md >}}
+````
+
+`typst-r.typst.md`, the intermediate markdown file after the `knitr` engine has executed the code in `typst-r.qmd`.
+:::
+
+It is mostly identical to that produced when the target format was HTML, but there are some differences.
+In particular, compare the markdown used to include the plot (@fig-plot-md).
+
+::::: {#fig-plot-md}
+::: {#fig-plot-html}
+``` markdown
+![](html-r_files/figure-html/unnamed-chunk-2-1.png){width=672}
+```
+
+Targeting HTML
+:::
+
+::: {#fig-plot-typst}
+``` markdown
+![](typst-r_files/figure-typst/unnamed-chunk-2-1.svg)
+```
+
+Targeting Typst
+:::
+
+Markdown produced by the `knitr` engine when targeting (a) HTML, and (b) Typst.
+:::::
+
+When targeting Typst, the plot is saved in a `figure-typst` folder as an SVG, a vector format that Typst can include directly, rather than as a PNG, and there's no `width` attribute.
+
+### Pandoc
+
+When the target format was HTML, Pandoc handled the conversion, and Quarto returned the HTML document directly from Pandoc.
+When the target format is Typst, Pandoc only converts to Typst markup, and Quarto handles the remaining conversion from Typst markup to PDF.
+
+You can examine the `.typ` file Pandoc returns by setting `keep-typ` to `true`:
+
+``` yaml
+---
+title: My document
+format: typst
+keep-typ: true
+---
+```
+
+An excerpt of the resulting `.typ` file is shown in @lst-render-typst-r-typ.
+Above this excerpt are more than 400 lines of other Typst code setting up the document.
+
+::: {#lst-render-typst-r-typ}
+``` typst
+= Some computation
+<some-computation>
+#block[
+#Skylighting(number: true, start: 1, ([#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" ");#DecValTok("1");],));
+#block[
+#Skylighting(([#NormalTok("[1] 2");],));
+]
+]
+#box(image("typst-r_files/figure-typst/unnamed-chunk-2-1.svg"))
+```
+
+An **excerpt** from `typst-r.typ`, the Typst file created after passing `typst-r.typst.md` through Pandoc.
+:::
+
+Now the markdown syntax has been converted to Typst syntax: the section heading is created with `=` followed by the label `<some-computation>`, the fenced divs become `#block[]` elements, code and output are passed to a `Skylighting()` function that applies syntax highlighting, and the plot is included with the `image()` function.
+
+### After Pandoc
+
+There is an additional step now required---Quarto runs the `.typ` document through Typst to produce the PDF.
+
+You don't need to install anything for this step: Typst is bundled with Quarto, and Quarto runs its own copy.
+This is equivalent to:
+
+``` {.bash filename="Terminal"}
+quarto typst compile typst-r.typ
+```
+
+You'll see this step near the end of the messages Quarto prints:
+
+``` {.default filename="Terminal"}
+[typst]: Compiling typst-r.typ to typst-r.pdf...DONE
+```
+
+@fig-render-process-typst shows part of the PDF output that results for `typst-r.qmd`.
+
+![A portion of the final PDF document produced by `typst-r.qmd`](images/troubleshooting-typst.png){#fig-render-process-typst .border fig-alt="A screenshot of a PDF document with the title 'My document'. Below the title is a section called 'Some computation' with a numbered code block containing `1 + 1`, its output `[1] 2`, and a scatterplot of the numbers 1 to 10."}
+
+## A multi-format document
+
+You've seen what happens when a single format is declared.
+But what if more than one is declared?
+For example, you might have specified both Typst and HTML in your document header:
+
+``` yaml
+---
+format: 
+  typst: default
+  html: default
+---
+```
+
+@fig-render-multiformat illustrates what happens.
+Before the computational engine, Quarto recognizes that more than one format is a target.
+Each format is then generated in series and passes through the render process independently: the computational engine is run for each format; an intermediate markdown file is generated for each format; Pandoc is run for each format; and any post-Pandoc steps are completed for each format.
+
+![The process for rendering a file that targets both HTML and Typst](images/troubleshooting-render-multiformat.jpg){#fig-render-multiformat fig-alt="Diagram of a quarto file entering Quarto and splitting into two processes: render to HTML; and render to PDF via Typst."}
+
+## Other variations
+
+### Other types of input file
+
+You've seen the render process specifically for `.qmd` inputs, but Quarto accepts other types of input files.
+For `.Rmd`, `.ipynb`, and `.md`, the primary difference is that the engine is selected based on the file type: `jupyter` for `.ipynb`, but see @nte-ipynb; `knitr` for `.Rmd`; and `markdown` for `.md`.
+
+For script files (`.R`, `.py`, `.jl`, etc.), the file is pre-processed into a `.qmd` file before continuing the render process as described above.
+
+::: todo
+[CVW] Once the Python chapter is merged, add cross-refs here to the R (`@sec-render-scripts`) and Python sections on rendering scripts.
+:::
+
+::: {#nte-ipynb .callout-note}
+## Python notebooks aren't normally executed
+
+Since `.ipynb` files store their output alongside the source, the code cells are not executed by default when you run `quarto render`.
+To execute the cells, pass the `--execute` flag to `quarto render`:
+
+``` {.bash filename="Terminal"}
+quarto render document.ipynb --execute
+```
+:::
+
+### Other target formats
+
+Most formats are like HTML: they are simply passed along to Pandoc with the markdown file, Pandoc handles the conversion to the target format, and Quarto does no further processing.
+
+One exception is `format: pdf`, which creates a PDF via LaTeX rather than Typst.
+It is like Typst: Pandoc handles the conversion into LaTeX (`.tex`), and Quarto handles the final conversion to PDF.
+In contrast to `format: typst`, where Quarto runs its bundled copy of Typst, for `format: pdf` Quarto looks for an external TeX installation.
+If TeX is not installed, you can install it with:
+
+``` {.bash filename="Terminal"}
+quarto install tinytex
+```
+
+Quarto will prefer the version installed this way over other installations.
+Quarto processes the `.tex` file as many times as needed to resolve all cross-references and citations.
+You can examine the intermediate `.tex` file by setting `keep-tex: true`.
+See the [PDF Basics](https://quarto.org/docs/output-formats/pdf-basics.html) guide in the Quarto documentation for more on `format: pdf`.
+
+### Preview vs. render
+
+When you are working with a Quarto document, you'll often be running `quarto preview` as opposed to `quarto render`.
+Think about `quarto preview` as a two-step process: first, run `quarto render`; then, serve the document.
+For HTML documents, this means starting up a web server; for other formats, it means opening some other form of viewer.
+
+### Rendering projects
+
+Think about rendering a project as rendering a folder of documents, where each one goes through the process above.
+Quarto often needs to do some processing before or after (or both) rendering each document, depending on the type of project.
+For example, for websites Quarto needs to run through all documents to build the list of navigation items, before rendering individual pages.
+See the [Project Basics](https://quarto.org/docs/projects/quarto-projects.html) page in the Quarto documentation for more on rendering projects.
+
+Some projects may also involve `freeze`.
+When freezing a document, it is the intermediate markdown file that gets put in the freezer, effectively removing the computational engine step when the freezer is activated.
+See the [Freeze](https://quarto.org/docs/projects/code-execution.html#freeze) section of Managing Execution in the Quarto documentation for details.
+
+## Troubleshooting tips {#sec-troubleshooting-tips}
+
+In this section, you'll learn some tips for troubleshooting problems when they do occur.
+
+### Run `quarto check`
+
+As you've seen, Quarto potentially accesses and runs many other tools.
+The `quarto check` command is a good way to check the versions of these tools and the exact ones Quarto is finding.
+
+Run `quarto check` on the command line in your project after activating the relevant environment (if any):
+
+``` {.bash filename="Terminal"}
+quarto check
+```
+
+@fig-quarto-check shows example output from `quarto check` with the following highlighted:
+
+-   **Quarto version**: Check your Quarto version against the latest release, particularly when documented features don't seem to work for you.
+    Before reporting a bug, you should confirm that your problem exists on the latest release, and it is good practice to also confirm that it exists on the latest [pre-release version](https://quarto.org/docs/download/prerelease.html).
+
+-   **Internal dependencies**: Tools listed here are bundled with Quarto, and you cannot link Quarto to newer versions of those tools yourself.
+    However, knowing these versions can be useful for troubleshooting. For instance, you might be trying to use a feature of Typst that is newer than the version bundled with Quarto.
+
+-   **Quarto installation**: The version here will match the one reported on the first line, but adds the path to Quarto.
+    If you manage multiple installations of Quarto, you should check that you are getting the one you expect here.
+
+-   **Tools installed by Quarto**: These tools aren't included with Quarto, but they can be installed with `quarto install`.
+    TinyTeX is recommended for producing PDFs via `format: pdf`, and Chrome Headless Shell is required for producing versions of Mermaid and Graphviz diagrams suitable for use in PDF or DOCX.
+    You can also check these tools by running `quarto tools`, which will inform you if they are out of date.
+    You can update them with `quarto update`.
+
+-   **LaTeX**: Information about the TeX distribution Quarto will use for `format: pdf`; `format: typst` doesn't need it.
+    If you are having trouble with `format: pdf` output, and this isn't TinyTeX, you should install TinyTeX with `quarto install tinytex`.
+
+-   **R**: The R interpreter discovered by Quarto—check it is the R you expect.
+    It can be set with the environment variable `QUARTO_R` (see @sec-quarto-finds-r).
+
+::: todo
+[CVW] Once the Python chapter is merged, add a cross-ref in the Python bullet above to its section on how Quarto finds Python (`QUARTO_PYTHON`).
+:::
+
+-   **Python**: The Python 3 interpreter discovered by Quarto—check it is the Python you expect.
+    This is most often controlled by a virtual environment, but can also be set with the environment variable `QUARTO_PYTHON`.
+    If you are using a language other than Python with the `jupyter` engine, confirm that the kernel you need is listed here.
+
+:::: {#fig-quarto-check}
+::: {style="text-align: left"}
+``` default
+Quarto 1.11.9                                           #<1>
+[✓] Checking environment information...
+      Quarto cache location: /xxx/Library/Caches/quarto
+      Project root: /xxx/my-project
+      Project config: /xxx/my-project/_quarto.yml
+[✓] Checking versions of quarto binary dependencies...
+      Pandoc version 3.10.0: OK                         #<2>
+      Dart Sass version 1.101.0: OK                     #<2>
+      Deno version 2.9.8: OK                            #<2>
+      Typst version 0.15.1: OK                          #<2>
+[✓] Checking versions of quarto dependencies......OK
+[✓] Checking Quarto installation......OK
+      Version: 1.11.9                                   #<3>
+      Path: /Applications/quarto/bin                    #<3>
+
+[✓] Checking tools....................OK
+      TinyTeX: v2026.04                                 #<4>
+      Chrome Headless Shell: 150.0.7871.115             #<4>
+      VeraPDF: 1.28.2                                   #<4>
+
+[✓] Checking LaTeX....................OK                  #<5>
+      Using: TinyTex                                      #<5>
+      Path: /xxx/Library/TinyTeX/bin/universal-darwin     #<5>
+      Version: 2026                                       #<5>
+
+[✓] Checking Chrome Headless....................OK
+      Using: Chrome Headless Shell installed by Quarto
+      Path: /xxx/Library/Application Support/quarto/chrome-headless-shell/chrome-headless-shell-mac-arm64/chrome-headless-shell
+      Version: 150.0.7871.115
+
+[✓] Checking basic markdown render....OK
+
+[✓] Checking R installation...........OK                 #<6>
+      Version: 4.6.0                                     #<6>
+      Path: /Library/Frameworks/R.framework/Versions/4.6/Resources   #<6>
+      LibPaths:                                          #<6>
+        - /xxx/my-project/renv/library/R-4.6/aarch64-apple-darwin23   #<6>
+        - /xxx/Library/Caches/org.R-project.R/R/renv/sandbox/R-4.6/aarch64-apple-darwin23/46003b10   #<6>
+      knitr: 1.51                                        #<6>
+      rmarkdown: 2.31                                    #<6>
+
+[✓] Checking Knitr engine render......OK
+
+[✓] Checking Python 3 installation....OK                 #<7>
+      Version: 3.12.2                                    #<7>
+      Path: /xxx/.pyenv/versions/3.12.2/bin/python3      #<7>
+      Jupyter: 5.9.1                                     #<7>
+      Kernels: python3                                   #<7>
+
+[✓] Checking Jupyter engine render....OK
+
+[✓] Checking Julia installation...
+```
+
+1.  Quarto version
+2.  Internal dependencies
+3.  Quarto installation
+4.  Tools installed by Quarto
+5.  LaTeX
+6.  R
+7.  Python
+:::
+
+An example of the result of running `quarto check`.
+::::
+
+### Errors from the computational engine {#sec-computational-errors}
+
+If your Quarto document fails to make it through the computational engine, the culprit is likely one of the following three issues:
+
+-   The wrong engine is being used.
+
+-   The environment Quarto sees isn't the one you expect.
+
+-   Your code has errors in it.
+
+#### Wrong engine
+
+The heuristics Quarto uses when selecting an engine can sometimes be wrong.
+If you see some indication the `knitr` engine is running when you expected the `jupyter` engine, override the automatic choice by explicitly setting the engine with the `engine` key:
+
+``` yaml
+---
+engine: jupyter
+---
+```
+
+If you want the `julia` engine, Quarto will never automatically select it; you must opt in via the `engine` key.
+See the [Using Julia](https://quarto.org/docs/computations/julia.html) page in the Quarto documentation for details.
+
+::: callout-tip
+## Avoiding execution
+
+For the purpose of choosing an engine, a code cell with the option `eval: false` is still considered an executable code cell, even though the code inside will not be executed.
+This means you might see an engine starting even if you've set `eval: false` at the document level.
+To avoid even starting an engine and executing any code, you can explicitly use the `markdown` engine:
+
+``` yaml
+---
+engine: markdown
+---
+```
+:::
+
+#### Wrong environment
+
+The usual symptom of Quarto not using the right environment is the failure to load packages you are sure you installed.
+Troubleshooting your environment is language-specific, and you should refer back to @sec-diagnosing-env for R and @sec-python for Python.
+
+::: todo
+[CVW] Once the Python chapter is merged, replace `@sec-python` above with a cross-ref to its section on diagnosing environment issues.
+:::
+
+#### Code errors
+
+When the code in your executable code cells generates an error, the computational engine will halt and Quarto will exit.
+@fig-errors shows an example of this for the three engines---in all cases the code cell producing the error requests the variable `x` which hasn't been defined.
+The output differs by engine, but you'll generally see the engine start progressing through the cells (e.g. `Cell 1/1` in @fig-errors-jupyter), then an error report native to the language of your cells (e.g. `NameError: name 'x' is not defined` from Python in @fig-errors-jupyter).
+
+::: {#fig-errors}
+
+::: {#fig-errors-jupyter}
+``` default
+Executing 'python-error.quarto_ipynb'
+  Cell 1/1: ''...ERROR: 
+
+An error occurred while executing the following cell:
+------------------
+x
+------------------
+
+
+-------------------------------------------------------
+NameError             Traceback (most recent call last)
+Cell In[2], line 1
+----> 1 x
+
+NameError: name 'x' is not defined
+```
+A computational error when using the `jupyter` engine
+
+:::
+
+::: {#fig-errors-knitr}
+``` default
+processing file: r-error.qmd
+1/2                  
+2/2 [unnamed-chunk-1]
+
+
+
+Quitting from lines 7-8 [unnamed-chunk-1] (r-error.qmd)
+Error:
+! object 'x' not found
+Execution halted
+```
+
+A computational error when using the `knitr` engine
+
+:::
+
+:::{#fig-errors-julia}
+``` default
+Running [1/1] at line 7:  x
+ERROR: Julia server returned error after receiving "run" command:
+Failed to run notebook: /Users/charlottewickham/Documents/posit/weekly-log/2024-09-30/julia-error.qmd
+ERROR: EvaluationError: Encountered 1 error during evaluation
+
+Error 1 of 1
+@ /Users/charlottewickham/Documents/posit/weekly-log/2024-09-30/julia-error.qmd:7
+UndefVarError: `x` not defined
+```
+
+A computational error when using the `julia` engine
+
+::: 
+
+Example output from `quarto render` when there is an execution error.
+
+:::
+
+::: callout-tip
+## Keeping an error in your output
+
+If you want to show an error in your document, set the option `error: true` in the corresponding code cell.
+This will prevent the error from halting execution, and include the error message in your rendered document.
+:::
+
+You are now in the realm of debugging your R, Python, or Julia code.
+The first way to make your life easier is to label your code cells:
+
+````{.markdown}
+```{r}
+#| label: get-x
+x
+```
+````
+
+When the engines process your code cells, they will include the label, helping you to identify which code cell caused the error quickly.
+
+If the error isn't obvious, run your code from top to bottom interactively in a clean session of your interpreter.
+
+::: {.callout-tip}
+## Run all 
+
+In RStudio, use the command **Restart R Session and Run All Chunks**.
+
+In the Quarto extension for VS Code and Positron, use the command **Quarto: Run All Cells**.
+:::
+
+### Things that aren't errors
+
+Some problems don't rise to the level of errors. 
+You might get output from `quarto render`, but it might not look right.
+In this case, a general troubleshooting process might look like:
+
+* Verify you're working with the current release of Quarto (e.g. with `quarto check`).
+
+* Find an example of what you are trying to do in the documentation and verify it works. If it does work, gradually alter it to match your example, until it no longer works---you'll either discover what you are doing wrong, or you'll produce a minimal reproducible example. 
+
+* Ask for help using your reproducible example.
+
+### Asking for help
+
+If you can't figure out the problem yourself, your next step is to ask someone. 
+A good question includes:
+
+* A description of your problem, including what you expected to happen and what actually happened.
+* A minimal reproducible example (see @sec-repro).
+* The output from `quarto check`.
+
+Some good venues to ask questions are the [discussion board on the `quarto-cli` repository](https://github.com/quarto-dev/quarto-cli/discussions) and [Posit community](https://forum.posit.co).
+
+## Wrapping up
+
+In this chapter, you followed documents through `quarto render`: a computational engine runs the code and writes markdown, then Pandoc, with help from Quarto, converts that markdown to the output format.
+The details depend on the engine, the format, and whether you render a project, so come back to the relevant example when you need to work out which step a problem comes from.
+Then use the tips in @sec-troubleshooting-tips to narrow it down, or to ask a good question.
