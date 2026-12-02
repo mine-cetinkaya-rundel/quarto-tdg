@@ -1,0 +1,775 @@
+---
+engine: markdown
+---
+
+# Options {#sec-yaml}
+
+There's a lot going on when you set a Quarto option.
+You need to:
+
+-   know the name of the option,
+-   figure out where to set the option,
+-   get the YAML syntax right for setting the option, and
+-   choose a value the option can take.
+
+In this chapter, you'll learn more about setting options in Quarto so you can nail each of those steps.
+
+You'll start by learning how to find out what options are available, and where to put them.
+Then, you'll learn more about YAML syntax, and how to find the values an option takes.
+Finally, you'll see some ways things can go wrong, along with hints for fixing the issue.
+
+::: todo
+[CVW] Add an icon for error examples in the PDF version, since the red border doesn't carry over.
+:::
+
+Some examples in this chapter will result in an error from `quarto render`---we've highlighted these examples with a red border, like this:
+
+
+``` {.yaml .error filename="bad-yaml.qmd"}
+{{< include _examples/mastering-options/errors/bad-yaml.qmd >}}
+```
+
+::: callout-note
+
+The error messages shown in the text are current as of Quarto {{< var error-messages-version >}}.
+
+:::
+
+::: todo
+Remove the callout above once we build the whole book, and examples, with a single Quarto version.
+:::
+
+
+## Finding an option {#sec-yaml-reference}
+
+The best place to find out what options are available is the [Reference](https://quarto.org/docs/reference/) section of the Quarto documentation.
+These pages are automatically generated from the YAML schema defined in the source code of the Quarto CLI.
+
+In this section, you'll learn how to use the Reference to find the name of an option, and where it can be set.
+
+### Navigating the Reference
+
+The options available depend on what the option applies to.
+From smallest to largest scope, these are: a code cell, a document format, or a project.
+The Reference has a section for each:
+
+-   [**Code Cells**](https://quarto.org/docs/reference/cells/index.html): We use the term **execution options** for the options listed here.
+    Since the set of options available depends on your execution engine, the Reference lists them separately: [Code Cells: Knitr](https://quarto.org/docs/reference/cells/cells-knitr.html) and [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html).
+
+-   [**Formats**](https://quarto.org/docs/reference/formats/index.html): There is a page for each format, like [HTML Options](https://quarto.org/docs/reference/formats/html.html), that lists the options the format supports.
+    We call these **format options**.
+
+-   [**Projects**](https://quarto.org/docs/reference/projects/index.html): We use the term **project options** for the options you write in `_quarto.yml` to configure a project.
+    Options shared by all project types, written under `project`, are listed on the [Project Options](https://quarto.org/docs/reference/projects/options.html) page.
+    Options for a specific project type, written under its own key, are listed on that type's page, like [Website Options](https://quarto.org/docs/reference/projects/websites.html) for options under `website`.
+
+The definitive answer to "can I use this option?" comes from the Reference.
+For example, you can't use an execution option with the `jupyter` engine unless it's listed on the [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html) page, and you can't use a format option for an HTML document unless it's listed on the [HTML Options](https://quarto.org/docs/reference/formats/html.html) page.
+
+### The Reference tells you where options can go
+
+The scopes that define the sections of the Reference also map to where you write the option: execution options go inside a code cell, format options go in the document header, and project options go in `_quarto.yml`.
+This means the page that lists an option also describes where you can write it.
+For example, if you find an option listed on a format page, you can write it in the document header.
+
+However, there are two reasons an option listed in one scope can sometimes be written in another:
+
+1.  Some options are allowed in more than one scope, and consequently appear on more than one page in the Reference.
+    For example, `code-fold` appears in both the [Code Output](https://quarto.org/docs/reference/cells/cells-knitr.html#code-output) section of Code Cells: Knitr and the [Code](https://quarto.org/docs/reference/formats/html.html#code) section of HTML Options.
+    That means you can write it inside a code cell or in the document header (assuming you are using the `knitr` engine and targeting HTML).
+
+2.  You can increase the scope of any format option by moving it to `_quarto.yml`.
+    Format options set in `_quarto.yml` apply to every document in the project.
+    For example, you can also write `code-fold` in `_quarto.yml` and it will apply to every document in your project.
+
+In practice, you write:
+
+-   Project options in `_quarto.yml`.
+
+-   Format options in the document header or `_quarto.yml`.
+
+-   Execution options in code cells, or in the document header or `_quarto.yml` if the option is also listed on the Reference page for the format(s) you are targeting.
+
+You'll learn more about choosing the right location in @sec-yaml-where.
+
+
+::: callout-note
+## Websites are a bit different
+
+Most options in a website project follow the conventions described in this section: project options are listed on [Website Options](https://quarto.org/docs/reference/projects/websites.html) and format options on [HTML Options](https://quarto.org/docs/reference/formats/html.html).
+However, there are two exceptions:
+
+-   Some options listed on the [Website Options](https://quarto.org/docs/reference/projects/websites.html) page under Projects are actually format options, specifically for HTML pages in a website.
+    For example, `listing` and `about` go in the document header of the page they apply to, not in `_quarto.yml` (see @sec-websites-listings and @sec-websites-about-pages).
+
+-   Some project options have a format option counterpart that isn't listed on the HTML Options page.
+    For example, you set up `navbar` and `sidebar` under `website` in `_quarto.yml`, but you can hide them on a single page with `navbar: false` or `sidebar: false` in its document header (see @sec-navbar and @sec-sidebar).
+:::
+
+### Completing option names in your editor {#sec-yaml-completion}
+
+If you are using RStudio, Positron, or VS Code with the Quarto extension, you can also get help with options from   YAML intelligence.
+YAML intelligence includes two tools to help you get your YAML right: YAML completion and YAML validation.
+
+YAML completion suggests code completions when you are editing YAML in your Quarto documents and projects.
+You can hit a shortcut to see suggested completions of option names and values (see @sec-yaml-intelligence-positron for Positron and @sec-yaml-intelligence-rstudio for RStudio).
+
+Use completion:
+
+-   At the top level without typing anything, to remind yourself of available options.
+-   When you have started typing an option name, to avoid misspelling it. If the option doesn't appear as a completion, check that you have it nested correctly.
+
+You'll use completion again to find values in @sec-yaml-values, and meet YAML validation in @sec-yaml-validation.
+
+## Choosing where to put an option {#sec-yaml-where}
+
+The Reference tells you where an option can be written, but you still have some decisions to make.
+In this section, you'll focus on format options first.
+Format options can be tricky because you can write them in several places.
+For example, the `toc` option might appear:
+
+-   at the top level of a document header:
+
+    ```{.yaml filename="document.qmd"}
+    ---
+    title: My document
+    format: html
+    toc: true
+    ---
+    ```
+
+-   nested under a format in the document header:
+
+    ```{.yaml filename="document.qmd"}
+    ---
+    title: My document
+    format:
+      html:
+        toc: true
+    ---
+    ```
+
+-   or in `_quarto.yml`:
+
+    ```{.yaml filename="_quarto.yml"}
+    toc: true
+    ```
+
+All three set a table of contents, but they differ in which formats and which documents they apply to.
+You'll learn how to make the two key decisions behind these choices:
+
+-   Whether to nest a format option under the `format` key (@sec-yaml-format-key).
+-   Whether to move a format option from the document header to `_quarto.yml` (@sec-options-quarto-yml).
+
+Then, in @sec-yaml-where-execution, you'll see that execution options follow the same rules once you move them out of a code cell.
+
+### Targeting formats {#sec-yaml-format-key}
+
+In @sec-options, you saw "under a format key" as one of three places to set options.
+To understand what that means, and when to do it, you'll dive into the following principles:
+
+-   Everything is a format option
+-   Top-level options are applied to all formats
+
+#### Everything is a format option
+
+Consider the following document header:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+toc: true
+format: html
+---
+```
+
+From Quarto's perspective, this is equivalent to the header:
+
+``` {.yaml filename="document.qmd"}
+---
+format:
+  html:
+    title: My document
+    toc: true
+---
+```
+
+That is, the options `title` and `toc` are HTML format options.
+It's convenient to be able to put things at the top level, but internally, Quarto moves those options under each format.
+This is why the [Reference](https://quarto.org/docs/reference/) pages in the Quarto documentation are laid out by format---options are supported, or not, depending on the output format.
+
+#### Top-level options are applied to all formats
+
+Quarto assumes any options you specify at the top level should be applied to all formats.
+For example, if you extend the document header to add the `pdf` format:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+toc: true
+format:
+  html: default
+  pdf: default
+---
+```
+
+Quarto interprets this as:
+
+``` yaml
+format:
+  html:
+    title: My document
+    toc: true
+  pdf:
+    title: My document
+    toc: true
+```
+
+This is a good example of why this behavior exists---you'll want many options to be the same across formats, and being able to specify them at the top level saves a lot of typing.
+
+Option values nested under a format will override any specified at the top level.
+For example, you might want `toc: true` for most formats, but override it for `revealjs`:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+toc: true
+format:
+  html: default
+  pdf: default
+  revealjs:
+    toc: false
+---
+```
+
+There are a couple of consequences of this behavior to be aware of:
+
+-   Options are silently ignored by formats that don't support them.
+    While this is true regardless of where you set the option, it can be harder to remember when you set options at the top level.
+    For example, you can set `code-fold: true` at the top level, and it will work great for `format: html`, but it isn't supported by `format: pdf`.
+
+-   YAML completion will suggest options at the top level that are supported by at least one format, but that might not be the format you are targeting.
+    For example, the completion `fig-pos` is suggested at the top level, but it only applies to `format: pdf`.
+
+Both are reminders that it's up to you to check the Reference to see whether a format supports an option.
+
+#### Takeaways
+
+These principles describe how Quarto interprets your options, but don't provide much guidance on when to nest options under `format`.
+
+If you are only targeting one format, whether you nest options under `format` has no practical consequence; it's a matter of style.
+A common convention is to keep document metadata (e.g., `title`, `author`, and `date`) at the top level and nest everything else under `format`.
+
+When you are targeting more than one format, the decision is more clear-cut: put options that apply to all formats at the top level, and nest options that apply to a single format under that format.
+
+### Moving options to `_quarto.yml` {#sec-options-quarto-yml}
+
+Project options aren't the only thing you might find in `_quarto.yml`.
+You can move any options you've set in the document header to `_quarto.yml` and they'll apply to all documents in your project.
+You won't find format options listed on the Projects pages of the Reference, but they can always go in `_quarto.yml`.
+
+For example, if you want all documents in the project to have a table of contents, you could include `toc: true` in your `_quarto.yml` file:
+
+``` {.yaml filename="_quarto.yml"}
+toc: true
+```
+
+Options specified in `_quarto.yml` follow the same principles as those in the document header.
+If you set `toc: true` at the top level, it applies to all formats.
+Alternatively, you could set it for a specific format, e.g., `pdf`, by nesting it under the format:
+
+``` {.yaml filename="_quarto.yml"}
+format:
+  pdf:
+    toc: true
+```
+
+As discussed in @sec-common-metadata, you can override any options in `_quarto.yml` at the document level by setting them in the document header.
+However, if a document header sets `format`, Quarto renders only the formats listed there, even if `_quarto.yml` lists others.
+If you override options for one format, list every format you want rendered, using `default` for formats with no overrides:
+
+``` {.yaml filename="document.qmd"}
+---
+format:
+  html:
+    toc: false
+  pdf: default
+---
+```
+
+::: callout-tip
+## Options for a directory: `_metadata.yml`
+
+To set options for only the documents in one directory (and its subdirectories), put them in a `_metadata.yml` file in that directory.
+Options in `_metadata.yml` override those in `_quarto.yml`, and options in a document header override both.
+Learn more in [Metadata Merging](https://quarto.org/docs/projects/quarto-projects.html#metadata-merging) in the Quarto documentation.
+:::
+
+### Execution options {#sec-yaml-where-execution}
+
+Execution options can always go in a code cell.
+When an execution option is also a format option for your target formats, you can move it from a code cell to the document header and it will apply to all code cells in the document.
+For example, you could move `echo: false` out of a code cell and into the document header:
+
+```{.yaml filename="document.qmd"}
+---
+title: My document
+echo: false
+---
+```
+
+You can override the document-level setting by setting the option in a code cell:
+
+````{.markdown filename="document.qmd"}
+```{r}
+#| echo: true
+
+```
+````
+
+When you move an option in this way it behaves just like a format option: if you nest it under a format, it will only apply to that format.
+And, just like a format option, you can move it to `_quarto.yml` to apply it to all code cells in a project.
+
+For example, to hide the code in all code cells, for all formats, in a project, set `echo: false` at the top level of `_quarto.yml`:
+
+```{.yaml filename="_quarto.yml"}
+echo: false
+```
+
+You can then override this at the document or cell level as usual.
+
+::: callout-note
+## The `execute` key
+
+In the Quarto documentation, and in other people's projects, you'll see some execution options nested under an `execute` key:
+
+```{.yaml filename="_quarto.yml"}
+execute:
+  echo: false
+```
+
+This does the same thing as `echo: false` at the top level.
+We leave `execute` out because it's one more thing to get right, and you don't need it.
+:::
+
+::: callout-note
+## Knitr-specific options
+
+Some execution options, like `message`, `collapse`, and `prompt`, are specific to the `knitr` engine and don't have format option equivalents.
+To set them for all code cells, nest them under `knitr: opts_chunk` in the document header.
+You'll find the details in @sec-document-execution-options-r.
+:::
+
+
+## Writing an option {#sec-yaml-syntax}
+
+In this section, you'll learn the necessary YAML fundamentals to avoid syntax errors when setting options.
+It picks up where the essentials in @sec-options left off.
+Although the syntax applies generally to any YAML, all the examples you'll see are valid Quarto options and values.
+
+You write the same YAML wherever you put an option: in `_quarto.yml`, in the document header, or in a code cell.
+The only difference is that, in a code cell, you write options using YAML syntax after a special comment:
+
+````{.markdown filename="document.qmd"}
+```{r}
+#| echo: false
+
+```
+````
+
+You need to set code cell options before any code.
+Start each line with the comment character for the code cell language (`#` for R and Python), followed by a pipe (`|`) and a space.
+
+We've organized this section by the shape a value can take, using the names you'll see in the Reference and in Quarto's error messages: string, number, boolean, array, and object.
+Each type also has a name in the YAML specification, and we'll mention it once so you can connect what you learn here to other YAML documentation.
+
+### Strings, numbers, and booleans
+
+The simplest values are strings, numbers, and booleans:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document  # A string
+toc: true           # A boolean, `true`/`false`
+toc-depth: 2        # A number
+---
+```
+
+YAML calls these simple values **scalars**.
+
+::: callout-tip
+## YAML comments
+
+The hash symbol (`#`) starts a comment, which runs to the end of the line.
+:::
+
+The only values recognized as boolean are `true` and `false`; numbers can be integers (`2`), decimals (`2.1`), or in scientific notation (`2.1e+2`), and anything else is treated as a string.
+
+#### Quotes
+
+Strings don't require quotes, but you may need them if your string contains characters that have special meaning in YAML (like `#` or `:`), or is something that would otherwise be interpreted as a number or boolean:
+
+``` {.yaml filename="document.qmd"}
+---
+title: "Quotes: and things that need them"
+author: "#quarto"
+subtitle: "100"
+---
+```
+
+In YAML, double-quoted strings (`"`) interpret escape sequences, like `\t`, whereas single-quoted strings (`'`) are interpreted literally:
+
+::: {layout-ncol="2"}
+``` {.yaml filename="double.qmd"}
+{{< include _examples/mastering-options/quotes/double.qmd >}}
+```
+
+``` {.yaml filename="single.qmd"}
+{{< include _examples/mastering-options/quotes/single.qmd >}}
+```
+:::
+
+::: {#fig-quotes layout-ncol="2"}
+![Rendered title using double quotes (`"`)](images/mastering-options-quotes-double.png){#fig-quotes-double .border fig-alt="A screenshot of a title that reads 'Decay time: $ au$', with a gap between the first dollar sign and 'au'."}
+
+![Rendered title using single quotes (`'`)](images/mastering-options-quotes-single.png){#fig-quotes-single .border fig-alt="A screenshot of a title that reads 'Decay time:' followed by the Greek letter tau."}
+:::
+
+In double quotes, YAML reads `\t` as a tab, so the math is broken before Quarto ever sees it (@fig-quotes-double).
+In single quotes, `\tau` survives and renders as the Greek letter (@fig-quotes-single).
+Use single quotes when your string has backslashes you want to keep, like TeX math.
+
+#### Long strings
+
+For strings that are longer than you'd comfortably put on a single line, or need explicit line breaks, you can use a multi-line string, what YAML calls a **block scalar** `\index{block scalar}`{=latex}.
+
+There are two styles: literal and folded.
+
+A pipe (`|`) starts a literal string, which keeps line breaks, whereas a greater-than symbol (`>`) starts a folded string, which collapses line breaks to spaces.
+
+In both cases, start your string on a new line indented under the key:
+
+::: {layout-ncol="2"}
+``` {.yaml filename="literal.qmd"}
+---
+title: |
+  A title
+
+  spanning two lines
+---
+```
+
+``` {.yaml filename="folded.qmd"}
+---
+title: >
+  A title
+
+  collapsed into one line
+---
+```
+:::
+
+::: {#fig-block-strings layout-ncol="2"}
+![Rendered title using a literal (`|`) string](images/mastering-options-block-literal.png){#fig-block-strings-literal .border fig-alt="A screenshot of a title that reads 'A title' then a line break followed by 'spanning two lines'."}
+
+![Rendered title using a folded (`>`) string](images/mastering-options-block-folded.png){#fig-block-strings-folded .border fig-alt="A screenshot of a title that reads 'A title collapsed into one line' all on a single line."}
+:::
+
+Depending on where the string value is used, line breaks may or may not mean anything to Quarto.
+For instance, when interpreted as markdown, a single line break doesn't result in anything in the output.
+However, a double line break will be interpreted as a new paragraph.
+
+### Arrays
+
+An **array** gives a key an ordered set of values.
+In YAML terms, an array is a **sequence**.
+There are two ways to write an array.
+When the values in the array are simple, separate them with commas inside square brackets:
+
+``` {.yaml filename="document.qmd"}
+---
+theme: [cosmo, styles.scss]
+---
+```
+
+The alternative syntax puts each value on its own line, starting with a dash and a space:
+
+``` {.yaml filename="document.qmd"}
+---
+theme:
+  - cosmo
+  - styles.scss
+---
+```
+
+### Objects
+
+An **object** is a collection of key-value pairs, each written as `key: value`.
+In YAML terms, an object is a **mapping**.
+Values can be simple, like a string, boolean, or number, or more complicated, like another object.
+When the value of a key is another object, YAML uses indentation to keep track of scope.
+For example, here the value of the `author` key is an object, setting `name` to the value `Soraya Drake`:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+author:
+  name: Soraya Drake
+---
+```
+
+It doesn't matter how many spaces you indent as long as you use spaces (as opposed to tabs), and use the same number consistently.
+A common style convention, and the one we follow in this book and in the Quarto documentation, is to use two spaces for each level of indentation.
+For example, the `name` key nested under `author` is indented two spaces, whereas the `name` key nested under `affiliation`, which itself is nested under `author`, is indented four spaces:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+author:
+  name: Soraya Drake
+  affiliation:
+    name: Everpine University
+    url: http://everpine.edu
+---
+```
+
+The names you can use in Quarto, along with the types of values they take, are not specified by the YAML language, but by Quarto's own schema.
+That's the schema behind the Reference pages you saw in @sec-yaml-reference.
+
+### Arrays of objects
+
+The dash syntax for arrays also works when the values are objects.
+For example, here the value of `author` is an array of length two, where each element is an object with `name` and `affiliation` keys:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+author:
+  - name: Soraya Drake
+    affiliation: Everpine University
+  - name: Zahir Kamarov
+    affiliation: Peregrine Heights Institute
+---
+```
+
+### Using `default`
+
+You'll come across examples where the value of a Quarto option is `default`, like when you are specifying multiple formats:
+
+``` {.yaml filename="document.qmd"}
+---
+format:
+  html: default
+  pdf: default
+---
+```
+
+The value `default` doesn't have a special YAML meaning---it's something Quarto adds for certain options where the value is usually an object, but you just want the default values for all its properties.
+
+## Choosing a value {#sec-yaml-values}
+
+The Reference is the place to start for the values an option takes, but it's often brief.
+You'll usually need to combine a few sources.
+With each one, you are looking for the shape of the value, so you can write it using the syntax in @sec-yaml-syntax:
+
+1.  Read the option's description in the Reference.
+    For example, the description of `code-fold` lists its three values: `true`, `false`, and `show`.
+
+2.  Use YAML completion (@sec-yaml-completion) after completing the option name, to get suggested values.
+    This is particularly useful for options that take one of a few special strings.
+
+3.  Let a validation error tell you the type Quarto expected.
+    You'll see an example for `toc` in @sec-yaml-errors.
+
+4.  Look for an example in the [Guide](https://quarto.org/docs/guide) section of the Quarto documentation.
+    This is your best bet when the value has some structure to it, like an array of objects.
+
+The last two often work together.
+Not all validation error messages are as illuminating as you'd hope.
+For example, consider trying to add a link with `other-links` like this:
+
+``` {.yaml .error filename="other-links-string.qmd"}
+{{< include _examples/mastering-options/errors/other-links-string.qmd >}}
+```
+
+The validation error returned is:
+
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/other-links-string.out.txt >}}
+```
+
+It's clear where the error is (`(line 5, columns 18--34) Field "other-links"`), and that the wrong type of value has been encountered.
+But it's unclear what Quarto actually wants.
+It says it was expecting `false`, but that doesn't help you figure out how to specify a link.
+
+::: callout-tip
+## Messages that are too brief
+
+Quarto tries not to overwhelm you with output in an error message, but sometimes shortening a message makes it less helpful.
+
+Messages that end with `which must instead be x` are often too brief to help.
+Quarto reports one value, `x`, often the first alphabetically, but in reality the option could take many values.
+:::
+
+For validation errors like this, look for an example in the Guide.
+The [Code Links and Other Links](https://quarto.org/docs/output-formats/html-basics.html#code-links-and-other-links) section of the Quarto documentation has an example that shows Quarto was expecting an array of objects---in YAML terms, a sequence of mappings:
+
+``` {.yaml filename="document.qmd"}
+---
+title: "Untitled"
+format:
+  html:
+    other-links:
+      - text: Quarto
+        href: https://quarto.org
+---
+```
+
+## When it goes wrong {#sec-yaml-errors}
+
+When you render a project or document, one of the first things Quarto does is parse and validate the options.
+When you make a mistake in setting an option, there are a few possible outcomes:
+
+1.  You get an error message, and the error message clearly points out your mistake.
+
+2.  You get an error message, but it's not clear from that message what or where your mistake is.
+
+3.  You don't get an error message at all.
+
+It's hard to enumerate all the ways you can make a mistake, but we'll give a couple of examples for each of these outcomes in the hope it helps you track down yours.
+
+We've split the examples by the kind of mistake you make:
+
+-   Using the wrong YAML syntax
+-   Using the wrong option name
+-   Using the wrong type of value
+
+### Using the wrong YAML syntax
+
+When Quarto can't parse your YAML, you get a `YAMLException` error.
+These are surprisingly rare, not because everyone is great at YAML, but because most YAML syntax mistakes don't result in invalid YAML.
+The YAML remains valid; it just won't be interpreted in the way you intended.
+
+For example, if you forget the space after a colon when setting an option like `code-fold`:
+
+``` {.yaml .error filename="code-fold-no-space.qmd"}
+{{< include _examples/mastering-options/errors/code-fold-no-space.qmd >}}
+```
+
+Then you don't get a `YAMLException` but instead a validation error:
+
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/code-fold-no-space.out.txt >}}
+```
+
+The YAML has been parsed, but without the space, Quarto reads `code-fold:true` as a string, not an object.
+Quarto does a good job here of suggesting what your mistake might have been and a solution.
+
+Generally, if you get a validation error, first check your syntax carefully.
+
+### Using the wrong option name
+
+Sometimes, when you use the wrong name for an option, you get an error.
+For example, if you pluralize the `lightbox` option `loop`:
+
+``` {.yaml .error filename="lightbox-loops.qmd"}
+{{< include _examples/mastering-options/errors/lightbox-loops.qmd >}}
+```
+
+You'll get a YAML validation error that catches and reports the problem:
+
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/lightbox-loops.out.txt >}}
+```
+
+The `lightbox` option has a **closed schema**: Quarto allows only a fixed set of property names under it.
+However, not all Quarto options have closed schemas.
+
+When the schema is *open*, Quarto simply accepts an unknown option name and you get no error.
+For example, you might use an underscore instead of a hyphen in `code-fold`:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+format:
+  html:
+    code_fold: true
+---
+```
+
+Even though `code_fold` isn't a recognized option for `html`, you'll get no error.
+But you also won't get any code folding.
+Why does Quarto have open schemas?
+There are lots of places where it makes sense to let users define their own keys, for example, when you want to use the `meta` shortcode and define some custom keys in your metadata.
+
+A similar problem occurs when you nest options incorrectly.
+For example, you might get `code-fold` right, but forget to nest `html` under `format`:
+
+``` {.yaml filename="document.qmd"}
+---
+title: My document
+html:
+  code-fold: true
+---
+```
+
+As a top-level option, `html` isn't something Quarto knows about, but it passes validation.
+The result is no error, and no folded code.
+
+YAML completion (@sec-yaml-completion) can help you spot these problems.
+If you aren't getting the completion you expect, perhaps you've got the wrong name, or you've nested it under the wrong option.
+
+### Using the wrong type of value
+
+Checking the type of value you've passed is something Quarto is good at, assuming your syntax is correct and you've got the right option name.
+
+For example, consider trying to add a table of contents like this:
+
+``` {.yaml .error filename="toc-yes.qmd"}
+{{< include _examples/mastering-options/errors/toc-yes.qmd >}}
+```
+
+Upon render, Quarto returns the error:
+
+``` {.default .code-overflow-wrap}
+{{< include _examples/mastering-options/errors/toc-yes.out.txt >}}
+```
+
+This is a really useful message---it tells you the YAML front matter validation failed; it tells you where the problem is, `(line 3, columns 6--8) Field "toc"`; and it tells you what the problem was: Quarto expected a boolean, but got a string.
+It even suggests a solution: `Try using true instead`.
+
+When the message isn't this helpful, like the one for `other-links` you saw in @sec-yaml-values, look for an example in the Guide.
+
+### Catching mistakes with validation {#sec-yaml-validation}
+
+You don't have to wait for a render to see these errors.
+YAML validation, the other half of YAML intelligence (@sec-yaml-completion), runs the same checks as a render, but shows the results in your editor, where you are working.
+It runs when you save your file.
+
+It will warn you when:
+
+-   a value has the wrong type
+-   a value isn't one of the allowed values
+-   the name of an option isn't valid (but only where the schema is closed)
+-   indentation is inconsistent
+
+## Wrapping up
+
+In this chapter, you learned how to handle each step of setting a Quarto option.
+
+To find an option's name, look it up in the Reference (@sec-yaml-reference).
+The page that lists an option also tells you where you can write it: project options go in `_quarto.yml`, format options go in the document header or `_quarto.yml`, and execution options go in a code cell, or in the document header or `_quarto.yml` if they are also listed for your format.
+YAML completion can remind you of option names as you type.
+
+When an option can go in more than one place, you decide where it goes (@sec-yaml-where).
+Leave a format option at the top level to apply it to all formats, or nest it under a format to target only that format.
+Move it to `_quarto.yml` to apply it to every document in a project.
+
+To write an option, use the YAML syntax that matches the shape of its value: a string, number, boolean, array, or object (@sec-yaml-syntax).
+To choose a value, combine the Reference, YAML completion, validation errors, and examples in the Guide (@sec-yaml-values).
+
+Quarto's validation catches many mistakes, like the wrong type of value, and YAML validation in your editor shows them before you render (@sec-yaml-errors).
+But some mistakes pass validation: a misspelled option name, or an option nested in the wrong place, is silently ignored.
+
+If your YAML is right and the Reference says the option belongs where you put it, but you still don't get what you expect, the next chapter can help.
+In @sec-troubleshooting, you'll learn what Quarto does when it renders a document, and how to use that to track down a problem.
