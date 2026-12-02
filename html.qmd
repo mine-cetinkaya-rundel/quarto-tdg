@@ -65,7 +65,7 @@ Some features you might lose include:
 In general, you'll always want to examine your rendered document from the preview, not open the resulting `.html`.
 
 When you share your document, publishing it and sharing the URL is the preferred method. 
-However, if you want to send someone the rendered `.html`, and have them open it directly, you can avoid losing the above features by embedding the JavaScript directly in the document as described in @sec-sharing-other-ways.
+However, if you want to send someone the rendered `.html`, and have them open it directly, you can avoid losing the above features by embedding the JavaScript directly in the document as described in @sec-html-sharing-self-contained.
 
 ## HTML is responsive and interactive {#sec-html-responsive}
 
@@ -99,7 +99,9 @@ We call HTML **interactive** because readers' actions can change the visible con
 
 These HTML features do benefit many readers but you should keep in mind their limitations:
 
-* Responsive and interactive features don't transfer to static formats like `docx`, `pdf` and `typst`. 
+* Responsive and interactive features don't transfer to static formats like `docx`, `pdf` and `typst`.
+  You can usually leave them in your source: Quarto falls back to a static version.
+  Some features need more care, like widgets (@sec-html-widgets), and we'll point these out as we go.
 
 * Responsive and interactive features may pose accessibility challenges.
 
@@ -703,7 +705,7 @@ If the package you are using doesn't, and you'd like to, add the `html-table-pro
 For general details about layout, labeling, etc., see @sec-figtab. 
 For more details on computational tables, see @sec-figtab-tables. 
 
-### Widgets
+### Widgets {#sec-html-widgets}
 
 Many R and Python packages produce interactive outputs, like maps you can pan and zoom, plots that show values on hover, and tables you can sort and search.
 These are often called **widgets**.
@@ -774,7 +776,7 @@ There are some limitations to keep in mind:
 
 * **`embed-resources` might not be enough for offline readers.**
   Some widgets get their JavaScript libraries or content, like map tiles, from the web when they display, and Quarto can't embed these.
-  If you share a self-contained file (@sec-sharing-other-ways) with readers who might be offline, open it without a connection to check your widgets.
+  If you share a self-contained file (@sec-html-sharing-self-contained) with readers who might be offline, open it without a connection to check your widgets.
 
 * **Widgets are HTML only.**
   When you render to a static format like PDF you get a static version of the widget or nothing.
@@ -1340,13 +1342,13 @@ The easiest option is to publish your document with `quarto publish`, as you saw
 quarto publish report.qmd
 ```
 
-Quarto renders your document, finds all the files that it needs, and uploads them to the provider that you select.
+Quarto renders your document, finds all the files that it needs, and uploads them to the provider that you select (@sec-publishing-process).
 The provider serves the files from a web server.
 You share a URL, and your readers only need a web browser.
 For most documents, this is the best option.
 Readers get all the features in this chapter, and you can easily update the content at the same URL by running `quarto publish` again.
 
-### Self-contained HTML {#sec-sharing-other-ways}
+### Self-contained HTML {#sec-html-sharing-self-contained}
 
 If you want to share a single file, e.g., as an email attachment, you can embed all the resources in your rendered document by setting the `embed-resources` option to `true`:
 
