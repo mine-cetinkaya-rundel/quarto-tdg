@@ -46,7 +46,7 @@ When you render, Quarto starts a fresh Jupyter kernel to run this code, not the 
 ## Module not found when rendering?
 
 If Quarto reports `ModuleNotFoundError` even though the import works fine in your Python Console, Quarto is probably running a different Python installation or virtual environment.
-See @sec-python-environment for how to diagnose and fix this.
+See @sec-environment-python for how to diagnose and fix this.
 
 If you render from Positron or VS Code, check that the interpreter selected in your editor is the one with your packages installed.
 If you render from a Terminal, make sure the virtual environment with your packages is activated in that Terminal before you run `quarto render`.
@@ -302,7 +302,7 @@ The rest of this chapter collects the details behind those options, from executi
 @sec-code introduced cell-level options like `echo` and `include`.
 Many of these options can also be set at the document level to apply to all code cells.
 
-### Document-level execution options
+### Document-level execution options {#sec-document-execution-options-python}
 
 Set execution options that apply to all cells in your document header:
 
@@ -574,7 +574,7 @@ This approach works well for text output, but not for code cells that produce fi
 If you only need a piece of markdown as a cell's result, rather than a whole cell's printed output, you can also return a `Markdown` object from `IPython.display`, such as `Markdown(f"**{species}** penguins")`.
 Quarto treats it as markdown even without `output: asis`.
 
-## Rendering {#sec-python-rendering}
+## Rendering {#sec-rendering-python}
 
 ### Rendering from Python {#sec-render-from-python}
 
@@ -681,7 +681,7 @@ execute:
 ---
 ```
 
-## Environment {#sec-python-environment}
+## Environment {#sec-environment-python}
 
 ### How Quarto finds Python {#sec-quarto-finds-python}
 
@@ -796,7 +796,7 @@ When a project calls for more than one language, you have several options, depen
 
 - **Python and R, sharing objects.**
   Any document with an `{r}` cell uses the knitr engine, which runs Python cells through the **reticulate** package in the same session as R.
-  Each language can then read the other's objects directly, as described in @sec-multiple-languages.
+  Each language can then read the other's objects directly, as described in @sec-multiple-languages-r.
   Use this when one step of your analysis is easier in one language and the next step is easier in the other, for example fitting a model in Python and then plotting its predictions with ggplot2.
 
 - **Python and R, side by side.**

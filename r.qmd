@@ -4,9 +4,9 @@ When you include R code cells in your document, Quarto uses the knitr engine to 
 The basics of code cells, including syntax and common options like `echo` and `include`, are covered in @sec-code.
 This chapter covers the features specific to R and knitr.
 
-@sec-code-cell-results walks through the most common kinds of results R code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.
+@sec-code-cell-results-r walks through the most common kinds of results R code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.
 
-You'll then see how parameters let one document produce many variations of a report (@sec-parameters).
+You'll then see how parameters let one document produce many variations of a report (@sec-parameters-r).
 The rest of the chapter, starting with @sec-execution-options-r, covers the details of controlling R code cells.
 
 ::: callout-note
@@ -41,7 +41,7 @@ When you render, Quarto runs this code in a fresh R session, not in your R Conso
 ## Package not found when rendering?
 
 If Quarto reports that a package isn't available even though it loads fine in your R Console, Quarto is probably running a different R installation or library path.
-See @sec-r-environment for how to diagnose and fix this.
+See @sec-environment-r for how to diagnose and fix this.
 
 If you render from RStudio or Positron, Quarto usually uses the same R installation as your R Console, so packages you can load interactively are also available when you render.
 Positron can discover multiple R installations and lets you switch between them; it sets the `QUARTO_R` environment variable to the R version active in your session.
@@ -49,7 +49,7 @@ If you switch interpreters, restart any open Terminals so that they pick up the 
 
 :::
 
-## Code cell results {#sec-code-cell-results}
+## Code cell results {#sec-code-cell-results-r}
 
 ### A single value
 
@@ -97,7 +97,7 @@ cat(paste0("- ", names(counts), ": ", counts, " penguins\n"), sep = "")
 
 :::
 
-@sec-raw-markdown-output covers this technique in more detail, including generating whole sections in a loop.
+@sec-raw-markdown-output-r covers this technique in more detail, including generating whole sections in a loop.
 
 ### A data frame
 
@@ -140,7 +140,7 @@ rmarkdown::paged_table(penguins)
 
 :::
 
-@sec-df-print describes the other values `df-print` accepts.
+@sec-df-print-r describes the other values `df-print` accepts.
 
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
 `knitr::kable()` turns a data frame into a markdown table that works in every output format:
@@ -202,10 +202,10 @@ The `fig-` prefix on the label makes the plot a numbered figure you can cross-re
 You can also set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-r).
 
 How a plot looks also depends on the *graphics device* knitr uses to save it.
-The defaults work well, but if the text in your plots looks blurry or you want vector output, see @sec-graphics-devices.
+The defaults work well, but if the text in your plots looks blurry or you want vector output, see @sec-graphics-devices-r.
 For plots readers can hover over and zoom into, pass a ggplot to `plotly::ggplotly()` (@sec-interactive-output-r).
 
-## Parameters {#sec-parameters}
+## Parameters {#sec-parameters-r}
 
 Every example so far has summarized all the penguins at once.
 Suppose you want the same report for each species instead: the same table, plot, and sentences, but for Adelie, Chinstrap, and Gentoo penguins separately.
@@ -361,7 +361,7 @@ The knitr engine supports a large set of cell-level options.
 
 For a complete list of knitr cell options, see the [Quarto reference](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
-## Data frame printing {#sec-df-print}
+## Data frame printing {#sec-df-print-r}
 
 Quarto provides the `df-print` option to control how data frames appear in your output, and it can be set at the document level in the YAML header:
 
@@ -379,7 +379,7 @@ The `tibble` option prints the table as a plain text tibble, which is equivalent
 The `kable` option applies `knitr::kable()` and supports various output formats, including HTML, PDF, and Word.
 In HTML documents, the `paged` option enables interactive tables with pagination.
 
-## Graphics devices {#sec-graphics-devices}
+## Graphics devices {#sec-graphics-devices-r}
 
 When R generates a plot, knitr uses a *graphics device* to save it to a file, which is then included in the output.
 The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for typst.
@@ -434,7 +434,7 @@ format:
 Use this when you only need to change the output file format without customizing the specific graphics device.
 When both `dev` and `fig-format` are set, `dev` takes precedence.
 
-## Conditional execution {#sec-conditional-execution}
+## Conditional execution {#sec-conditional-execution-r}
 
 Sometimes you need code to behave differently depending on the output format.
 knitr provides helper functions that report the format being rendered:
@@ -512,7 +512,7 @@ When rendering to PDF or Word, Quarto defers to knitr's behavior, which by defau
 There are two ways around this.
 The first is to install the [webshot2](https://rstudio.github.io/webshot2/) package along with Google Chrome or another Chromium-based browser.
 When both are available, knitr automatically takes a static screenshot of each widget and includes that image in the output instead.
-The second is to use `knitr::is_html_output()` (see @sec-conditional-execution) to conditionally include widgets only in HTML output, falling back to a static plot or table for other formats.
+The second is to use `knitr::is_html_output()` (see @sec-conditional-execution-r) to conditionally include widgets only in HTML output, falling back to a static plot or table for other formats.
 This gives you more control over the non-HTML version than a screenshot does, at the cost of writing the fallback yourself.
 
 ::: callout-note
@@ -525,7 +525,7 @@ If your document uses many different widget packages, consider using the default
 
 :::
 
-## Raw markdown output {#sec-raw-markdown-output}
+## Raw markdown output {#sec-raw-markdown-output-r}
 
 Sometimes you want your R code to produce raw markdown that Quarto processes directly, rather than being wrapped in output containers.
 Use `output: asis` for this, and you will usually want `echo: false` as well:
@@ -589,7 +589,7 @@ This approach works well for text output, but not for code cells that produce fi
 
 [^r-1]: For situations like this, we refer readers to the R Markdown Cookbook [@xie2020] for knitr functionality on [child documents](https://pkg.yihui.org/rmarkdown-cookbook/child-document) and [`knit_expand()`](https://pkg.yihui.org/rmarkdown-cookbook/knit-expand).
 
-## Rendering {#sec-r-rendering}
+## Rendering {#sec-rendering-r}
 
 ### Rendering from R {#sec-render-from-r}
 
@@ -638,14 +638,14 @@ quarto_render(
 )
 ```
 
-Values passed this way are serialized to YAML before reaching your document, so the restrictions in @sec-parameters apply---`execute_params` takes an R list, but not arbitrary R objects:
+Values passed this way are serialized to YAML before reaching your document, so the restrictions in @sec-parameters-r apply---`execute_params` takes an R list, but not arbitrary R objects:
 
 ```r
 # Fails: a data frame is not a YAML value
 quarto_render("report.qmd", execute_params = list(data = penguins))
 ```
 
-### Rendering R scripts {#sec-render-scripts}
+### Rendering R scripts {#sec-render-scripts-r}
 
 You can render R scripts (`.R` files) directly with Quarto, without converting them to `.qmd` files first.
 This uses syntax based on `knitr::spin()`.
@@ -691,7 +691,7 @@ quarto preview analysis.R
 
 This lets you keep your analysis as a plain R script that can also be sourced or run interactively.
 
-## Environment {#sec-r-environment}
+## Environment {#sec-environment-r}
 
 ### How Quarto finds R {#sec-quarto-finds-r}
 
@@ -744,7 +744,7 @@ Quarto 1.10.18
 If the R path shown doesn't match what you expect, that's likely the source of any "package not found" or version mismatch issues.
 In Positron, a common cause is a Terminal opened before you switched R interpreters, which still carries the old value of `QUARTO_R`.
 
-### Diagnosing environment issues {#sec-diagnosing-env}
+### Diagnosing environment issues {#sec-diagnosing-env-r}
 
 When Quarto renders a document, it starts a fresh R session.
 This session might use a different R installation or library paths than what you use interactively.
@@ -789,7 +789,7 @@ Found in PATH at /usr/local/bin/Rscript
 
 This is the quickest way to tell whether a stale `QUARTO_R` or `R_HOME` is redirecting Quarto to an R installation you didn't intend.
 
-## Multiple languages {#sec-multiple-languages}
+## Multiple languages {#sec-multiple-languages-r}
 
 While this chapter focuses on R, documents using the knitr engine can include code cells in other languages.
 Quarto itself does nothing special here: any document with at least one `{r}` cell is run through the knitr engine, and knitr then evaluates each non-R cell with one of its own language engines---Python, Julia, SQL, and others.
