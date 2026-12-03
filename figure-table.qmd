@@ -990,6 +990,7 @@ tbl-column: margin
 ```
 
 In the header, `fig-column` and `tbl-column` apply to every cross-referenceable figure or table, from markdown or from a code cell.
+Figures and tables without an identifier stay in the body column.
 `column` in the header applies to both figures and tables, but not to other cell output.
 @fig-page-columns shows the result in `html` output.
 
@@ -1005,14 +1006,7 @@ A figure in different columns of the page: (a) the full width of the screen and 
 
 You can find all the possible column values in the Quarto documentation on [Article Layout](https://quarto.org/docs/authoring/article-layout.html#available-columns).
 
-::: callout-tip
-
-## Columns are responsive in `html` output
-
-In HTML output, the columns change with the screen size.
-For example, a small screen has only one column, so all content uses the full width of the screen, whatever its column class.
-
-:::
+In `html` output, columns collapse on narrower screens; see @sec-html-responsive-columns.
 
 ### Figure width {#sec-figure-width}
 
@@ -1047,6 +1041,9 @@ Its value uses the same units as the `width` attribute:
 # Code to generate a single figure
 ```
 ````
+
+There's also an `out-height` code cell option for the display height.
+Set only one of `out-width` and `out-height` so the figure keeps its aspect ratio.
 
 The `jupyter` engine has no code cell option for the width of a figure in the document.
 

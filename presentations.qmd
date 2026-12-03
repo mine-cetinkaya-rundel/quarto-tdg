@@ -575,13 +575,11 @@ format:
 
 #### Figure size for code output
 
-As described in [Image sizing], Quarto's `auto-stretch` feature expands a single top-level figure to fill the remaining vertical space on a slide. 
-This applies to computational output as well.
-Disable it globally with `auto-stretch: false` in YAML, or per-slide by adding `.nostretch` to the slide heading.
+As described in [Image sizing], Quarto's `auto-stretch` feature expands a single top-level image to fill the remaining vertical space on a slide, and this applies to figures from code cells too.
+Turn it off for one slide by adding `.nostretch` to the slide heading, or for the whole presentation with `auto-stretch: false`.
 
-By default, `revealjs` generates figures at 10 × 5 inches (see [figure options](https://quarto.org/docs/computations/execution-options.html#figure-options) in the Quarto documentation for the defaults in other formats).
-For explicit control, use `fig-width` and `fig-height` (in inches) to set the physical dimensions of generated figures.
-At the document level, these apply to both engines:
+By default, `revealjs` generates figures at 10 × 5 inches, a wide shape that suits a slide.
+To change the size of every figure in the presentation, set `fig-width` and `fig-height` (in inches) under the format:
 
 ``` {.yaml filename="presentation.qmd"}
 ---
@@ -592,87 +590,8 @@ format:
 ---
 ```
 
-With the `knitr` engine, you can also override these per cell.
-The R examples below plot the peak on-time rates from the table in `punctuality.qmd`, stored in a named vector created in an earlier cell:
-
-```` markdown
-```{r}
-peak <- c(
-  "Central–North" = 82,
-  "Central–East" = 78,
-  "Harbour–Airport" = 71,
-  "West Loop" = 88,
-  "Coastal Express" = 65,
-  "University Line" = 90
-)
-```
-````
-
-To make the figure smaller than the default, set `fig-width` and `fig-height` on the cell that draws it:
-
-```` markdown
-```{r}
-#| fig-width: 6
-#| fig-height: 4
-barplot(peak)
-```
-````
-
-The `fig-asp` option (`knitr` only) sets the height-to-width aspect ratio and overrides `fig-height` when both are specified:
-
-```` markdown
-```{r}
-#| fig-width: 6
-#| fig-asp: 0.618
-barplot(peak)
-```
-````
-
-With the `jupyter` engine, `fig-width` and `fig-height` have no effect at the cell level, so they must be set at the document or project level.
-For cell-level control with Matplotlib, set the figure size directly in Python:
-
-```` markdown
-```{python}
-import matplotlib.pyplot as plt
-
-routes = [
-    "Central–North",
-    "Central–East",
-    "Harbour–Airport",
-    "West Loop",
-    "Coastal Express",
-    "University Line",
-]
-peak = [82, 78, 71, 88, 65, 90]
-
-fig, ax = plt.subplots(figsize=(6, 4))
-ax.bar(routes, peak)
-```
-````
-
-To control the *displayed* size of the output image independently of its generated dimensions, use `out-width` and `out-height` (`knitr` only), which accept CSS values and are set at the cell level:
-
-```` markdown
-```{r}
-#| out-width: "70%"
-barplot(peak)
-```
-````
-
-For sharper figures on high-density (retina) displays, increase `fig-dpi`:
-
-``` {.yaml filename="presentation.qmd"}
----
-format:
-  revealjs:
-    fig-dpi: 192
----
-```
-
-Alternatively, set `fig-format: retina` to render at 2x resolution without choosing a specific DPI value.
-
-For knitr, `fig-dpi` and `fig-format` can also be set per cell, e.g., `#| fig-dpi: 192` or `#| fig-format: retina`.
-With the Jupyter engine, set them at the document or project level.
+To size individual figures, which works differently for the `knitr` and `jupyter` engines, see @sec-figure-size.
+To change how wide a figure displays on the slide without changing the image itself, see @sec-figure-width.
 
 #### Output location {#sec-output-location}
 

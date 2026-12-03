@@ -329,6 +329,9 @@ Code block syntax and its rendered output
 
 :::
 
+The value of `filename` doesn't have to be a filename; any string works.
+We often use `"R Console"` or `"Terminal"` in teaching settings to make it clear where learners should be writing and executing code.
+
 :::{.callout-tip}
 
 ## Supported code block languages 
@@ -861,6 +864,9 @@ csl: nature.csl
 ---
 ```
 
+The [Zotero style repository](https://www.zotero.org/styles) is a user-friendly way to browse and download styles from the [citation-style-language/styles GitHub repository](https://github.com/citation-style-language/styles).
+Instead of downloading a `.csl` file, you can also give `csl` the URL of a style, for example `csl: https://www.zotero.org/styles/nature`.
+
 ::: {#tip-bib .callout-tip}
 
 ## What's in `references.bib`?
@@ -1124,7 +1130,7 @@ This content will expand into the right margin.
 Column page right syntax and rendered output
 :::
 
-Additional classes are available to provide more horizontal whitespace, and for `format: html` columns that expand to the left, and to the full screen width.
+Additional classes give content more horizontal space, expand it to the left as well as the right, or, in `format: html`, span the full width of the screen.
 See the [Quarto documentation](https://quarto.org/docs/authoring/article-layout.html#available-columns) for the full list of classes.
 
 For figures and tables, including computational outputs and document-wide defaults, see @sec-page-columns.
@@ -1152,15 +1158,19 @@ Occasionally, you may need to directly add format specific syntax to your docume
 Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren't relevant.
 
 A raw block begins with triple backticks followed by curly braces containing an equals sign (`=`) and the format name.
-For example, you might use a raw block to add an iframe to an HTML document:
+For example, HTML has a `<details>` element that hides content until the reader clicks its summary, and there is no markdown syntax for it.
+A raw HTML block adds one to `html` output, and the block is left out of other formats:
 
 ````markdown
 ```{=html}
-<iframe src="https://example.com" width="600" height="400"></iframe>
+<details>
+<summary>Data sources</summary>
+<p>Timetable records from the Q4 service review.</p>
+</details>
 ```
 ````
 
-You'll see more examples of raw blocks in @sec-html and @sec-typst.
+You'll see more examples of raw blocks in @sec-html-raw-html and @sec-typst-raw-blocks.
 
 ## Shortcodes {#sec-shortcodes}
 

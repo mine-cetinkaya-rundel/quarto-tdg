@@ -384,6 +384,9 @@ With the `knitr` engine, use the `fig-width` and `fig-height` code cell options,
 ```
 ````
 
+To set the shape of a figure rather than its exact height, use `fig-asp`, the ratio of height to width.
+For example, `fig-asp: 0.618` with `fig-width: 6` gives a figure about 3.7 inches tall.
+If you set both `fig-asp` and `fig-height`, `fig-asp` wins.
 
 #### `jupyter` 
 
@@ -449,12 +452,12 @@ For example, in plotnine you can resize a plot through the `figure_size` argumen
 ```
 ````
 
-### Figure format and resolution
+### Figure format and resolution {#sec-figure-format}
 
-The default image format saved by the engines differs by target format.
-For example, for `format: html`, images will be PNG (`.png`) by default; for `format: typst`, images will be SVG (`.svg`) by default.
+The default image format saved by the engines depends on the output format.
+The format chapters give each default and explain when you might choose a different one: see @sec-html-figure-formats for `html` and @sec-typst-figure-format for `typst`.
 
-You can override these defaults using the `fig-format` document option.
+You can override the default using the `fig-format` document option.
 For example, the following sets the default figure format to `svg` for `html` output:
 
 ````{.yaml .code-overflow-wrap filename="document.qmd"}
@@ -567,13 +570,15 @@ Choose:
 
 * **Markdown**: for simple tables that don't require any row-, cell-, or column-specific formatting.
 
-* **HTML**: for more complex tables that require row-, cell-, or column-specific styling.
+* **HTML**: for more complex tables, with a structure like merged cells or hierarchical headers, or that require row-, cell-, or column-specific styling.
     While HTML allows for more control over the appearance of the table, not all customization will propagate through to all target formats.
     The best support for HTML styling is in HTML-based formats (`html`, `dashboard`, and `revealjs`), and `typst`.
 
 Your package and function choices, along with your target format, determine which format is produced.
 Often the format is explicit in your code, e.g., by a call to `Markdown()` in Python.
-If it isn't, and you aren't sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (@sec-figtab-troubleshooting).
+If it isn't, and you aren't sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (@sec-figtab-intermediate-md).
+
+How Quarto handles each kind of table depends on the output format; see @sec-html-table-formats for `html` and @sec-typst-table-formats for `typst`.
 
 #### Markdown 
 
@@ -703,7 +708,7 @@ The computational engine tells your code which format you're rendering to, so a 
 Some packages produce a table in the target format directly.
 For example, flextable (R) produces a native Word table when the target is `docx`.
 Other packages always produce HTML and rely on Quarto to convert it.
-For example, gt (R) and great_tables (Python) produce HTML tables when the target is `typst`, and Quarto converts them to Typst tables.
+For example, gt (R) and great_tables (Python) produce HTML tables when the target is `typst`, and Quarto converts them to Typst tables (@sec-typst-table-formats).
 Refer to the documentation for your chosen package to see which formats it supports.
 
 ### Multiple tables {#sec-multiple-tables}
@@ -790,7 +795,7 @@ Be careful to ensure your local computational environment (interpreter and packa
 Check that the figure or table looks as you expect.
 If it doesn't, you need to fix your code based on the documentation for the packages you are using.
 
-### Examine intermediate markdown
+### Examine intermediate markdown {#sec-figtab-intermediate-md}
 
 The execution engine translates the output of your code cell into markdown.
 A good way to see what it has done is to examine the intermediate markdown after the engine has finished.

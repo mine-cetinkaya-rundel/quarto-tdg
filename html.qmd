@@ -456,25 +456,9 @@ To specify a variant explicitly add a `-light` or `-dark` suffix.
 
 ### Filename
 
-Adding a filename to a code block can provide additional context about where the code goes for a reader. 
-
-Add one with the `filename` attribute:
-
-````{.markdown .code-overflow-wrap filename="report.qmd"}
-{{< include _examples/html/code-blocks/filename.qmd >}}
-````
-
-The filename renders as a label on the code block, as shown in @fig-html-code-blocks-filename.
+In HTML, the `filename` attribute (@sec-code-blocks) renders as a header bar on the code block, as shown in @fig-html-code-blocks-filename.
 
 ![A code block labeled with its filename, `analysis.R`](images/html-code-blocks-filename.png){#fig-html-code-blocks-filename .border fig-alt="A sentence followed by a syntax-highlighted R code block with a darker gray header bar labeled analysis.R."}
-
-::: callout-tip
-
-## Filename doesn't need to be a filename
-
-You can put any string in `filename` so it doesn't necessarily have to be a filename. 
-We often use `"R Console"`, or `"Terminal"` in teaching settings to make it clear where learners should be writing and executing code.
-:::
 
 ### Other code features {#sec-html-code-features}
 
@@ -543,8 +527,7 @@ The reader's browser also remembers the choice, so the same tab is selected when
 
 ## Mathematical equations {#sec-html-math}
 
-You write equations for HTML the same way as for any other format: with TeX math syntax.
-Use single dollar signs (`$...$`) for inline math, and double dollar signs (`$$...$$`) for display equations:
+You write equations for HTML with the same TeX math syntax as for any other format (@sec-equations), for example:
 
 ````{.markdown .code-overflow-wrap filename="report.qmd"}
 {{< include _examples/html/math/equations.qmd >}}
@@ -555,8 +538,6 @@ The result is shown in @fig-html-math-equations.
 ![Inline and display math rendered with MathJax](images/html-math-equations.png){#fig-html-math-equations .border fig-alt="A sentence with inline symbols p, t sub i and k sub i, then a centered display equation for the network on-time rate as a ratio of two sums, numbered (1) at the right margin, then a sentence with a link to Equation 1."}
 
 As with other cross-references in HTML, readers can hover over the link to `@eq-network-rate` to preview the equation.
-
-You can read more about writing equations, including cross-references and defining your own commands, in @sec-equations.
 
 ### Math rendering methods
 
@@ -579,14 +560,7 @@ For other methods, see [LaTeX Equations](https://quarto.org/docs/output-formats/
 
 ## Citations {#sec-html-citations}
 
-Citations require a bibliography file holding reference metadata. 
-A common format for this is BibTeX (`.bib`):
-
-```{.bibtex filename="references.bib"}
-{{< include _examples/html/citations/references.bib >}}
-```
-
-To cite an item in the bibliography, specify the bibliography file in `bibliography` and use the `@` syntax in your text:
+You set up citations for HTML the same way as for any format (@sec-citations): list a bibliography file in `bibliography` and cite its entries with the `@` syntax:
 
 ````{.markdown .code-overflow-wrap filename="train-punctuality.qmd"}
 {{< include _examples/html/citations/train-punctuality.qmd >}}
@@ -596,12 +570,8 @@ The citation renders in the text, and Quarto adds a References section in the Ap
 
 ![Default citation style](images/html-citations-train-punctuality.png){#fig-html-citations .border fig-alt="A sentence ending in the author-date citation (Office of Rail and Road 2023), followed by a References section with the full entry."}
 
-Citation styles are specified by Citation Style Language (CSL) files. 
-The [Zotero style repository](https://www.zotero.org/styles) provides a user-friendly way to browse and download available styles maintained in the [citation-style-language/styles GitHub repository](https://github.com/citation-style-language/styles).
-
-The default comes from Pandoc and is [`chicago-author-date`](https://www.zotero.org/styles/chicago-author-date) which corresponds to the Chicago Manual of Style, 18th edition, author-date style.
-
-To use a different style, for example IEEE, provide a URL to the `csl` option:
+The default style is Chicago author-date.
+To use a different style, for example IEEE, provide its URL to the `csl` option:
 
 ````{.yaml filename="train-punctuality.qmd"}
 ---
@@ -611,13 +581,9 @@ csl: https://www.zotero.org/styles/ieee
 ---
 ````
 
-Alternatively, download the `.csl` file and provide the path to it.
-
 The IEEE result is shown in @fig-html-citations-ieee.
 
 ![IEEE citation style](images/html-citations-train-punctuality-ieee.png){#fig-html-citations-ieee .border fig-alt="A sentence ending in the numbered citation [1], followed by a References section with the numbered entry [1], the title in quotation marks, and the year at the end."}
-
-You can read more about citations in @sec-citations, including various `@` syntax variations.
 
 When readers hover over a citation in the text, they get a preview of the full citation (@sec-html-reference-popups).
 
@@ -650,7 +616,7 @@ The figure appears directly below the surrounding prose with a numbered caption,
 
 ![Rendered output of the figure cell, with the figure inserted directly below the introductory sentence](images/html-computational-outputs-figures.png){#fig-html-computational-outputs-figures .border fig-alt="A sentence with a link to Figure 1, followed by a bar chart of on-time rate by route, captioned Figure 1: On-time rate by route."}
 
-You'll find the code cell options for captions, alternative text, and cross-references, along with many more details about figures and tables from code, in @sec-figtab.
+You'll find the code cell options for captions, alternative text, and cross-references, along with many more details about figures and tables from code, in @sec-figure-table-computational.
 
 ::: todo
 [CVW] Link to light and dark versions of figures (`@sec-figtab-light-dark`) once it lands in the Figures and tables chapter. See #36 and branch `figtab-light-dark`.
@@ -658,7 +624,7 @@ You'll find the code cell options for captions, alternative text, and cross-refe
 
 The sections below cover a few things that are specific to HTML: figure formats, table formats, and interactive widgets.
 
-### Figure formats
+### Figure formats {#sec-html-figure-formats}
 
 The default figure format for HTML is `retina`.
 This encodes both a default format, PNG, and that the image should be generated with twice as many pixels as its display size so it appears sharp on high-resolution screens.
@@ -676,19 +642,18 @@ format:
 ---
 ```
 
-You'll learn how to change the size of figures, along with other figure options, in @sec-figtab-computational.
+You'll learn more about `fig-format`, and how to set the resolution of PNG figures with `fig-dpi`, in @sec-figure-format.
+For figure size and other figure options, see @sec-figure-table-computational.
 
-### Table formats
+### Table formats {#sec-html-table-formats}
 
-Any code that produces a Markdown or HTML table will result in a table in your HTML document.
+Code that produces a markdown or HTML table results in a table in your HTML document.
+@sec-figtab-tables covers how to choose between the two.
 
-Markdown tables are a good choice for simple tables. 
-Markdown tables from code behave just like raw markdown tables you might write by hand with one exception: Quarto styles them a little differently.
+Markdown tables from code behave just like markdown tables you write by hand, with one exception: Quarto styles them a little differently.
 Tables from code get shaded alternate rows and more compact spacing, so they can look different from a table you wrote by hand in the same document.
 
-HTML tables are a better fit when you need a more complicated table structure, like merged cells, hierarchical headers, or styling that depends on cell contents. 
-HTML is also a common output for dedicated table packages.
-Quarto keeps the structure of an HTML table: its rows, cells, merged cells, and any classes or inline styles on individual cells.
+For HTML tables, Quarto keeps the structure of the table: its rows, cells, merged cells, and any classes or inline styles on individual cells.
 However, Quarto may change the `<table>` element itself, adding the same row shading and spacing as markdown tables, and removing any inline styles.
 If your rendered table looks drastically different from the one you expected, Quarto's table processing is often the culprit.
 
@@ -702,8 +667,7 @@ If the package you are using doesn't, and you'd like to, add the `html-table-pro
 ```
 ````
 
-For general details about layout, labeling, etc., see @sec-figtab. 
-For more details on computational tables, see @sec-figtab-tables. 
+For captions, cross-references, and layout, see @sec-figure-table.
 
 ### Widgets {#sec-html-widgets}
 
@@ -794,8 +758,8 @@ There are some limitations to keep in mind:
 
 ## Full width and margin content {#sec-html-page-layout}
 
-On wide screens, your content appears in the middle of the page, in what Quarto calls the **body** column.
-You can move content out of the body column using column classes.
+On wide screens, your content appears in the middle of the page, in the body column.
+The column classes from @sec-column-classes move content out of it.
 For example, you might use `.column-margin` for a short aside: 
 
 ````{.markdown .code-overflow-wrap filename="report.qmd"}
@@ -821,7 +785,7 @@ See @sec-page-columns for more details.
 Set `lightbox: true` to let readers click an image to see a larger view of it.
 The larger view fills the browser window and includes the figure caption.
 
-### Columns and responsive layout
+### Columns and responsive layout {#sec-html-responsive-columns}
 
 You saw in @sec-html-responsive that HTML output is responsive to the size of a reader's screen.
 As a screen becomes narrower, the column classes collapse.
