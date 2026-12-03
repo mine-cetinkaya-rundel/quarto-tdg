@@ -9,7 +9,7 @@ For the full details of YAML syntax and troubleshooting tips, see @sec-yaml.
 
 ## Three places to set options
 
-There are three places you'll commonly set options: in the document header, under a format key, and in code cells.
+There are three places you'll commonly set options: in the document header, in the document header under the `format` key, and in code cells.
 
 ### Document header
 
@@ -25,10 +25,10 @@ date: 2024-01-15
 
 Options like `title`, `author`, and `date` apply regardless of the output format.
 
-### Under a format key
+### Under the `format` key
 
 Some options are specific to a particular output format.
-To set these, nest them under the format name:
+To set these, nest them under the format name, under the `format` key in the document header:
 
 ```yaml
 ---
@@ -57,6 +57,14 @@ They appear at the top of the cell, each on its own line starting with `#|`:
 
 These options affect only the cell they appear in.
 Common options include `echo` (whether to show the code), `eval` (whether to run the code), and `warning` (whether to display warnings).
+
+::: {.callout-note}
+## A fourth place: `_quarto.yml`
+
+When you work with a project that contains multiple documents, such as a website or a book, there's a fourth place to set options: the project file, `_quarto.yml`.
+Options set there apply to every document in the project, so you don't have to repeat them in each document header.
+You'll learn about projects in @sec-projects.
+:::
 
 ## YAML syntax essentials
 
