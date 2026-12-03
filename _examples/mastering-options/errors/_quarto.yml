@@ -1,0 +1,11 @@
+# Makes this folder its own project, separate from the book.
+# Without it, rendering an example loads the book config, which reads every
+# chapter (and fails if an included .out.txt file doesn't exist yet).
+#
+# `render: []` gives the project no inputs. Otherwise a project reads the
+# front matter of every file in it, and bad-yaml.qmd would break all renders.
+#
+# See scripts/update-error-output.ts.
+project:
+  type: default
+  render: []
