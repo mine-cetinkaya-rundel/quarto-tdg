@@ -28,14 +28,19 @@ This style guide summarizes the writing conventions and Quarto syntax patterns u
 
 #### Chapter Organization
 1. **Chapter title with identifier**: Start with a level-1 heading and cross-reference ID
-2. **Overview section**: Begin chapters with an "Overview" section that:
+2. **Chapter introduction**: Begin chapters with introductory text directly under the chapter title, with no `## Overview` heading. The introduction:
    - Explains what the chapter covers
    - Provides context and motivation
    - Outlines the structure with forward references to sections
+
+   Use an explicit `## Overview` section only when the introduction needs its own subsections. Without it, those `###` headings would skip a level.
 3. **Progressive complexity**: Move from simple to complex concepts
 4. **Practical examples**: Include concrete, working examples throughout
 
 #### Section Headings
+- Use sentence case for chapter, section and callout headings: capitalize only the first word and proper nouns (e.g., "Create a project", "What is a Quarto project?", "Wrapping up")
+  - Keep proper nouns and product names capitalized as usual (Quarto, RStudio, Positron, Git)
+  - Keep code, file names and options in backticks exactly as written (e.g., "Project configuration --- `_quarto.yml`")
 - Use descriptive, action-oriented headings
 - Include cross-reference identifiers for major sections
 - Maintain consistent heading hierarchy (don't skip levels)
@@ -43,8 +48,6 @@ This style guide summarizes the writing conventions and Quarto syntax patterns u
 **Example structure:**
 ```markdown
 # Chapter Title {#sec-chapter-name}
-
-## Overview
 
 Brief introduction explaining what this chapter covers...
 
@@ -119,9 +122,12 @@ In this chapter, you'll dive into the three big components of a website:
 - **Backward references**: Remind readers of previously covered material
 - **Use descriptive link text**: Make clear what the link points to
 - **Consistent reference style**: Use `@sec-`, `@fig-`, `@tbl-` prefixes consistently
+- **Links to the Quarto documentation**: Make the link text the exact title of the page or section you link to, as it appears on quarto.org. Say that it is the Quarto documentation in the surrounding sentence, not in the link text. The book adds a Quarto icon to these links automatically, but screen readers do not announce the icon, so the sentence must make the destination clear.
 
 **Examples:**
-- "You'll learn more about [external links in the Quarto documentation](https://quarto.org/docs/...)"
+- "Read more in the [Copy Button](https://quarto.org/docs/output-formats/html-code.html#copy-button) section of the Quarto documentation."
+- "You can read more about these in the Quarto documentation for [Code links and other links](https://quarto.org/docs/...) and [Including Other Formats](https://quarto.org/docs/...)."
+- Avoid: "Read more about [code tools in the Quarto documentation](https://quarto.org/docs/...)."
 - "Later in @sec-websites-navigation you'll learn about adding site navigation..."
 - "Recall from @sec-authoring that..."
 
@@ -135,7 +141,23 @@ In this chapter, you'll dive into the three big components of a website:
   - Extensions: `.qmd`, `.html`
   - URLs and paths: `_site/`, `{ base }/about.html`
 - **Italics** for occasional emphasis (e.g., "...things you *do* want") - use sparingly
-- **Tool/language capitalization**: Capitalize names such as Julia, Jupyter, Markdown, Pandoc, Knitr (use lower case only when talking about particular commands, e.g., "running the pandoc command")
+- **Tool/language capitalization**: Capitalize names such as Julia, Jupyter, Pandoc, Knitr (use lower case only when talking about particular commands, e.g., "running the pandoc command")
+- **markdown**: Use lower case "markdown" for markdown in general, including Quarto markdown and Pandoc markdown (e.g., "Quarto reads your markdown with Pandoc's markdown reader"). Capitalize "Markdown" only when you refer explicitly to John Gruber's original Markdown syntax.
+
+#### Format Terminology
+
+Output from `revealjs` is HTML too, and `typst` is not the only way to make a PDF, so keep the format, the output and the tool distinct:
+
+- **The format**: Use code formatting, either `format: html` or just `html`, `typst`, `revealjs`. Don't capitalize format names as words (avoid "Revealjs", "RevealJS").
+- **The output**: Use the terms from the chapter titles: **HTML documents**, **PDF documents**, and **presentations** (or **slides**). In this book, "PDF" means output from `typst` unless the text says otherwise (e.g., when comparing with `format: pdf`).
+- **The underlying tool**: Use **Typst** (the typesetting system) and **reveal.js** (the JavaScript framework) only when you mean the tool itself, not the Quarto format.
+
+**Examples:**
+- ✅ "This book covers three formats: `html`, `typst` and `revealjs`."
+- ✅ "Add `format: typst` to your document header to make a PDF document."
+- ✅ "Typst's scripting language is similar to R and Python."
+- ❌ "This book covers HTML, Typst and Revealjs."
+- ❌ "Make an HTML presentation with RevealJS."
 
 #### Metadata Terminology
 
@@ -317,6 +339,24 @@ Content without a custom title...
 - Leave blank lines around callout content
 - Choose appropriate callout type: `tip`, `note`, `warning`, `important`, `caution`
 
+### To-do Notes
+
+Use the custom `todo` callout (defined under `custom-callout` in `_quarto.yml`) for notes to ourselves about unfinished work:
+
+```markdown
+::: todo
+[MCR] Screenshot of the Preview Type setting dropdown?
+:::
+```
+
+**Conventions:**
+- Start the note with the author's initials in brackets: `[MCR]` for Mine, `[CVW]` for Charlotte
+- Say what needs doing specifically enough that the other author could act on it
+- When a note depends on something external, say when it can be removed (e.g., "remove this note once <PR link> is merged")
+- Inside a list item, indent the whole block to line up with the item's text (two spaces for `-` items, three for `1.` items) so it stays part of the item
+- Don't write plain-text `TODO:` in prose, captions, or code comments; use the callout so every to-do is easy to find with a search for `::: todo`
+- To-do callouts render in the published book, so resolve or remove them before a release
+
 ### Fenced Divs
 
 ```markdown
@@ -449,7 +489,7 @@ project/
 ## Best Practices Summary
 
 ### Writing
-1. Start with overview, build progressively
+1. Start with an introduction under the chapter title, build progressively
 2. Show examples before or alongside explanations
 3. Use forward and backward references liberally
 4. Include practical, realistic examples

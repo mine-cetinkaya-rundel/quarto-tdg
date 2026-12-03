@@ -329,6 +329,9 @@ Code block syntax and its rendered output
 
 :::
 
+The value of `filename` doesn't have to be a filename; any string works.
+We often use `"R Console"` or `"Terminal"` in teaching settings to make it clear where learners should be writing and executing code.
+
 :::{.callout-tip}
 
 ## Supported code block languages 
@@ -352,8 +355,7 @@ To have cells with complicated cell contents, you can use an alternative syntax 
 You can also use **HTML table syntax**, regardless of your target format, to create tables in Quarto documents.
 You won't usually write HTML syntax by hand, but it is a common output from computational packages that create tables.
 
-Tables are so important in Quarto documents that we dedicate an entire part of this book to them.
-For more details, see @sec-figtab.
+Tables are so important in Quarto documents that we dedicate two chapters to them: @sec-figure-table and @sec-figure-table-computational.
 
 ### Markdown pipe tables {#sec-markdown-pipe-tables}
 
@@ -432,8 +434,7 @@ To add an identifier and caption to the table use the code cell options `label` 
 
 You can include images in your document either from an image file, or from the output of an executable code cell.
 
-Figures are so important in Quarto documents that we dedicate an entire part of this book to them.
-For more details, see @sec-figtab.
+Figures are so important in Quarto documents that we dedicate two chapters to them: @sec-figure-table and @sec-figure-table-computational.
 
 ::: {.callout-tip}
 
@@ -532,6 +533,33 @@ To number and cross-reference a display equation, add an identifier starting wit
 Math syntax examples and their rendered output
 :::
 
+### Defining your own commands {#sec-equations-macros}
+
+If you write the same notation often, you can define your own TeX commands, or macros, with `\newcommand`.
+Put each definition on its own line in the body of your document, outside any `$` or `$$`.
+@fig-math-macros shows an example rendered to `format: html`.
+
+::: {#fig-math-macros}
+::: {.markdown filename="document.qmd"}
+````markdown
+{{< include _examples/authoring/math/macros.md >}}
+````
+:::
+
+::: {}
+![](images/authoring-math-macros.png){.border fig-alt="Rendered output shows the text 'For any bold x in the real numbers to the power n,' followed by the centered display equation 'Var of bold x is greater than or equal to 0.'"}
+:::
+
+Macro definitions in markdown and the rendered output
+:::
+
+Quarto replaces each use of a command with its definition before it writes the output, so the same definitions work for `html`, `revealjs`, and `typst`.
+
+To share definitions between the documents in a project, put them in a file, for example `_macros.qmd`, and include it at the top of each document (@sec-includes):
+
+```{.markdown filename="document.qmd"}
+{{{< include _macros.qmd >}}}
+```
 
 ### Theorems and proofs {#sec-theorems-proofs}
 
@@ -610,7 +638,7 @@ To create a cross-reference you need to do two things:
 
 @tbl-crossref-prefixes give examples of common elements, their prefixes and an example of adding the identifier as an attribute.
 For computational outputs, like figures and tables generated from code cells, you add the identifier using the `label` code cell option.
-You can see an example for a table in @sec-computational-table, a figure in @sec-computational-figure, and many more details in @sec-figtab-crossrefs.
+You can see an example for a table in @sec-computational-table, a figure in @sec-computational-figure, and many more details in @sec-figtab-crossref.
 
 ::: {#tbl-crossref-prefixes}
 ::: {.list-table header-rows=1 widths='1,2,2' aligns=l,l,l}
@@ -802,6 +830,7 @@ Common citation syntax
 
 ::: {#fig-references-section}
 
+::: {.content-visible when-format="html"}
 ::: {.rendered style="text-align: left;"}
 ## References {.unnumbered .unlisted}
 
@@ -814,6 +843,11 @@ Knuth, Donald E. 1984. "Literate Programming." *The Computer Journal* 27 (2): 97
 Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. *R for Data Science: Import, Tidy, Transform, Visualize, and Model Data*. 2nd ed. O'Reilly Media. <https://r4ds.hadley.nz/>.
 :::
 :::
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+![](images/authoring-references-section.png){fig-alt="A section with the heading References, listing two references with hanging indents: Knuth (1984), Literate Programming, and Wickham, Çetinkaya-Rundel, and Grolemund (2023), R for Data Science."}
 :::
 
 Automatically generated references section
@@ -829,6 +863,9 @@ bibliography: references.bib
 csl: nature.csl
 ---
 ```
+
+The [Zotero style repository](https://www.zotero.org/styles) is a user-friendly way to browse and download styles from the [citation-style-language/styles GitHub repository](https://github.com/citation-style-language/styles).
+Instead of downloading a `.csl` file, you can also give `csl` the URL of a style, for example `csl: https://www.zotero.org/styles/nature`.
 
 ::: {#tip-bib .callout-tip}
 
@@ -1012,7 +1049,7 @@ There are two common ways to control layout:
 
 * **Column classes** arrange content across different widths of the page, useful when you need to give content more horizontal space, or put elements in the margin.
 
-### Panel layouts
+### Panel layouts {#sec-layout-panel}
 
 Use a fenced div with the `layout-ncol` key-value attribute to arrange content in multiple columns.
 It's best to be explicit about what each item is by nesting them each in their own fenced div. 
@@ -1055,9 +1092,9 @@ In HTML formats, the layout is responsive so that on smaller screens the items w
 Use the `layout-nrow` attribute if you'd prefer to specify the grid by the number of rows, or for more complicated layouts use the `layout` attribute. 
 You can see more examples using figures and tables as content in @sec-figtab-layout.
 
-### Column classes
+### Column classes {#sec-column-classes}
 
-For `format: html` and `format: pdf`, the page is divided into a body content area and a right margin.
+For `format: html` and `format: typst`, the page is divided into a body content area and a right margin.
 By default, your content will be placed in the body area.
 You can override this by putting content in a fenced div and adding special `column` classes.
 
@@ -1093,10 +1130,27 @@ This content will expand into the right margin.
 Column page right syntax and rendered output
 :::
 
-Additional classes are available to provide more horizontal whitespace, and for `format: html` columns that expand to the left, and to the full screen width.
+Additional classes give content more horizontal space, expand it to the left as well as the right, or, in `format: html`, span the full width of the screen.
 See the [Quarto documentation](https://quarto.org/docs/authoring/article-layout.html#available-columns) for the full list of classes.
 
-You can also see more examples with figures and tables, including computational outputs in @sec-figtab-layout.
+For figures and tables, including computational outputs and document-wide defaults, see @sec-page-columns.
+
+Some document options also put content in the margin:
+
+* `reference-location: margin` puts footnotes in the margin, next to where they are referenced, as sidenotes.
+* `citation-location: margin` puts the full citation in the margin, next to where you cite it.
+* `cap-location: margin` puts figure and table captions in the margin.
+
+For example:
+
+```{.yaml filename="report.qmd"}
+---
+reference-location: margin
+citation-location: margin
+---
+```
+
+These options work for both `format: html` and `format: typst`.
 
 ## Raw blocks {#sec-raw-blocks}
 
@@ -1104,15 +1158,19 @@ Occasionally, you may need to directly add format specific syntax to your docume
 Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren't relevant.
 
 A raw block begins with triple backticks followed by curly braces containing an equals sign (`=`) and the format name.
-For example, you might use a raw block to add an iframe to an HTML document:
+For example, HTML has a `<details>` element that hides content until the reader clicks its summary, and there is no markdown syntax for it.
+A raw HTML block adds one to `html` output, and the block is left out of other formats:
 
 ````markdown
 ```{=html}
-<iframe src="https://example.com" width="600" height="400"></iframe>
+<details>
+<summary>Data sources</summary>
+<p>Timetable records from the Q4 service review.</p>
+</details>
 ```
 ````
 
-You'll see more examples of raw blocks in @sec-html and @sec-typst.
+You'll see more examples of raw blocks in @sec-html-raw-html and @sec-typst-raw-blocks.
 
 ## Shortcodes {#sec-shortcodes}
 

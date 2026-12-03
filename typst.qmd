@@ -108,14 +108,7 @@ You'll learn how to style them in @sec-typst-fonts-colors.
 
 ## Citations
 
-Citations require a bibliography file holding reference metadata. 
-A common format for this is BibTeX (`.bib`):
-
-```{.bibtex filename="references.bib"}
-{{< include _examples/typst/citations/references.bib >}}
-```
-
-To cite an item in the bibliography, specify the bibliography file in `bibliography` and use the `@` syntax in your text:
+You set up citations for Typst the same way as for any format (@sec-citations): list a bibliography file in `bibliography` and cite its entries with the `@` syntax:
 
 ````{.markdown filename="train-punctuality.qmd" .code-overflow-wrap}
 {{< include _examples/typst/citations/train-punctuality.qmd >}}
@@ -137,12 +130,9 @@ csl: chicago-author-date
 
 ![Chicago author-date citation style, the default for HTML formats](images/typst-citations-chicago-train-punctuality.png){#fig-typst-citations-chicago .border fig-alt="A short PDF document showing a Chicago author-date in-text citation and a bibliography entry."}
 
-You can read more about citations in @sec-citations, including about various `@` syntax variations.
-
 ## Mathematical equations
 
-When you author to Typst from Quarto, use TeX math syntax to write your equations.
-Use single dollar signs (`$...$`) for inline math, and double dollar signs (`$$...$$`) for display equations:
+You write equations for Typst with the same TeX math syntax as for any other format (@sec-equations), for example:
 
 ````{.markdown filename="equations.qmd" .code-overflow-wrap}
 {{< include _examples/typst/math/equations.qmd >}}
@@ -157,11 +147,9 @@ Typst has its own (non-TeX) math notation, but you won't need to learn it, becau
 This keeps math portable — the same TeX syntax renders across HTML, Typst and other formats without edits.
 :::
 
-You can read more about writing equations, including cross-referencing, in @sec-equations.
-
 ### Alt text {#sec-typst-math-alt}
 
-Alt text makes an equation accessible to screen readers and is required to meet the PDF/UA-1 standard (you'll learn more about this standard in @sec-accessibility).
+Alt text makes an equation accessible to screen readers and is required to meet the PDF/UA-1 standard (you'll learn more about this standard in @sec-pdf-accessibility).
 You can add alternative text to cross-referenced display equations with an `alt=` attribute:
 
 ````{.markdown filename="equations.qmd" .code-overflow-wrap}
@@ -180,8 +168,8 @@ There is currently no way to add alt text to inline math in `format: typst`.
 
 ### Theorems
 
-When you use one of Quarto's theorem environments, you'll get special styling in Typst.
-To declare a theorem, you wrap it in a fenced div with an identifier that starts with `#thm-`:
+Theorems and other theorem-like blocks (@sec-theorems-proofs) get special styling in Typst.
+For example, here's a theorem:
 
 ````{.markdown filename="theorem.qmd" .code-overflow-wrap}
 {{< include _examples/typst/math/theorem.qmd >}}
@@ -258,13 +246,7 @@ A comparison of the `github` theme for syntax highlighting and Typst's native `i
 
 ### Filename
 
-You can add a `filename` attribute to label the code block:
-
-````{.markdown filename="report.qmd" .code-overflow-wrap}
-{{< include _examples/typst/code-blocks/filename.qmd >}}
-````
-
-The filename renders as a label on the code block, as shown in @fig-typst-code-blocks-filename.
+In Typst, the `filename` attribute (@sec-code-blocks) renders as a label on the code block, as shown in @fig-typst-code-blocks-filename.
 
 ![A code block labelled with its filename, `analysis.R`](images/typst-code-blocks-filename.png){#fig-typst-code-blocks-filename .border fig-alt="A sentence followed by a syntax-highlighted R code block on a light grey background, labelled with the filename analysis.R."}
 
@@ -304,7 +286,7 @@ The cell uses `echo: false`, so the code itself is hidden in the rendered output
 While most computational outputs render as expected, there are a few quirks to be aware of that we'll cover in the sections below: figure formats, table formats, and long tables.
 
 
-### Figure format
+### Figure format {#sec-typst-figure-format}
 
 Quarto defaults to SVG for computational figures in Typst.
 SVG is a vector format, so it scales well and looks crisp at any size.
@@ -319,26 +301,16 @@ format:
 ---
 ```
 
-### Table formats
+You'll learn more about `fig-format`, and how to set the resolution of PNG figures with `fig-dpi`, in @sec-figure-format.
 
-Any code that produces a markdown, HTML, or raw Typst table will render as a table in your PDF.
-Often it's not easy to tell which format you've ended up with. 
-The easiest way to check is to add `keep-md` to your header:
+### Table formats {#sec-typst-table-formats}
 
-````{.yaml filename="report.qmd"}
----
-format:
-  typst:
-    keep-md: true
----
-````
+Code that produces a markdown, HTML, or raw Typst table renders as a table in your PDF.
+@sec-figtab-tables covers how to choose between markdown and HTML, and @sec-figtab-intermediate-md shows how to check which one your code produced.
 
-Then examine the table output in the resulting `.md` file, e.g. `report.typst.md`.
+Quarto converts markdown tables to native Typst tables, so they inherit your document's styling, such as fonts and colors, and blend with the rest of your document.
 
-For simple tables, code that outputs a markdown table (@sec-markdown-pipe-tables) will often be the best choice.
-Markdown tables are converted to native Typst tables by Quarto and inherit your document's styling, such as fonts and colors, so the table blends with the rest of your document. 
-
-The advantage of HTML tables (@sec-html-tables) is that cell-level formatting, such as data-dependent coloring, will be preserved. 
+HTML tables keep their cell-level formatting, such as data-dependent coloring.
 For example, the following code blocks use the `gt` package in R and `great_tables` in Python to produce tables with colored cells:
 
 ::: {.panel-tabset}
@@ -406,7 +378,7 @@ The long table broken cleanly across two pages.
 
 You'll learn more about raw Typst blocks in the next section.
 
-## Raw Typst blocks
+## Raw Typst blocks {#sec-typst-raw-blocks}
 
 If you explore the [Typst documentation](https://typst.app/docs/reference/), you'll find a rich syntax that can go beyond what Quarto markdown supports.
 For anything that Quarto doesn't support you can use Typst syntax directly inside a raw block (@sec-raw-blocks).
@@ -424,8 +396,8 @@ Another good use case for raw blocks is to customize appearance with set and sho
 
 ## Full-width or margin content {#sec-typst-full-width-margin}
 
-By default, your document content will appear in the body column of your PDF.
-Sometimes you may want to break out of that column and use the full page width, or put content into the right margin.
+By default, your document content appears in the body column of your PDF.
+The column classes from @sec-column-classes move content into the margin or across more of the page.
 
 Add the `.column-margin` class to a fenced div to push content into the margin as an aside:
 
@@ -451,23 +423,12 @@ In Typst, the column classes give you four distinct widths beyond the default bo
 - `.column-page` — extends to the page margins
 
 Each of the wider three has `-left` and `-right` variants for one-sided expansion.
+The `.column-screen` classes from HTML also work, but a PDF page has no screen to fill, so `.column-screen` gives the same width as `.column-page`.
 @fig-typst-column-layout-extents shows the extent of each.
 
 ![Extent column classes on a single page](images/typst-column-layout-extents.png){#fig-typst-column-layout-extents .border fig-alt="A page laid out with one rectangle per column class, sized to its width: a small body rectangle at top, a margin rectangle in the right margin, three body-outset rectangles slightly wider than the body, three page-inset rectangles wider still, and three page rectangles extending to the page margins."}
 
-For document-wide defaults, set `tbl-column` and `fig-column` in the document header:
-
-```{.yaml filename="report.qmd"}
----
-format: typst
-fig-column: page
-tbl-column: page
----
-```
-
-Both apply to every cross-referenceable table or figure in the document — markdown pipe tables, list tables, and computational outputs alike.
-Tables and figures without an identifier are unaffected, as are non-cross-referenceable images and tables.
-
+To move figures and tables, including every figure or table in a document at once with `fig-column` and `tbl-column`, see @sec-page-columns.
 
 When you place content outside the default body column, the layout mechanism of your document changes from a simple single body area to a layout using the Typst [marginalia package](https://typst.app/universe/package/marginalia/) to manage the margin allocation.
 You'll learn more about managing this layout in @sec-margin-geometry.
