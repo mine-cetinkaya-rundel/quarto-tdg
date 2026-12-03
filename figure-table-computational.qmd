@@ -25,7 +25,7 @@ Producing figures and tables with code has many advantages:
 
 You'll start by reviewing the most common code cell options for figures and tables---those that add captions, identifiers, and alternative text.
 
-We've split the rest of the chapter into two sections: one for figures (covering size, format, resolution, and multiple figures) and one for tables (covering table formats and multiple tables).
+We've split the rest of the chapter into three sections: one for figures (covering size, format, resolution, and multiple figures), one for tables (covering table formats and multiple tables), and one for troubleshooting figures and tables that don't come out as you expect.
 
 Much of the control of computational figures and tables comes from code cell options.
 To help you navigate this, and other chapters, we list the most common code cell options in @tbl-figtab-ref.
@@ -155,9 +155,13 @@ The most common options are:
     If the label starts with `fig-` or `tbl-`, the figure or table will be numbered, and can be cross-referenced. 
 
 *  `fig-cap`/`tbl-cap`: The caption for the resulting figure or table. 
-    Use standard YAML syntax for long strings (@sec-yaml-long-strings) if you need to break across lines, but ensure each line starts with `#|`. (TODO: Currently not true for `jupyter` engine. Check on state of <https://github.com/quarto-dev/quarto-cli/issues/11290>)
+    Use standard YAML syntax for long strings (@sec-yaml-long-strings) if you need to break across lines, but ensure each line starts with `#|`.
 
 *  `fig-alt`: Alternative text for the resulting figure. There is no `tbl` equivalent, because tables are text-based and generally accessible to screen readers.
+
+::: todo
+[CVW] Multi-line `fig-cap`/`tbl-cap` with YAML long strings is currently not true for the `jupyter` engine. Check on state of <https://github.com/quarto-dev/quarto-cli/issues/11290>.
+:::
 
 For example, @fig-figures uses the same code as @fig-figure-quick but adds an identifier, caption, and alternative text with code cell options.
 
@@ -388,6 +392,10 @@ To set the shape of a figure rather than its exact height, use `fig-asp`, the ra
 For example, `fig-asp: 0.618` with `fig-width: 6` gives a figure about 3.7 inches tall.
 If you set both `fig-asp` and `fig-height`, `fig-asp` wins.
 
+::: todo
+[MCR] Add a screenshot comparing the same plot at the default size and with custom `fig-width`/`fig-height` (e.g., the 4 × 6 example above) or `fig-asp`, in `html` output. Make the point that because the figure scales to the body width, a smaller `fig-width` makes text and points look larger, and `fig-height` changes the shape.
+:::
+
 #### `jupyter` 
 
 There are no `fig-width` or `fig-height` code cell options for the `jupyter` engine.
@@ -485,6 +493,10 @@ format:
 
 Like `fig-format`, you can set `fig-dpi` for all formats, or for all documents in a project with `_quarto.yml`.
 
+::: todo
+[MCR] Add a screenshot of a zoomed-in crop of the same figure at a low `fig-dpi` and at 300, or as PNG next to SVG, to show the difference in sharpness.
+:::
+
 ### Multiple figures {#sec-multiple-figures}
 
 If your code cell produces multiple figures, you can combine them into a single panel by providing individual sub-captions for each figure using the `fig-subcap` code cell option.
@@ -579,6 +591,10 @@ Often the format is explicit in your code, e.g., by a call to `Markdown()` in Py
 If it isn't, and you aren't sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (@sec-figtab-intermediate-md).
 
 How Quarto handles each kind of table depends on the output format; see @sec-html-table-formats for `html` and @sec-typst-table-formats for `typst`.
+
+::: todo
+[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (`kable()`/`tabulate()`) and as an HTML table from gt/great_tables, in `html` output. The gt one could reuse `images/figure-table-basic-cell-options-table.png`.
+:::
 
 #### Markdown 
 
@@ -897,5 +913,5 @@ You have now eliminated the computational environment as a source of the problem
 It's time to ask for help (@sec-ask-for-help).
 
 ::: todo
-[CVW] Write a Wrap up section once the chpater is reworked into a broader "Computational Outputs" chapter.
+[CVW] Write a Wrap up section once the chapter is reworked into a broader "Computational Outputs" chapter.
 :::

@@ -333,6 +333,10 @@ When rendered, the cross-references are replaced with the figure or table counte
 In HTML formats, hovering over the links also shows a preview of the figure or table.
 For variations on this syntax, like customizing the prefix or showing only the number, see @tbl-crossref-examples.
 
+::: todo
+[MCR] Add a screenshot of the hover preview for a cross-reference in `html` output, e.g., the popup over a "Figure 1" link. Consider whether it belongs here or in `@sec-html-reference-popups`, with a link from the other.
+:::
+
 ::: {#fig-crossref-inline layout-ncol="2"}
 
 ::: {#fig-crossref-inline-syntax}
@@ -473,6 +477,10 @@ The line breaks in the caption are for readability in the source; the caption re
 
 A caption must be one paragraph.
 If you leave a blank line in the caption, Quarto uses only the last paragraph as the caption, and puts the earlier paragraphs in the body of the figure or table.
+:::
+
+::: todo
+[MCR] Add a screenshot showing what goes wrong with a multi-paragraph caption: the earlier paragraphs rendered in the body of the figure, and only the last paragraph as the caption.
 :::
 
 ### Dynamic captions {#sec-dynamic-captions}
@@ -660,7 +668,7 @@ Options under `crossref` that change caption titles and numbering.
 
 :::
 
-You can choose from these available styles for `fig-labels`, `tbl-labels`, and `ref-labels`:
+You can choose from these available styles for `fig-labels`, `tbl-labels`, and `subref-labels`:
 
 * `arabic`: 1, 2, 3
 * `roman`: I, II, III
@@ -937,7 +945,7 @@ Content of different heights aligned with `layout-valign="bottom"`. The bottom e
 :::::::
 
 Use `layout-align` to set the horizontal alignment of each item in its cell: `left`, `center`, or `right`.
-You can also set `layout-valign` and `layout-valign` as code cell options.
+You can also set `layout-align` and `layout-valign` as code cell options.
 
 ## Position, size, and alignment {#sec-figtab-position}
 
@@ -1017,6 +1025,10 @@ To set the width of a figure in the document, add a `width` attribute with a per
 ```
 
 This scales the display of the figure; the image itself is unchanged.
+
+::: todo
+[MCR] Add a screenshot of the same image at its natural width and with `width="50%"`.
+:::
 
 ::: callout-note
 
@@ -1128,6 +1140,10 @@ This list table has the same alignment as the pipe table above:
 {{< include _examples/authoring/tables/list-table-align.qmd >}}
 ````
 
+::: todo
+[MCR] Add a screenshot of the rendered table with left-, center-, and right-aligned columns. The pipe table and list table examples render the same, so one screenshot covers both.
+:::
+
 For a table from a code cell, there is no code cell option for column alignment.
 Instead, set the alignment with the function that makes the table.
 A code cell can output a markdown table, for example with `knitr::kable()` in R or `tabulate()` from the tabulate package in Python.
@@ -1181,11 +1197,11 @@ penguins |>
 ````{.markdown .code-overflow-wrap}
 ```{python}
 (
-  pl.DataFrame(penguins)
-  .group_by('species')
-  .len()
-  .pipe(GT)
-  .cols_align(align="right", columns="len")
+    pl.DataFrame(penguins)
+    .group_by("species")
+    .len()
+    .pipe(GT)
+    .cols_align(align="right", columns="len")
 )
 ```
 ````
@@ -1208,6 +1224,10 @@ This table gives the first column 80% of the width, and the other two columns 10
 ````{.markdown .code-overflow-wrap}
 {{< include _examples/authoring/tables/markdown-table-colwidths.md >}}
 ````
+
+::: todo
+[MCR] Add a screenshot of the rendered 80/10/10 table. Consider pairing it with the rendered gt/great_tables example (`tab_options()` + `cols_width()`) below, to show markdown and HTML tables reaching the same layout in different ways.
+:::
 
 For a list table, you can add the same `tbl-colwidths` attribute to the `.list-table` div.
 Or, use the list table attribute `widths`, with a comma-separated list of widths:
@@ -1272,15 +1292,12 @@ penguins |>
 ````{.markdown .code-overflow-wrap}
 ```{python}
 (
-  pl.DataFrame(penguins)
-  .group_by('species')
-  .len()
-  .pipe(GT)
-  .tab_options(table_width="100%")
-  .cols_width(
-    species="25%",
-    len="75%"
-  )
+    pl.DataFrame(penguins)
+    .group_by("species")
+    .len()
+    .pipe(GT)
+    .tab_options(table_width="100%")
+    .cols_width(species="25%", len="75%")
 )
 ```
 ````
