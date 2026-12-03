@@ -744,6 +744,7 @@ Figure&nbsp;9.2: Code block syntax and its rendered output
 </figcaption>
 </figure>
 </div>
+<p>The value of <code>filename</code> doesn’t have to be a filename; any string works. We often use <code>"R Console"</code> or <code>"Terminal"</code> in teaching settings to make it clear where learners should be writing and executing code.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1330,6 +1331,7 @@ Figure&nbsp;9.7: Automatically generated references section
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bibliography</span><span class="kw">:</span><span class="at"> references.bib</span></span>
 <span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="fu">csl</span><span class="kw">:</span><span class="at"> nature.csl</span></span>
 <span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="https://www.zotero.org/styles">Zotero style repository</a> is a user-friendly way to browse and download styles from the <a href="https://github.com/citation-style-language/styles">citation-style-language/styles GitHub repository</a>. Instead of downloading a <code>.csl</code> file, you can also give <code>csl</code> the URL of a style, for example <code>csl: https://www.zotero.org/styles/nature</code>.</p>
 <div id="tip-bib" class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1619,7 +1621,7 @@ Figure&nbsp;9.12: Column page right syntax and rendered output
 </figcaption>
 </figure>
 </div>
-<p>Additional classes are available to provide more horizontal whitespace, and for <code>format: html</code> columns that expand to the left, and to the full screen width. See the <a href="https://quarto.org/docs/authoring/article-layout.html#available-columns" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a> for the full list of classes.</p>
+<p>Additional classes give content more horizontal space, expand it to the left as well as the right, or, in <code>format: html</code>, span the full width of the screen. See the <a href="https://quarto.org/docs/authoring/article-layout.html#available-columns" class="quarto-docs"><span class="docs-lead">Quarto</span> documentation</a> for the full list of classes.</p>
 <p>For figures and tables, including computational outputs and document-wide defaults, see <a href="figure-table.html#sec-page-columns" class="quarto-xref"><span>Section 10.5.1</span></a>.</p>
 <p>Some document options also put content in the margin:</p>
 <ul>
@@ -1643,11 +1645,14 @@ Figure&nbsp;9.12: Column page right syntax and rendered output
 <section id="sec-raw-blocks" class="level2" data-number="9.16">
 <h2 data-number="9.16" class="anchored" data-anchor-id="sec-raw-blocks"><span class="header-section-number">9.16</span> Raw blocks</h2>
 <p>Occasionally, you may need to directly add format specific syntax to your document. Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren’t relevant.</p>
-<p>A raw block begins with triple backticks followed by curly braces containing an equals sign (<code>=</code>) and the format name. For example, you might use a raw block to add an iframe to an HTML document:</p>
+<p>A raw block begins with triple backticks followed by curly braces containing an equals sign (<code>=</code>) and the format name. For example, HTML has a <code>&lt;details&gt;</code> element that hides content until the reader clicks its summary, and there is no markdown syntax for it. A raw HTML block adds one to <code>html</code> output, and the block is left out of other formats:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;iframe src="https://example.com" width="600" height="400"&gt;&lt;/iframe&gt;</span></span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You’ll see more examples of raw blocks in <a href="html.html" class="quarto-xref"><span>Chapter 12</span></a> and <a href="typst.html" class="quarto-xref"><span>Chapter 13</span></a>.</p>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;details&gt;</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;summary&gt;Data sources&lt;/summary&gt;</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;p&gt;Timetable records from the Q4 service review.&lt;/p&gt;</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/details&gt;</span></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’ll see more examples of raw blocks in <a href="html.html#sec-html-raw-html" class="quarto-xref"><span>Section 12.14</span></a> and <a href="typst.html#sec-typst-raw-blocks" class="quarto-xref"><span>Section 13.9</span></a>.</p>
 </section>
 <section id="sec-shortcodes" class="level2" data-number="9.17">
 <h2 data-number="9.17" class="anchored" data-anchor-id="sec-shortcodes"><span class="header-section-number">9.17</span> Shortcodes</h2>

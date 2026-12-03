@@ -833,6 +833,19 @@ Figure&nbsp;10.6: Ways to add the identifier <code>tbl-id</code> to a table usin
 <section id="sec-figtab-refer" class="level3" data-number="10.2.2">
 <h3 data-number="10.2.2" class="anchored" data-anchor-id="sec-figtab-refer"><span class="header-section-number">10.2.2</span> Referring to a figure or table</h3>
 <p>To refer to a figure or table, use <code>@</code> followed by the identifier (<a href="#fig-crossref-inline-syntax" class="quarto-xref">Figure&nbsp;<span>10.7 (a)</span></a>). When rendered, the cross-references are replaced with the figure or table counter and become links (<a href="#fig-crossref-inline-rendered" class="quarto-xref">Figure&nbsp;<span>10.7 (b)</span></a>). In HTML formats, hovering over the links also shows a preview of the figure or table. For variations on this syntax, like customizing the prefix or showing only the number, see <a href="authoring.html#tbl-crossref-examples" class="quarto-xref">Table&nbsp;<span>9.5</span></a>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot of the hover preview for a cross-reference in <code>html</code> output, e.g., the popup over a “Figure 1” link. Consider whether it belongs here or in <code>@sec-html-reference-popups</code>, with a link from the other.</p>
+</div>
+</div>
 <div id="fig-crossref-inline" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-crossref-inline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1030,6 +1043,19 @@ Table&nbsp;10.2: Common caption tasks covered in this section.
 <p>A caption must be one paragraph. If you leave a blank line in the caption, Quarto uses only the last paragraph as the caption, and puts the earlier paragraphs in the body of the figure or table.</p>
 </div>
 </div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot showing what goes wrong with a multi-paragraph caption: the earlier paragraphs rendered in the body of the figure, and only the last paragraph as the caption.</p>
+</div>
+</div>
 </section>
 <section id="sec-dynamic-captions" class="level3" data-number="10.3.2">
 <h3 data-number="10.3.2" class="anchored" data-anchor-id="sec-dynamic-captions"><span class="header-section-number">10.3.2</span> Dynamic captions</h3>
@@ -1211,7 +1237,7 @@ Table&nbsp;10.3: Options under <code>crossref</code> that change caption titles 
 </div>
 </figure>
 </div>
-<p>You can choose from these available styles for <code>fig-labels</code>, <code>tbl-labels</code>, and <code>ref-labels</code>:</p>
+<p>You can choose from these available styles for <code>fig-labels</code>, <code>tbl-labels</code>, and <code>subref-labels</code>:</p>
 <ul>
 <li><code>arabic</code>: 1, 2, 3</li>
 <li><code>roman</code>: I, II, III</li>
@@ -1498,7 +1524,7 @@ Figure&nbsp;10.18: Content of different heights aligned with <code>layout-valign
 </figcaption>
 </figure>
 </div>
-<p>Use <code>layout-align</code> to set the horizontal alignment of each item in its cell: <code>left</code>, <code>center</code>, or <code>right</code>. You can also set <code>layout-valign</code> and <code>layout-valign</code> as code cell options.</p>
+<p>Use <code>layout-align</code> to set the horizontal alignment of each item in its cell: <code>left</code>, <code>center</code>, or <code>right</code>. You can also set <code>layout-align</code> and <code>layout-valign</code> as code cell options.</p>
 </section>
 </section>
 <section id="sec-figtab-position" class="level2" data-number="10.5">
@@ -1534,7 +1560,7 @@ Figure&nbsp;10.18: Content of different heights aligned with <code>layout-valign
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tbl-column</span><span class="kw">:</span><span class="at"> margin</span></span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>In the header, <code>fig-column</code> and <code>tbl-column</code> apply to every cross-referenceable figure or table, from markdown or from a code cell. <code>column</code> in the header applies to both figures and tables, but not to other cell output. <a href="#fig-page-columns" class="quarto-xref">Figure&nbsp;<span>10.19</span></a> shows the result in <code>html</code> output.</p>
+<p>In the header, <code>fig-column</code> and <code>tbl-column</code> apply to every cross-referenceable figure or table, from markdown or from a code cell. Figures and tables without an identifier stay in the body column. <code>column</code> in the header applies to both figures and tables, but not to other cell output. <a href="#fig-page-columns" class="quarto-xref">Figure&nbsp;<span>10.19</span></a> shows the result in <code>html</code> output.</p>
 <div id="fig-page-columns" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-page-columns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1571,25 +1597,26 @@ Figure&nbsp;10.19: A figure in different columns of the page: (a) the full width
 </figure>
 </div>
 <p>You can find all the possible column values in the Quarto documentation on <a href="https://quarto.org/docs/authoring/article-layout.html#available-columns" class="quarto-docs"><span class="docs-lead">Article</span> Layout</a>.</p>
-<div class="callout callout-style-simple callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Columns are responsive in <code>html</code> output
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In HTML output, the columns change with the screen size. For example, a small screen has only one column, so all content uses the full width of the screen, whatever its column class.</p>
-</div>
-</div>
+<p>In <code>html</code> output, columns collapse on narrower screens; see <a href="html.html#sec-html-responsive-columns" class="quarto-xref"><span>Section 12.13.1</span></a>.</p>
 </section>
 <section id="sec-figure-width" class="level3" data-number="10.5.2">
 <h3 data-number="10.5.2" class="anchored" data-anchor-id="sec-figure-width"><span class="header-section-number">10.5.2</span> Figure width</h3>
 <p>To set the width of a figure in the document, add a <code>width</code> attribute with a percentage of the figure’s container, usually the body text, or the column (<a href="#sec-page-columns" class="quarto-xref"><span>Section 10.5.1</span></a>) or panel cell (<a href="#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>) the figure sits in:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Caption](path/to/image.png)</span>{#fig-id width="50%"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This scales the display of the figure; the image itself is unchanged.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot of the same image at its natural width and with <code>width="50%"</code>.</p>
+</div>
+</div>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1612,6 +1639,7 @@ Figure&nbsp;10.19: A figure in different columns of the page: (a) the full width
 <span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Code to generate a single figure</span></span>
 <span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There’s also an <code>out-height</code> code cell option for the display height. Set only one of <code>out-width</code> and <code>out-height</code> so the figure keeps its aspect ratio.</p>
 <p>The <code>jupyter</code> engine has no code cell option for the width of a figure in the document.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1713,6 +1741,19 @@ Figure&nbsp;10.20: Examples showing the effect of different <code>fig-align</cod
 <span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>74.8%</span>
 <span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>0.05s</span>
 <span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot of the rendered table with left-, center-, and right-aligned columns. The pipe table and list table examples render the same, so one screenshot covers both.</p>
+</div>
+</div>
 <p>For a table from a code cell, there is no code cell option for column alignment. Instead, set the alignment with the function that makes the table. A code cell can output a markdown table, for example with <code>knitr::kable()</code> in R or <code>tabulate()</code> from the tabulate package in Python. In <a href="#fig-tbl-align-code" class="quarto-xref">Figure&nbsp;<span>10.21</span></a>, the <code>align</code> argument to <code>knitr::kable()</code> and the <code>colalign</code> argument to <code>tabulate()</code> align the species column to the left and the count column to the right.</p>
 <div id="fig-tbl-align-code" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1770,11 +1811,11 @@ Figure&nbsp;10.21: Set the column alignment of a markdown table from a code cell
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  pl.DataFrame(penguins)</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  .group_by(<span class="st">'species'</span>)</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">len</span>()</span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>  .pipe(GT)</span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>  .cols_align(align<span class="op">=</span><span class="st">"right"</span>, columns<span class="op">=</span><span class="st">"len"</span>)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    pl.DataFrame(penguins)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">"species"</span>)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">len</span>()</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    .pipe(GT)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    .cols_align(align<span class="op">=</span><span class="st">"right"</span>, columns<span class="op">=</span><span class="st">"len"</span>)</span>
 <span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1798,6 +1839,19 @@ Figure&nbsp;10.22: Use the gt or great_tables function <code>cols_align()</code>
 <span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Linear Regression   <span class="pp">|</span> 74.8%    <span class="pp">|</span> 0.05s <span class="pp">|</span></span>
 <span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>: {tbl-colwidths="<span class="co">[</span><span class="ot">80, 10, 10</span><span class="co">]</span>"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot of the rendered 80/10/10 table. Consider pairing it with the rendered gt/great_tables example (<code>tab_options()</code> + <code>cols_width()</code>) below, to show markdown and HTML tables reaching the same layout in different ways.</p>
+</div>
+</div>
 <p>For a list table, you can add the same <code>tbl-colwidths</code> attribute to the <code>.list-table</code> div. Or, use the list table attribute <code>widths</code>, with a comma-separated list of widths:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>::: {#tbl-perf-widths .list-table header-rows=1 widths="80,10,10"}</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>Training performance</span>
@@ -1877,17 +1931,14 @@ Figure&nbsp;10.23: Use the <code>tbl-colwidths</code> code cell option to set th
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  pl.DataFrame(penguins)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  .group_by(<span class="st">'species'</span>)</span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">len</span>()</span>
-<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  .pipe(GT)</span>
-<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  .tab_options(table_width<span class="op">=</span><span class="st">"100%"</span>)</span>
-<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  .cols_width(</span>
-<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>    species<span class="op">=</span><span class="st">"25%"</span>,</span>
-<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">len</span><span class="op">=</span><span class="st">"75%"</span></span>
-<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>    pl.DataFrame(penguins)</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">"species"</span>)</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">len</span>()</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    .pipe(GT)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>    .tab_options(table_width<span class="op">=</span><span class="st">"100%"</span>)</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>    .cols_width(species<span class="op">=</span><span class="st">"25%"</span>, <span class="bu">len</span><span class="op">=</span><span class="st">"75%"</span>)</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>

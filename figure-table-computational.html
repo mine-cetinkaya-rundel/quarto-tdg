@@ -396,7 +396,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <ul class="collapse">
   <li><a href="#default-figure-size" id="toc-default-figure-size" class="nav-link" data-scroll-target="#default-figure-size"><span class="header-section-number">11.2.1</span> Default figure size</a></li>
   <li><a href="#sec-figure-size" id="toc-sec-figure-size" class="nav-link" data-scroll-target="#sec-figure-size"><span class="header-section-number">11.2.2</span> Custom figure size</a></li>
-  <li><a href="#figure-format-and-resolution" id="toc-figure-format-and-resolution" class="nav-link" data-scroll-target="#figure-format-and-resolution"><span class="header-section-number">11.2.3</span> Figure format and resolution</a></li>
+  <li><a href="#sec-figure-format" id="toc-sec-figure-format" class="nav-link" data-scroll-target="#sec-figure-format"><span class="header-section-number">11.2.3</span> Figure format and resolution</a></li>
   <li><a href="#sec-multiple-figures" id="toc-sec-multiple-figures" class="nav-link" data-scroll-target="#sec-multiple-figures"><span class="header-section-number">11.2.4</span> Multiple figures</a></li>
   </ul></li>
   <li><a href="#sec-figtab-tables" id="toc-sec-figtab-tables" class="nav-link" data-scroll-target="#sec-figtab-tables"><span class="header-section-number">11.3</span> Tables</a>
@@ -407,7 +407,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <li><a href="#sec-figtab-troubleshooting" id="toc-sec-figtab-troubleshooting" class="nav-link" data-scroll-target="#sec-figtab-troubleshooting"><span class="header-section-number">11.4</span> Troubleshooting</a>
   <ul class="collapse">
   <li><a href="#execute-your-code-interactively" id="toc-execute-your-code-interactively" class="nav-link" data-scroll-target="#execute-your-code-interactively"><span class="header-section-number">11.4.1</span> Execute your code interactively</a></li>
-  <li><a href="#examine-intermediate-markdown" id="toc-examine-intermediate-markdown" class="nav-link" data-scroll-target="#examine-intermediate-markdown"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</a></li>
+  <li><a href="#sec-figtab-intermediate-md" id="toc-sec-figtab-intermediate-md" class="nav-link" data-scroll-target="#sec-figtab-intermediate-md"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</a></li>
   <li><a href="#check-rendering-with-a-non-computational-output" id="toc-check-rendering-with-a-non-computational-output" class="nav-link" data-scroll-target="#check-rendering-with-a-non-computational-output"><span class="header-section-number">11.4.3</span> Check rendering with a non-computational output</a></li>
   </ul></li>
   </ul>
@@ -453,7 +453,7 @@ _examples/figure-table/_code-snippets/setup.R
 <li>Quarto handles file formats and paths, so you don’t have to.</li>
 </ul>
 <p>You’ll start by reviewing the most common code cell options for figures and tables—those that add captions, identifiers, and alternative text.</p>
-<p>We’ve split the rest of the chapter into two sections: one for figures (covering size, format, resolution, and multiple figures) and one for tables (covering table formats and multiple tables).</p>
+<p>We’ve split the rest of the chapter into three sections: one for figures (covering size, format, resolution, and multiple figures), one for tables (covering table formats and multiple tables), and one for troubleshooting figures and tables that don’t come out as you expect.</p>
 <p>Much of the control of computational figures and tables comes from code cell options. To help you navigate this, and other chapters, we list the most common code cell options in <a href="#tbl-figtab-ref" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. With one exception, we only list options common to both the <code>knitr</code> and <code>jupyter</code> engines. Use the <a href="https://quarto.org/docs/reference/cells/" class="quarto-docs"><span class="docs-lead">Quarto</span> Code Cell Reference</a> for the full list of available options.</p>
 <div id="tbl-figtab-ref" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,5,40,30]">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -721,9 +721,22 @@ Figure&nbsp;11.3: A rendered document with a figure produced by a code cell.
 <p>The most common options are:</p>
 <ul>
 <li><p><code>label</code>: The ID for the resulting figure or table. You must omit the <code>#</code>. If the label starts with <code>fig-</code> or <code>tbl-</code>, the figure or table will be numbered, and can be cross-referenced.</p></li>
-<li><p><code>fig-cap</code>/<code>tbl-cap</code>: The caption for the resulting figure or table. Use standard YAML syntax for long strings (<a href="mastering-options.html#sec-yaml-long-strings" class="quarto-xref"><span>Section 17.3.1.2</span></a>) if you need to break across lines, but ensure each line starts with <code>#|</code>. (TODO: Currently not true for <code>jupyter</code> engine. Check on state of <a href="https://github.com/quarto-dev/quarto-cli/issues/11290" class="uri">https://github.com/quarto-dev/quarto-cli/issues/11290</a>)</p></li>
+<li><p><code>fig-cap</code>/<code>tbl-cap</code>: The caption for the resulting figure or table. Use standard YAML syntax for long strings (<a href="mastering-options.html#sec-yaml-long-strings" class="quarto-xref"><span>Section 17.3.1.2</span></a>) if you need to break across lines, but ensure each line starts with <code>#|</code>.</p></li>
 <li><p><code>fig-alt</code>: Alternative text for the resulting figure. There is no <code>tbl</code> equivalent, because tables are text-based and generally accessible to screen readers.</p></li>
 </ul>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Multi-line <code>fig-cap</code>/<code>tbl-cap</code> with YAML long strings is currently not true for the <code>jupyter</code> engine. Check on state of <a href="https://github.com/quarto-dev/quarto-cli/issues/11290" class="uri">https://github.com/quarto-dev/quarto-cli/issues/11290</a>.</p>
+</div>
+</div>
 <p>For example, <a href="#fig-figures" class="quarto-xref">Figure&nbsp;<span>11.4</span></a> uses the same code as <a href="#fig-figure-quick" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> but adds an identifier, caption, and alternative text with code cell options.</p>
 <div id="fig-figures" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -972,6 +985,20 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To set the shape of a figure rather than its exact height, use <code>fig-asp</code>, the ratio of height to width. For example, <code>fig-asp: 0.618</code> with <code>fig-width: 6</code> gives a figure about 3.7 inches tall. If you set both <code>fig-asp</code> and <code>fig-height</code>, <code>fig-asp</code> wins.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot comparing the same plot at the default size and with custom <code>fig-width</code>/<code>fig-height</code> (e.g., the 4 × 6 example above) or <code>fig-asp</code>, in <code>html</code> output. Make the point that because the figure scales to the body width, a smaller <code>fig-width</code> makes text and points look larger, and <code>fig-height</code> changes the shape.</p>
+</div>
+</div>
 </section>
 <section id="jupyter" class="level4" data-number="11.2.2.2">
 <h4 data-number="11.2.2.2" class="anchored" data-anchor-id="jupyter"><span class="header-section-number">11.2.2.2</span> <code>jupyter</code></h4>
@@ -1016,10 +1043,10 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="figure-format-and-resolution" class="level3" data-number="11.2.3">
-<h3 data-number="11.2.3" class="anchored" data-anchor-id="figure-format-and-resolution"><span class="header-section-number">11.2.3</span> Figure format and resolution</h3>
-<p>The default image format saved by the engines differs by target format. For example, for <code>format: html</code>, images will be PNG (<code>.png</code>) by default; for <code>format: typst</code>, images will be SVG (<code>.svg</code>) by default.</p>
-<p>You can override these defaults using the <code>fig-format</code> document option. For example, the following sets the default figure format to <code>svg</code> for <code>html</code> output:</p>
+<section id="sec-figure-format" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="sec-figure-format"><span class="header-section-number">11.2.3</span> Figure format and resolution</h3>
+<p>The default image format saved by the engines depends on the output format. The format chapters give each default and explain when you might choose a different one: see <a href="html.html#sec-html-figure-formats" class="quarto-xref"><span>Section 12.12.1</span></a> for <code>html</code> and <a href="typst.html#sec-typst-figure-format" class="quarto-xref"><span>Section 13.8.1</span></a> for <code>typst</code>.</p>
+<p>You can override the default using the <code>fig-format</code> document option. For example, the following sets the default figure format to <code>svg</code> for <code>html</code> output:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>document.qmd</strong></pre>
@@ -1044,6 +1071,19 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Like <code>fig-format</code>, you can set <code>fig-dpi</code> for all formats, or for all documents in a project with <code>_quarto.yml</code>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot of a zoomed-in crop of the same figure at a low <code>fig-dpi</code> and at 300, or as PNG next to SVG, to show the difference in sharpness.</p>
+</div>
+</div>
 </section>
 <section id="sec-multiple-figures" class="level3" data-number="11.2.4">
 <h3 data-number="11.2.4" class="anchored" data-anchor-id="sec-multiple-figures"><span class="header-section-number">11.2.4</span> Multiple figures</h3>
@@ -1140,9 +1180,23 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 <p>Choose:</p>
 <ul>
 <li><p><strong>Markdown</strong>: for simple tables that don’t require any row-, cell-, or column-specific formatting.</p></li>
-<li><p><strong>HTML</strong>: for more complex tables that require row-, cell-, or column-specific styling. While HTML allows for more control over the appearance of the table, not all customization will propagate through to all target formats. The best support for HTML styling is in HTML-based formats (<code>html</code>, <code>dashboard</code>, and <code>revealjs</code>), and <code>typst</code>.</p></li>
+<li><p><strong>HTML</strong>: for more complex tables, with a structure like merged cells or hierarchical headers, or that require row-, cell-, or column-specific styling. While HTML allows for more control over the appearance of the table, not all customization will propagate through to all target formats. The best support for HTML styling is in HTML-based formats (<code>html</code>, <code>dashboard</code>, and <code>revealjs</code>), and <code>typst</code>.</p></li>
 </ul>
-<p>Your package and function choices, along with your target format, determine which format is produced. Often the format is explicit in your code, e.g., by a call to <code>Markdown()</code> in Python. If it isn’t, and you aren’t sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (<a href="#sec-figtab-troubleshooting" class="quarto-xref"><span>Section 11.4</span></a>).</p>
+<p>Your package and function choices, along with your target format, determine which format is produced. Often the format is explicit in your code, e.g., by a call to <code>Markdown()</code> in Python. If it isn’t, and you aren’t sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (<a href="#sec-figtab-intermediate-md" class="quarto-xref"><span>Section 11.4.2</span></a>).</p>
+<p>How Quarto handles each kind of table depends on the output format; see <a href="html.html#sec-html-table-formats" class="quarto-xref"><span>Section 12.12.2</span></a> for <code>html</code> and <a href="typst.html#sec-typst-table-formats" class="quarto-xref"><span>Section 13.8.2</span></a> for <code>typst</code>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (<code>kable()</code>/<code>tabulate()</code>) and as an HTML table from gt/great_tables, in <code>html</code> output. The gt one could reuse <code>images/figure-table-basic-cell-options-table.png</code>.</p>
+</div>
+</div>
 <section id="markdown" class="level4" data-number="11.3.1.1">
 <h4 data-number="11.3.1.1" class="anchored" data-anchor-id="markdown"><span class="header-section-number">11.3.1.1</span> Markdown</h4>
 <p>Using the markdown pipe syntax mimics how you might write a table out by hand in Quarto (<a href="authoring.html#sec-markdown-tables" class="quarto-xref"><span>Section 9.7</span></a>). There are many ways to produce a Markdown table computationally, but we highlight the most general approach for each language here.</p>
@@ -1257,7 +1311,7 @@ Figure&nbsp;11.12: Intermediate markdown from the code cells in <a href="#fig-ta
 </section>
 <section id="sec-tables-other-formats" class="level4" data-number="11.3.1.3">
 <h4 data-number="11.3.1.3" class="anchored" data-anchor-id="sec-tables-other-formats"><span class="header-section-number">11.3.1.3</span> Other formats</h4>
-<p>The computational engine tells your code which format you’re rendering to, so a package can choose the right table type to produce. Some packages produce a table in the target format directly. For example, flextable (R) produces a native Word table when the target is <code>docx</code>. Other packages always produce HTML and rely on Quarto to convert it. For example, gt (R) and great_tables (Python) produce HTML tables when the target is <code>typst</code>, and Quarto converts them to Typst tables. Refer to the documentation for your chosen package to see which formats it supports.</p>
+<p>The computational engine tells your code which format you’re rendering to, so a package can choose the right table type to produce. Some packages produce a table in the target format directly. For example, flextable (R) produces a native Word table when the target is <code>docx</code>. Other packages always produce HTML and rely on Quarto to convert it. For example, gt (R) and great_tables (Python) produce HTML tables when the target is <code>typst</code>, and Quarto converts them to Typst tables (<a href="typst.html#sec-typst-table-formats" class="quarto-xref"><span>Section 13.8.2</span></a>). Refer to the documentation for your chosen package to see which formats it supports.</p>
 </section>
 </section>
 <section id="sec-multiple-tables" class="level3" data-number="11.3.2">
@@ -1358,8 +1412,8 @@ Figure&nbsp;11.14: Result of rendering the code cell with multiple tables in <a 
 <h3 data-number="11.4.1" class="anchored" data-anchor-id="execute-your-code-interactively"><span class="header-section-number">11.4.1</span> Execute your code interactively</h3>
 <p>Execute the code cell interactively in your computational environment. Be careful to ensure your local computational environment (interpreter and package versions) matches those used by Quarto. Check that the figure or table looks as you expect. If it doesn’t, you need to fix your code based on the documentation for the packages you are using.</p>
 </section>
-<section id="examine-intermediate-markdown" class="level3" data-number="11.4.2">
-<h3 data-number="11.4.2" class="anchored" data-anchor-id="examine-intermediate-markdown"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</h3>
+<section id="sec-figtab-intermediate-md" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="sec-figtab-intermediate-md"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</h3>
 <p>The execution engine translates the output of your code cell into markdown. A good way to see what it has done is to examine the intermediate markdown after the engine has finished. Set <code>keep-md: true</code> in your document header:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -1438,7 +1492,7 @@ Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[CVW] Write a Wrap up section once the chpater is reworked into a broader “Computational Outputs” chapter.</p>
+<p>[CVW] Write a Wrap up section once the chapter is reworked into a broader “Computational Outputs” chapter.</p>
 </div>
 </div>
 
