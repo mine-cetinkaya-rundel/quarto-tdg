@@ -53,18 +53,6 @@ If you render from a Terminal, make sure the virtual environment with your packa
 
 :::
 
-Quarto itself is also available as a Python package, [**quarto-cli**](https://pypi.org/project/quarto-cli/), so you can install it into the same environment as your other packages:
-
-```bash
-uv add quarto-cli      # in a uv project
-pip install quarto-cli # in any other virtual environment
-```
-
-This puts a `quarto` command inside the environment, alongside its Python.
-Run through that environment, for example with `uv run quarto render report.qmd`, Quarto uses the environment's Python without any further setup, and the Quarto version is recorded with the rest of your project's dependencies.
-If you also have Quarto installed system-wide, which one runs depends on your `PATH`, so check with `quarto --version` if you're unsure.
-Don't confuse **quarto-cli** with the **quarto** package, which lets you call Quarto from Python code (@sec-render-from-python) but doesn't install Quarto itself.
-
 ## Code cell results {#sec-code-cell-results-python}
 
 ### A single value
@@ -213,7 +201,7 @@ Instead, set it in your code; with plotnine, `theme(figure_size=(6, 4))` makes t
 You can set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-python), and plotnine uses those document-level dimensions for any plot that doesn't set its own size.
 
 How a plot looks also depends on the *figure format* Quarto asks matplotlib, which plotnine uses for drawing, to produce.
-The defaults work well, but if you want vector output or a different resolution, see @sec-graphics-devices-python.
+The defaults work well, but if you want vector output or a different resolution, see @sec-figure-formats-python.
 plotnine plots are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output-python).
 
 ## Parameters {#sec-parameters-python}
@@ -397,9 +385,9 @@ with pl.Config(tbl_rows=5):
     display(penguins)
 ```
 
-## Graphics devices {#sec-graphics-devices-python}
+## Figure formats {#sec-figure-formats-python}
 
-Python doesn't have graphics devices in the sense that knitr does.
+Unlike with R and knitr, there are no graphics devices with Jupyter (@sec-figure-formats-r).
 Instead, plotnine draws its plots with matplotlib, and Quarto tells matplotlib which file format to save figures in when the kernel starts.
 
 You control this with the `fig-format` option, which works across all Quarto engines:
@@ -423,7 +411,7 @@ The related `fig-dpi` option sets the resolution, in dots per inch, of PNG figur
 
 ::: callout-tip
 
-## Automatic format selection for PDF
+## Automatic figure format by output format
 
 Because each output format has its own default `fig-format`, you get PNG figures in HTML, PDF figures in PDF output, and SVG figures in Typst output without setting anything.
 That way, you don't need to set `fig-format` differently for each format.
@@ -609,6 +597,14 @@ Values passed this way are serialized to YAML before reaching your document, so 
 # Fails: a data frame is not a YAML value
 quarto.render("report.qmd", execute_params={"data": penguins})
 ```
+
+::: callout-note
+
+## quarto or quarto-cli?
+
+Don't confuse the **quarto** package with **quarto-cli**: **quarto** lets you call Quarto from Python code but doesn't install Quarto itself, while **quarto-cli** installs the Quarto CLI as a Python package (@sec-installation).
+
+:::
 
 ### Rendering Python scripts {#sec-render-scripts-python}
 

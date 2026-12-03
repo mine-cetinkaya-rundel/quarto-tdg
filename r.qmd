@@ -202,7 +202,7 @@ The `fig-` prefix on the label makes the plot a numbered figure you can cross-re
 You can also set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-r).
 
 How a plot looks also depends on the *graphics device* knitr uses to save it.
-The defaults work well, but if the text in your plots looks blurry or you want vector output, see @sec-graphics-devices-r.
+The defaults work well, but if the text in your plots looks blurry or you want vector output, see @sec-figure-formats-r.
 For plots readers can hover over and zoom into, pass a ggplot to `plotly::ggplotly()` (@sec-interactive-output-r).
 
 ## Parameters {#sec-parameters-r}
@@ -379,9 +379,10 @@ The `tibble` option prints the table as a plain text tibble, which is equivalent
 The `kable` option applies `knitr::kable()` and supports various output formats, including HTML, PDF, and Word.
 In HTML documents, the `paged` option enables interactive tables with pagination.
 
-## Graphics devices {#sec-graphics-devices-r}
+## Figure formats {#sec-figure-formats-r}
 
-When R generates a plot, knitr uses a *graphics device* to save it to a file, which is then included in the output.
+With knitr, a *graphics device* decides how plots are saved; with Jupyter, the closest equivalent is the figure format Quarto asks matplotlib to use (@sec-figure-formats-python).
+When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output.
 The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for typst.
 You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.
 
