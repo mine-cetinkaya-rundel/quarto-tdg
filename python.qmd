@@ -53,7 +53,9 @@ If you render from a Terminal, make sure the virtual environment with your packa
 
 :::
 
-TO DO: Installing Quarto CLI with pip, uv pip install is a thing?
+::: todo
+Installing Quarto CLI with pip, uv pip install is a thing?
+:::
 
 ## Code cell results {#sec-code-cell-results-python}
 
@@ -130,6 +132,7 @@ penguins
 
 Polars shows the shape of the data frame, the type of each column, and the first and last five rows as an HTML table.
 In formats that can't display HTML, such as PDF, you get a plain-text version of the same table instead.
+@sec-df-print-python shows how to change this display, for example to show more rows.
 
 <!-- No python counterpart. -->
 <!-- The R chapter shows `df-print: paged` here. `df-print` only applies to the knitr engine; see @sec-df-print-python for how to control data frame display with Jupyter. -->
@@ -140,7 +143,6 @@ The **great_tables** package turns a data frame into a table you can format and 
 ::: {.rendered}
 
 ```{python}
-#| message: false
 species_mass = (
     penguins.group_by("species").agg(pl.col("body_mass_g").mean()).sort("species")
 )
@@ -655,7 +657,22 @@ quarto preview analysis.py
 ```
 
 This lets you keep your analysis as a plain Python script that can also be run with `python analysis.py` or interactively, cell by cell, in your editor.
-Quarto can also render Jupyter notebooks (`.ipynb` files) directly, in the same way.
+Quarto can also render Jupyter notebooks (`.ipynb` files) directly, with one important difference: by default, it doesn't run the code in a notebook.
+Instead, it uses the outputs already saved in the notebook, so the rendered document shows whatever results were there when you last ran it.
+To have Quarto run the code when it renders, add the `--execute` flag:
+
+```bash
+quarto render analysis.ipynb --execute
+```
+
+You can also specify this behavior within the notebook’s YAML front matter to make this the default for that notebook.
+
+```{markdown filename="notebook.ipynb"}
+---
+execute:
+  enabled: true
+---
+```
 
 ## Environment {#sec-python-environment}
 
