@@ -330,6 +330,18 @@ knitr:
 `R.options` temporarily sets R options via `options()` before each code cell executes.
 The original values are restored afterward.
 
+You can also turn on caching for every cell in the document:
+
+```yaml
+---
+execute:
+  cache: true
+---
+```
+
+With knitr, caching works cell by cell: when you render again, only cells whose code or options have changed run again, and the rest reuse their stored results, kept in a folder next to your document (for example, `report_cache/` for `report.qmd`).
+Use the `dependson` cell option, listed below, when a cell should also rerun after a change in another cell it depends on.
+
 ### Cell-level execution options
 
 Individual code cells can override document-level settings.
