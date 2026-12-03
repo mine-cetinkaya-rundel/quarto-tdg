@@ -53,9 +53,17 @@ If you render from a Terminal, make sure the virtual environment with your packa
 
 :::
 
-::: todo
-Installing Quarto CLI with pip, uv pip install is a thing?
-:::
+Quarto itself is also available as a Python package, [**quarto-cli**](https://pypi.org/project/quarto-cli/), so you can install it into the same environment as your other packages:
+
+```bash
+uv add quarto-cli      # in a uv project
+pip install quarto-cli # in any other virtual environment
+```
+
+This puts a `quarto` command inside the environment, alongside its Python.
+Run through that environment, for example with `uv run quarto render report.qmd`, Quarto uses the environment's Python without any further setup, and the Quarto version is recorded with the rest of your project's dependencies.
+If you also have Quarto installed system-wide, which one runs depends on your `PATH`, so check with `quarto --version` if you're unsure.
+Don't confuse **quarto-cli** with the **quarto** package, which lets you call Quarto from Python code (@sec-render-from-python) but doesn't install Quarto itself.
 
 ## Code cell results {#sec-code-cell-results-python}
 
@@ -72,7 +80,7 @@ penguins["body_mass_g"].mean()
 
 :::
 
-If a code cell produces multiple values, Jupyter displays the value of the last expression, e.g.,:
+If a code cell produces multiple values, Jupyter displays the value of the last expression:
 
 ::: {.rendered}
 
@@ -362,7 +370,6 @@ The Jupyter engine supports a smaller set of cell-level options than knitr.
   - `fig-cap`: Caption
   - `fig-alt`: Alternative text
   - `fig-align`: Alignment: `left`, `center`, or `right`
-  - `out-width` and `out-height`: Output dimensions as percentage (80%), pixels (400px), or page metrics (0.5\linewidth)
 
 - Finally, `tags` attaches Jupyter cell tags, such as the `parameters` tag from @sec-parameters-python.
 
@@ -418,7 +425,7 @@ The related `fig-dpi` option sets the resolution, in dots per inch, of PNG figur
 
 ## Automatic format selection for PDF
 
-Because each output format has its own default `fig-format`, you get PNG figures in HTML and PDF figures in PDF output without setting anything.
+Because each output format has its own default `fig-format`, you get PNG figures in HTML, PDF figures in PDF output, and SVG figures in Typst output without setting anything.
 That way, you don't need to set `fig-format` differently for each format.
 
 :::
@@ -665,9 +672,9 @@ To have Quarto run the code when it renders, add the `--execute` flag:
 quarto render analysis.ipynb --execute
 ```
 
-You can also specify this behavior within the notebook’s YAML front matter to make this the default for that notebook.
+You can also specify this behavior within the notebook's YAML front matter, which goes in a Raw cell at the top of the notebook, to make this the default for that notebook:
 
-```{markdown filename="notebook.ipynb"}
+```{.markdown filename="notebook.ipynb"}
 ---
 execute:
   enabled: true
@@ -683,6 +690,8 @@ Quarto looks for a Python installation in the following order:
 1. The `QUARTO_PYTHON` environment variable, if set
 2. The `python` executable found on your system `PATH`, if it belongs to a conda environment
 3. The `python3` executable found on your system `PATH`
+
+On Windows, Quarto uses the `py` launcher in place of `python3` in the last step, and it tries `py` before conda if the `PY_PYTHON` environment variable is set.
 
 This is why activating a virtual environment, which puts that environment's Python first on your `PATH`, is usually all you need to do for Quarto to use it.
 
