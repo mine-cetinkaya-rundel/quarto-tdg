@@ -1,10 +1,10 @@
 # Quarto and Python {#sec-python}
 
-When you include Python code cells in your document, Quarto uses the Jupyter engine to execute them.
+When you include Python code cells in your document, Quarto uses the Jupyter computational engine to execute them.
 The basics of code cells, including syntax and common options like `echo` and `include`, are covered in @sec-code.
 This chapter covers the features specific to Python and Jupyter.
 
-@sec-code-cell-results-python walks through the most common kinds of results Python code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.
+@sec-code-cell-results-python walks through the most common kinds of results Python code cells produce (a single value, a data frame, and a plot) and the options you're most likely to use with each.
 
 You'll then see how parameters let one document produce many variations of a report (@sec-parameters-python).
 The rest of the chapter, starting with @sec-execution-options-python, covers the details of controlling Python code cells.
@@ -23,9 +23,9 @@ For example, Python code cells look like the following in a Quarto markdown (`.q
 
 :::
 
-In this chapter we omit the fences around code cells in most of the examples, except for those where we want to also display and introduce the code cell options.
+In this chapter, we omit the fences around code cells in most examples, except when we introduce code cell options.
 
-Additionally, the examples in this chapter use four Python packages: [**palmerpenguins**](https://github.com/mcnakhaee/palmerpenguins) for data, [**polars**](https://pola.rs/) for working with data frames, [**plotnine**](https://plotnine.org/) for plots, and [**great_tables**](https://posit-dev.github.io/great-tables/) for tables.
+The examples in this chapter use four Python packages: [**palmerpenguins**](https://github.com/mcnakhaee/palmerpenguins) for data, [**polars**](https://pola.rs/) for working with data frames, [**plotnine**](https://plotnine.org/) for plots, and [**great_tables**](https://posit-dev.github.io/great-tables/) for tables.
 Let's import them first:
 
 ```{python}
@@ -39,18 +39,19 @@ penguins = pl.from_pandas(load_penguins())
 
 `load_penguins()` returns a pandas data frame, so `pl.from_pandas()` converts it to a polars data frame.
 
-When you render, Quarto starts a fresh Jupyter kernel to run this code, not the Python session you might have open in your editor, so the packages need to be installed in the Python environment Quarto uses.
+When you render, Quarto runs this code in a fresh Jupyter kernel.
+The packages therefore need to be installed in the Python environment Quarto uses.
 
 ::: callout-tip
 
 ## Module not found when rendering?
 
-If Quarto reports `ModuleNotFoundError` even though the import works fine in your Python Console, Quarto is probably running a different Python installation or virtual environment.
+If Quarto reports `ModuleNotFoundError` even though the import works in your Python console, Quarto is probably running a different Python installation or virtual environment.
 See @sec-environment-python for how to diagnose and fix this.
 
-If you render from Positron or VS Code, check that the interpreter selected in your editor is the one with your packages installed.
-If you render from a Terminal, make sure the virtual environment with your packages is activated in that Terminal before you run `quarto render`.
-If you use uv, you can skip activating it: `uv run quarto render` runs Quarto with your project's environment.
+If you render from Positron, check that the interpreter selected in your editor is the one with your packages installed.
+If you render from a terminal, make sure the virtual environment with your packages is activated in that terminal before you run `quarto render`.
+If you use uv, `uv run quarto render` runs Quarto with your project's environment.
 To make every render in a project use the same environment, wherever you start it from, set `QUARTO_PYTHON` in an `_environment.local` file (@sec-quarto-finds-python).
 
 :::
@@ -59,7 +60,7 @@ To make every render in a project use the same environment, wherever you start i
 
 ### A single value
 
-Start with a code cell that computes a single number: the average body mass of the penguins in the **palmerpenguins** package.
+Let's start with a code cell that computes a single number: the average body mass of the penguins in the **palmerpenguins** package.
 Quarto shows the code followed by its result, as it would appear in a Jupyter notebook:
 
 ::: {.rendered}
@@ -82,7 +83,7 @@ penguins["body_mass_g"].median()
 :::
 
 Output like this is fine for showing your work, but if a number belongs in a sentence, you don't want to copy it out of the output by hand.
-Instead, save the result in a code cell and insert it into your text with inline code (@sec-inline-code):
+Instead, you can save the result in a code cell and insert it into your text with inline code (@sec-inline-code):
 
 ```{python}
 avg_mass = penguins["body_mass_g"].mean()
@@ -99,7 +100,7 @@ This renders as:
 Because the value is computed every time you render, the sentence stays correct when the data change.
 If the value itself contains markdown, such as bold text, see @sec-raw-markdown-output-python.
 
-Sometimes you want Python to write more than a single value into your text, for example a bulleted list with one item per species.
+Sometimes you want Python to write more than a single value into your text, such as a bulleted list with one item per species.
 Print the markdown with `print()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
 
 ::: {.rendered}
@@ -134,7 +135,7 @@ In formats that can't display HTML, such as PDF, you get a plain-text version of
 @sec-df-print-python shows how to change this display, for example to show more rows.
 
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
-The **great_tables** package turns a data frame into a table you can format and style, and that works in HTML, PDF, and Word output:
+The **great_tables** package turns a data frame into a table that you can format and style for HTML, PDF, and Word output:
 
 ::: {.rendered}
 
@@ -148,7 +149,8 @@ GT(species_mass).fmt_number(columns="body_mass_g", decimals=0)
 :::
 
 You can further improve this display by adding a `label` and `tbl-cap` to turn it into a numbered table with a caption that you can cross-reference (@sec-computational-table).
-great_tables also has functions for titles, column labels, colors, and much more: the code cell returns a table, and Quarto includes it in your document.
+The **great_tables** package also has functions for titles, column labels, colors, and much more.
+The code cell returns a table, and Quarto includes it in your document.
 
 If you want readers to be able to search and sort the data themselves, you can use an interactive table such as `itables.show(penguins)`.
 Interactive tables only work in HTML output; @sec-interactive-output-python covers them, along with what to do when you also render to PDF or Word.
@@ -168,7 +170,6 @@ A code cell that creates a plot includes it in your document as an image:
 
 :::
 
-If you know ggplot2, plotnine will look familiar: it uses the same grammar of graphics, with column names given as strings and the whole expression wrapped in parentheses so it can span multiple lines.
 
 Two things stand out.
 First, plotnine warns about the two penguins with missing measurements.
@@ -194,15 +195,15 @@ Code cell options take care of both:
 :::
 
 The `fig-` prefix on the label makes the plot a numbered figure you can cross-reference with `@fig-mass-flipper` (@sec-computational-figure).
-`fig-alt` adds alternative text and `warning: false` hides the warning.
+`fig-alt` adds alternative text, and `warning: false` hides the warning.
 
-Unlike with knitr, you can't set the size of a single plot with the `fig-width` and `fig-height` cell options.
+With the Jupyter engine, you can't set the size of a single plot with the `fig-width` and `fig-height` cell options.
 Instead, set it in your code; with plotnine, `theme(figure_size=(6, 4))` makes the plot 6 inches wide and 4 inches tall.
 You can set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-python), and plotnine uses those document-level dimensions for any plot that doesn't set its own size.
 
-How a plot looks also depends on the *figure format*, the kind of image file Quarto asks for when your plots are saved.
+How a plot looks also depends on the *figure format*: the kind of image file Quarto requests when saving your plots.
 The defaults work well, but if you want vector output or a different resolution, see @sec-figure-formats-python.
-plotnine plots are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output-python).
+Plots made with plotnine are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output-python).
 
 ## Parameters {#sec-parameters-python}
 
@@ -211,8 +212,7 @@ Suppose you want the same report for each species instead: the same table, plot,
 You could make three copies of the document and edit each one, but then every later change has to be made three times.
 Parameters let you write the document once and choose which variation to produce when you render it.
 
-With the Jupyter engine, you define parameters in a code cell, rather than in the YAML header.
-Assign each parameter a default value, and add the `parameters` tag so that Quarto knows which cell holds them:
+With the Jupyter engine, you define parameters in a code cell by assigning each parameter a default value, and adding the `parameters` tag to the code cell:
 
 ```{{python}}
 #| tags: [parameters]
@@ -241,7 +241,7 @@ if show_details:
     display(penguins.filter(pl.col("species") == species).describe())
 ```
 
-`display()` is available in every Jupyter kernel, and is needed here because a value inside an `if` block isn't the last expression in the cell, so Jupyter wouldn't otherwise show it.
+Here, you need `display()` to show the result because Jupyter doesn't automatically display the value of an expression inside an `if` block.
 
 You can override the default values from the command line using the `-P` flag:
 
@@ -249,8 +249,8 @@ You can override the default values from the command line using the `-P` flag:
 quarto render report.qmd -P species:Gentoo -P year:2009
 ```
 
-Quarto adds a new cell, tagged `injected-parameters`, right after your `parameters` cell, which assigns the new values.
-Since it runs after your defaults, its values win.
+Quarto adds a new cell, tagged `injected-parameters`, right after your `parameters` cell.
+The new cell assigns the supplied values, overriding your defaults.
 Overriding parameters requires the **papermill** package to be installed in the Python environment Quarto uses; if it isn't, Quarto stops with an error asking you to install it.
 
 To keep a set of parameter values together, you can put them in a YAML file:
@@ -274,14 +274,14 @@ You can also set parameters when rendering from Python with the `execute_params`
 ## Parameter values must be valid YAML
 
 However you set them, parameters reach your document through YAML serialization.
-Every value must therefore be something YAML can represent: strings, numbers, booleans, and lists or nested maps of those.
+Every value must therefore be something YAML can represent: a string, number, boolean, or a list or nested map of these types.
 You cannot pass Python objects as parameters---a data frame, a fitted model, or a function will not survive the trip.
 
 When a parameter needs to stand in for a complex object, pass a value that identifies it instead: a file path, a database query, or an ID that the document uses to load the object itself.
 
 :::
 
-You've now seen the most common things Python code cells produce: values you can weave into your text, data frames and tables, plots, and reports that vary with parameters.
+You've now seen how to work with the most common results of Python code cells---single values, data frames and tables, and plots---and how to create reports that vary with parameters.
 In each case, the defaults give you a working document, and a few options get you closer to what you want.
 The rest of this chapter collects the details behind those options, from execution options and figure formats to rendering and the Python environment Quarto runs in.
 
@@ -312,10 +312,11 @@ Common document-level execution options include the following, which take `true`
 - `include`: Whether to include any output at all
 
 Additionally, `fig-width` and `fig-height` can be set at the document level to define default figure dimensions in inches.
-With the Jupyter engine, these are only available at the document level, because Quarto passes them to the kernel when it starts, before any cell runs.
-It sets them as matplotlib's defaults, which libraries built on matplotlib, such as seaborn, follow, and it also stores them in the `QUARTO_FIG_WIDTH` and `QUARTO_FIG_HEIGHT` environment variables, which plotnine reads.
+With the Jupyter engine, these are only available at the document level because Quarto passes them to the kernel when it starts, before any cell runs.
+Quarto sets them as matplotlib's defaults, which also apply to libraries built on matplotlib, such as seaborn.
+It also stores them in the `QUARTO_FIG_WIDTH` and `QUARTO_FIG_HEIGHT` environment variables, which plotnine reads.
 
-Furthermore, the `jupyter` key in your document header chooses which Jupyter kernel runs your code:
+The `jupyter` option in your document header selects the Jupyter kernel that runs your code:
 
 ```yaml
 ---
@@ -351,7 +352,7 @@ The Jupyter engine supports a smaller set of cell-level options than knitr.
   - `code-line-numbers`: Add line numbers to code
 
 - Some control the output:
-  - `output`: Whether and how to show results (`true`, `false`, or `asis` to indicate that the output is raw markdown and should not have any of Quarto's standard enclosing markdown)
+  - `output`: Whether and how to show results (`true`, `false`, or `asis` for raw markdown without Quarto's standard output containers)
   - `warning`: Whether to include warnings
   - `error`: Whether to include errors (without halting)
 
@@ -370,7 +371,7 @@ Quarto's `df-print` option only applies to the knitr engine (@sec-df-print-r).
 With Jupyter, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.
 
 For polars, you control the display with `pl.Config`.
-For example, to show more rows and widen string columns throughout a document, set them in a code cell near the top:
+For example, to show more rows and widen string columns throughout a document, use these settings in a code cell near the top:
 
 ```{python}
 #| eval: false
@@ -388,9 +389,10 @@ with pl.Config(tbl_rows=5):
 
 ## Figure formats {#sec-figure-formats-python}
 
-Unlike with R and knitr, there are no graphics devices with Jupyter (@sec-figure-formats-r).
-Instead, Quarto tells the kernel which file format to save figures in when it starts.
-It sets the format for matplotlib, which libraries built on it, such as seaborn, follow, and it also stores the format in the `QUARTO_FIG_FORMAT` environment variable, which plotnine reads.
+Jupyter doesn't use graphics devices like those in R and knitr (@sec-figure-formats-r).
+Instead, when Quarto starts the kernel, it tells the kernel which file format to use when saving figures.
+Quarto sets the format for matplotlib, which also applies to libraries built on it, such as seaborn.
+It also stores the format in the `QUARTO_FIG_FORMAT` environment variable, which plotnine reads.
 
 You control this with the `fig-format` option, which works across all Quarto engines:
 
@@ -445,7 +447,7 @@ if format_name == "html":
 ```
 
 Because Quarto only sets `QUARTO_EXECUTE_INFO` while rendering, this code fails when you run it interactively.
-If you want the cell to also work in your editor, check for the variable first with `os.environ.get("QUARTO_EXECUTE_INFO")`, and fall back to a default format when it's missing.
+If you want the cell to work in your editor too, check for the variable first with `os.environ.get("QUARTO_EXECUTE_INFO")`, and fall back to a default format when it's missing.
 
 <!-- No python counterpart. -->
 <!-- The R chapter shows `knitr::pandoc_to()` here. -->
@@ -488,9 +490,10 @@ m.add(Marker(location=(40.73, -73.99), title="New York City"))
 m
 ```
 
-It is important to note that interactive output only works in HTML output formats.
+Interactive output only works in HTML output formats.
 A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports.
-Most interactive packages only provide an HTML version and a plain-text description, so when you render to PDF or Word you won't see an error, but you will get a line of text like `Map(center=[40.73, -73.99], ...)` or nothing at all, rather than a plot, table, or map.
+Most interactive packages only provide an HTML version and a plain-text description.
+When you render to PDF or Word, you won't see an error, but you will get a line of text like `Map(center=[40.73, -73.99], ...)` or nothing at all, rather than a plot, table, or map.
 
 To provide something better, use the format information from @sec-conditional-execution-python to include interactive output only in HTML, falling back to a static plot or table for other formats.
 For example, show an itables table in HTML and a great_tables table everywhere else, or a plotly plot in HTML and its plotnine equivalent everywhere else.
@@ -556,7 +559,8 @@ Mean body mass: 5076 grams.
 
 :::
 
-Separating each piece of output with a blank line is important: `print()` adds one newline, and the extra `\n` gives the second one, which tells Quarto to treat the heading and the paragraph as distinct markdown blocks rather than running them together.
+Separate each piece of output with a blank line so Quarto treats the heading and the paragraph as distinct markdown blocks.
+`print()` adds one newline, and the extra `\n` adds the second one needed for a blank line.
 
 Figures and tables can be part of the loop too.
 Instead of `print()`, use `display()` for each piece: wrap markdown in `Markdown()` from `IPython.display`, and pass plots and tables to `display()` directly:
@@ -585,7 +589,8 @@ Quarto treats it as markdown even without `output: asis`.
 By default, Quarto treats the result of inline code as plain text, so markdown inside the value shows up literally.
 If `x` is `"**Gentoo**"`, then `` `{{python}} x` `` shows the asterisks rather than bold text, while `` `{{python}} Markdown(x)` `` shows **Gentoo**.
 
-Often you don't need to: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold, and inline code also works inside math and link URLs as it is.
+Often you don't need `Markdown()`: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold.
+Inline code also works inside math and link URLs without `Markdown()`.
 `Markdown()` is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
 
 ```{python}
@@ -711,7 +716,7 @@ To have Quarto run the code when it renders, add the `--execute` flag:
 quarto render analysis.ipynb --execute
 ```
 
-You can also specify this behavior within the notebook's YAML front matter, which goes in a Raw cell at the top of the notebook, to make this the default for that notebook:
+To make this the default for a notebook, set the option in its document header:
 
 ```{.markdown filename="notebook.ipynb"}
 ---
@@ -771,12 +776,12 @@ Quarto 1.11.9
 ```
 
 If the Python path shown doesn't match what you expect, that's likely the source of any "module not found" or version mismatch issues.
-A common cause is a Terminal where the virtual environment isn't activated, or where a different one is.
+A common cause is a terminal where the intended virtual environment isn't activated or a different one is active.
 
 ### Diagnosing environment issues {#sec-diagnosing-env-python}
 
 When Quarto renders a document, it starts a fresh Jupyter kernel.
-This kernel might use a different Python installation or virtual environment than what you use interactively.
+This kernel might use a different Python installation or virtual environment from the one you use interactively.
 In particular, packages you've installed in one environment are not available in another, and environment variables like `PATH` may also differ.
 
 Add a code cell to your document that outputs your session information:
@@ -798,7 +803,7 @@ from importlib.metadata import version
 version("polars")
 ```
 
-Compare either output with your interactive Python session to identify discrepancies.
+Compare these results with those from your interactive Python session to identify discrepancies.
 If `sys.executable` differs, that explains missing packages; see @sec-quarto-finds-python for how to control which Python installation Quarto uses.
 
 You can watch Quarto perform the search described in @sec-quarto-finds-python by adding `--log-level debug` to `quarto check`:
@@ -807,7 +812,7 @@ You can watch Quarto perform the search described in @sec-quarto-finds-python by
 quarto check jupyter --log-level debug
 ```
 
-The output names each Python executable Quarto tries, in order, which one it found, and which kernel it prefers (the output below is trimmed):
+The output lists the Python executables Quarto tries in order, identifies the one it finds, and names the kernel it prefers (the output below is trimmed):
 
 ```bash
 Quarto version: 1.11.9
@@ -827,7 +832,7 @@ This is the quickest way to tell whether a stale `QUARTO_PYTHON` or an unexpecte
 
 ## Multiple languages {#sec-multiple-languages-python}
 
-While this chapter focuses on Python with the Jupyter engine, that's only one of the combinations of languages and engines Quarto supports.
+This chapter focuses on Python with the Jupyter engine, one of several combinations of languages and engines you can use with Quarto.
 Quarto runs each document through exactly one engine, and with the Jupyter engine, all of a document's code runs in a single kernel.
 A document with a Python kernel therefore runs only Python: if you add a cell in another language, such as `{bash}`, Quarto doesn't execute it and shows it as plain code instead.
 
@@ -838,35 +843,6 @@ When a project calls for more than one language, you have several options, depen
   Each language can then read the other's objects directly, as described in @sec-multiple-languages-r.
   Use this when one step of your analysis is easier in one language and the next step is easier in the other, for example fitting a model in Python and then plotting its predictions with ggplot2.
 
-- **Python and R, side by side.**
-  You can use the same knitr setup without passing anything between the languages, with each language doing its own work.
-  This is useful when you want to show the same task in both languages, as in teaching materials or documentation for a tool with both R and Python interfaces, like plotnine and ggplot2 or great_tables and gt.
-  Tabsets work well for this, letting readers pick their language:
-
-  ````markdown
-  ::: panel-tabset
-
-  ## R
-
-  ```{{r}}
-  library(palmerpenguins)
-  mean(penguins$body_mass_g, na.rm = TRUE)
-  ```
-
-  ## Python
-
-  ```{{python}}
-  import polars as pl
-  from palmerpenguins import load_penguins
-  penguins = pl.from_pandas(load_penguins())
-  penguins["body_mass_g"].mean()
-  ```
-
-  :::
-  ````
-
-  Each language loads its own copy of the data, so neither depends on the other.
-  Keep in mind that the Python cells still run through reticulate, not Jupyter, so the Jupyter-specific features in this chapter, like the `parameters` tag and the `jupyter` key, don't apply.
 
 - **Python and Observable JS.**
   `{ojs}` cells aren't run by an engine at all: Quarto passes them through to the HTML output, and they run in the reader's browser.
@@ -878,8 +854,8 @@ When a project calls for more than one language, you have several options, depen
 - **R with the Jupyter engine.**
   The Jupyter engine isn't limited to Python.
   If you install an R kernel, such as [IRkernel](https://irkernel.github.io/), and set `jupyter: ir` in your document header, your `{r}` cells run through Jupyter instead of knitr.
-  Use this if you prefer working in Jupyter notebooks and want the same tools and workflow, like the `parameters` tag, for R as for Python.
-  You lose knitr-specific features, like `df-print` and graphics devices.
+  Use this if you prefer working in Jupyter notebooks and want the same tools and workflow for R as for Python.
+  However note that you lose knitr-specific features, like `df-print` and graphics devices.
 
 - **Different languages in different documents.**
   Within a project, each document chooses its own engine, so one file can use knitr and R while another uses Jupyter and Python.
