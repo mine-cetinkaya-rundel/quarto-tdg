@@ -729,13 +729,21 @@ Figure&nbsp;4.5: A value computed in a code cell and referenced with inline code
 <p>When you render a Quarto document containing code cells, Quarto executes the code and incorporates the results into your output.</p>
 <p>There are a few key things to know about how this process works:</p>
 <ul>
-<li><p><strong>Quarto chooses an engine</strong>: Unless you’ve specified otherwise, Quarto selects an execution engine based on the language of the code cells in your documents. Documents with R code cells use the <code>knitr</code> engine; documents with Python code cells use the <code>jupyter</code> engine.</p></li>
+<li><strong>Quarto chooses an engine</strong>: Unless you’ve specified otherwise, Quarto selects an execution engine based on the language of the code cells in your documents. Documents with R code cells use the <code>knitr</code> engine; documents with Python code cells use the <code>jupyter</code> engine.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+</ul>
+<ul>
 <li><p><strong>The engine executes code in a clean session</strong>: Each time you render, Quarto starts a fresh R or Python session. This means your document needs to explicitly load any required packages or data.</p></li>
 <li><p><strong>Code cells are executed one at a time, top to bottom</strong>: The engine runs each code cell in order, from the first cell in your document to the last. This means a code cell can use objects created by earlier cells, but not by later ones.</p></li>
 </ul>
 <p>Learn more about this process and troubleshooting in <a href="troubleshooting.html" class="quarto-xref"><span>Chapter 18</span></a>.</p>
 
 
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>We use lower-case engine names, e.g.&nbsp;<code>knitr</code> vs.&nbsp;Knitr, because a computational engine is more than the tool that does the execution. For example, although the Jupyter project <a href="https://github.com/jupyter/nbclient">NBClient</a> does the execution when the engine is <code>jupyter</code>, the <code>jupyter</code> engine also encompasses translating the <code>.qmd</code> to an <code>.ipynb</code> and back again after execution—tasks that are handled by Quarto itself.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->

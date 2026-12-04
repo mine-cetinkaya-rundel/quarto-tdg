@@ -389,7 +389,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
    
   <ul>
   <li><a href="#what-is-quarto" id="toc-what-is-quarto" class="nav-link active" data-scroll-target="#what-is-quarto"><span class="header-section-number">1.1</span> What is Quarto?</a></li>
-  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation"><span class="header-section-number">1.2</span> Installation</a></li>
+  <li><a href="#sec-installation" id="toc-sec-installation" class="nav-link" data-scroll-target="#sec-installation"><span class="header-section-number">1.2</span> Installation</a></li>
   <li><a href="#sec-document-structure" id="toc-sec-document-structure" class="nav-link" data-scroll-target="#sec-document-structure"><span class="header-section-number">1.3</span> Document structure</a></li>
   <li><a href="#tools-for-authoring" id="toc-tools-for-authoring" class="nav-link" data-scroll-target="#tools-for-authoring"><span class="header-section-number">1.4</span> Tools for authoring</a></li>
   </ul>
@@ -430,11 +430,27 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>The best place to learn about Quarto and explore its capabilities, aside from this book, is <a href="https://quarto.org/">quarto.org</a>.</p>
 <p>Quarto is available under the <a href="https://quarto.org/license.html">MIT license</a>.</p>
 </section>
-<section id="installation" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="installation"><span class="header-section-number">1.2</span> Installation</h2>
+<section id="sec-installation" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-installation"><span class="header-section-number">1.2</span> Installation</h2>
 <p>Usually when we say “Quarto” we mean the Quarto Command Line Interface (CLI). This is the tool that allows you to render Quarto documents into other formats. Specifically, it gives you the command <code>quarto render</code>.</p>
 <p>Some IDEs, like RStudio and Positron, come with the Quarto CLI bundled with them. Beyond ensuring you have a recent version of these IDEs, you don’t need to install anything else.</p>
 <p>If your IDE doesn’t bundle Quarto, or you’d like to install a version more recent than that in your IDE, you can download the latest release version of the Quarto CLI at <a href="https://quarto.org/docs/get-started/" class="quarto-docs"><span class="docs-lead">https://quarto.org/docs/get-started</span></a>.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Installing Quarto with pip or uv
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you work in Python, you can also install the Quarto CLI as a Python package, <a href="https://pypi.org/project/quarto-cli/"><strong>quarto-cli</strong></a>, into the same virtual environment as your other packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add quarto-cli      <span class="co"># in a uv project</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install quarto-cli <span class="co"># in any other virtual environment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This puts a <code>quarto</code> command inside the environment, alongside its Python. Run through that environment, for example with <code>uv run quarto render report.qmd</code>, Quarto uses the environment’s Python without any further setup, and the Quarto version is recorded with the rest of your project’s dependencies. If you also have Quarto installed system-wide, which one runs depends on your <code>PATH</code>, so check with <code>quarto --version</code> if you’re unsure.</p>
+</div>
+</div>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -454,20 +470,20 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>Quarto documents are plain text files with the extension <code>.qmd</code> and they consist of three main components:</p>
 <ol type="1">
 <li><p><strong>Document header:</strong> Configuration metadata enclosed by <code>---</code> markers, specifying the title, format, and various options for your document. The header is written in YAML syntax, so you may also see it called the YAML header or YAML front matter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Mochi the alarm clock</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Sam Okafor</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2026-03-01</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Mochi the alarm clock</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Sam Okafor</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2026-03-01</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Code cells:</strong> Executable blocks marked with three backticks <code>```</code> and the name of the language in curly braces <code>{r}</code> containing your computational code,e.g.,</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># R code here</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># R code here</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Python code here</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Python code here</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Markdown text:</strong> Narrative content with formatting, links, images, and other markdown elements.</p></li>
 </ol>
 <p>Quarto documents can also include other elements such as figures and tables (which may be the result of executable code cells, created with markdown text, or included from an image), citations, cross-references, and more. In later chapters we go into further detail about the various components of Quarto documents.</p>
