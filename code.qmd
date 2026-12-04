@@ -264,7 +264,10 @@ When you render a Quarto document containing code cells, Quarto executes the cod
 
 There are a few key things to know about how this process works:
 
-- **Quarto chooses an engine**: Unless you've specified otherwise, Quarto selects an execution engine based on the language of the code cells in your documents. Documents with R code cells use the `knitr` engine; documents with Python code cells use the `jupyter` engine.
+- **Quarto chooses an engine**: Unless you've specified otherwise, Quarto selects an execution engine based on the language of the code cells in your documents. Documents with R code cells use the `knitr` engine; documents with Python code cells use the `jupyter` engine.[^code-1]
+
+[^code-1]: We use lower-case engine names, e.g. `knitr` vs. Knitr, because a computational engine is more than the tool that does the execution.
+    For example, although the Jupyter project [NBClient](https://github.com/jupyter/nbclient) does the execution when the engine is `jupyter`, the `jupyter` engine also encompasses translating the `.qmd` to an `.ipynb` and back again after execution---tasks that are handled by Quarto itself.
 
 - **The engine executes code in a clean session**: Each time you render, Quarto starts a fresh R or Python session. This means your document needs to explicitly load any required packages or data.
 
