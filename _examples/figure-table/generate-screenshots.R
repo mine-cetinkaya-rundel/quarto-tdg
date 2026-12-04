@@ -32,7 +32,12 @@ screenshots <- tribble(
   "captions/location-top.qmd",    "captions-location-top",
   "captions/location-bottom.qmd", "captions-location-bottom",
   "captions/location-margin.qmd", "captions-location-margin",
+  "light-dark/r.qmd",             "light-dark",
 )
+
+# Also capture these in dark mode, as images/figure-table-{id}-dark.png.
+# The document needs both a light and a dark theme.
+dark_ids <- c("light-dark")
 
 # Override the default selector (`#id`) and add padding (CSS px, top/right/bottom/left)
 # fmt: skip
@@ -48,8 +53,19 @@ screenshots <- screenshots |>
     html = path_ext_set(document, "html"),
     filename = path(image_dir, paste0("figure-table-", id), ext = "png"),
     selector = coalesce(selector, paste0("#", id)),
-    expand = purrr::map(expand, \(e) e %||% 0)
+    expand = purrr::map(expand, \(e) e %||% 0),
+    color_scheme = "light"
   )
+
+screenshots <- bind_rows(
+  screenshots,
+  screenshots |>
+    filter(id %in% dark_ids) |>
+    mutate(
+      color_scheme = "dark",
+      filename = path(image_dir, paste0("figure-table-", id, "-dark"), ext = "png")
+    )
+)
 
 # quarto_render() rather than the quarto CLI, so the project's renv library is used
 for (doc in unique(screenshots$document)) {
@@ -66,6 +82,7 @@ for (i in seq_len(nrow(screenshots))) {
       filename,
       selector = selector,
       expand = expand[[1]],
+      color_scheme = color_scheme,
       width = 992,
       scale = 1
     )

@@ -30,6 +30,7 @@ We expect you'll turn to these chapters to solve particular tasks with your own 
 | Align or size the columns of a table | @sec-table-column-alignment, @sec-table-column-widths |
 | Control the size or aspect ratio of a computational figure | @sec-figure-size |
 | Control the format and styling of a computational table | @sec-figtab-tables |
+| Provide light and dark versions of a figure or table | @sec-figtab-light-dark |
 | Troubleshoot figure or table output from a package | @sec-figtab-troubleshooting |
 
 : Common figure and table tasks. {#tbl-figtab-tasks}
@@ -1318,6 +1319,125 @@ tbl-colwidths: [80, 10, 10]
 
 A `tbl-colwidths` attribute on a table, or a `tbl-colwidths` code cell option, overrides the document option.
 A list table `widths` attribute does not.
+
+## Light and dark figures and tables {#sec-figtab-light-dark}
+
+In `html` output, you can give your document both a light and a dark theme, and readers switch between them with a toggle:
+
+```{.yaml filename="report.qmd"}
+---
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+---
+```
+
+You'll learn more about light and dark themes, including light and dark brands, in @sec-websites-theme.
+
+Text and backgrounds change with the theme, but figures don't.
+A plot with a white background looks good in the light theme, but stands out in the dark theme.
+To fix this, provide a light and a dark version of the figure.
+Quarto puts both in the page and shows the one that matches the theme.
+
+For a markdown image, add the `.light-content` class to the light version and the `.dark-content` class to the dark version.
+To make the figure cross-referenceable, put both images in one fenced div (@sec-syntax-variations):
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-id}
+![](path/to/image-light.png){.light-content fig-alt="Alternative text"}
+
+![](path/to/image-dark.png){.dark-content fig-alt="Alternative text"}
+
+Caption
+:::
+````
+
+Give both versions the same alternative text, because a reader gets only one of them.
+
+For a code cell, use the `renderings` code cell option instead of the classes.
+List the renderings in the order your code produces them, and Quarto adds `.light-content` to the light one and `.dark-content` to the dark one:
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-id}
+```{LANGUAGE}
+#| renderings: [light, dark]
+#| fig-alt: "Alternative text"
+
+# Code to generate the light figure
+# Code to generate the dark figure
+```
+
+Caption
+:::
+````
+
+The order matters: with `renderings: [dark, light]`, the first figure your code makes is the dark version.
+The `fig-alt` option applies to both renderings.
+Use the fenced div syntax for the identifier and caption.
+If you set `label` and `fig-cap` in the code cell instead, Quarto ignores `renderings` and makes two separate figures.
+
+For example, this code cell makes the scatterplot from earlier in this chapter twice, the second time with white ink on a dark background to match the `darkly` theme:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-bill-scatter}
+```{{r}}
+#| renderings: [light, dark]
+#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."
+{{< include _examples/figure-table/_code-snippets/bill-scatter-light-dark.R >}}
+```
+
+Bill length and depth of penguins
+:::
+````
+
+## Python
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-bill-scatter}
+```{{python}}
+#| renderings: [light, dark]
+#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."
+{{< include _examples/figure-table/_code-snippets/bill-scatter-light-dark.py >}}
+```
+
+Bill length and depth of penguins
+:::
+````
+
+:::
+
+@fig-light-dark shows the result in each theme.
+
+::: {#fig-light-dark layout-ncol="2"}
+
+![Light theme](images/figure-table-light-dark.png){#fig-light-dark-light .border .p-3 fig-alt="A sentence that links to Figure 1, followed by a scatterplot of penguin bill depth versus bill length colored by species, with black axes and text on a white page."}
+
+![Dark theme](images/figure-table-light-dark-dark.png){#fig-light-dark-dark .border .p-3 fig-alt="The same sentence and scatterplot, with white axes and text on a dark gray page."}
+
+A figure with light and dark renderings: (a) the page in the light theme and (b) the page in the dark theme. Light and dark versions switch only in formats with a light and dark toggle, like `html`.
+
+:::
+
+You can do the same thing with tables.
+Markdown tables use the theme's colors, so they switch with the theme on their own.
+But an HTML table with its own colors, like a raw HTML table or one from gt or great_tables, can keep a white background in the dark theme.
+To switch it with the theme, make a light and a dark version of the table.
+Use `renderings` for a table from a code cell, or the `.light-content` and `.dark-content` classes on fenced divs around each version of any other table.
+As with figures, put both versions inside one `tbl-` fenced div to give them a single caption and cross-reference.
+
+Formats without a toggle show one version, the light one by default.
+In `typst` and `revealjs`, set `brand-mode: dark` to show the dark one instead (@sec-typst-fonts-colors).
+For a code cell with `renderings`, Quarto keeps only that version.
+For markdown images and tables, `revealjs` also shows only that version, but formats that aren't HTML, like `typst`, show both.
+To hide one of them in those formats, wrap it in a `::: {.content-visible when-format="html"}` fenced div (see [Conditional Content](https://quarto.org/docs/authoring/conditional.html) in the Quarto documentation).
+
+The `.light-content` and `.dark-content` classes work on any element, not only images.
 
 ## Wrapping Up
 

@@ -34,6 +34,10 @@ To capture a different element or to add padding, add a row to the `overrides` t
 `expand` is in CSS pixels, in the order top, right, bottom, left.
 For example, `column-screen` captures only the figure cell and 70 px of text above and below it.
 
+To also capture an example in dark mode, add its `id` to `dark_ids`.
+The dark image is `images/figure-table-{id}-dark.png`.
+The example document must set both a light and a dark theme.
+
 All screenshots use `width = 992` and `scale = 1`, to match the existing images.
 If you change these values, regenerate all of the images, so that the text size is the same in all of them.
 
