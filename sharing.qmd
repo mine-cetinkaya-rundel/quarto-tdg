@@ -9,7 +9,7 @@ In this chapter, you'll learn the basics of Quarto's built-in tools for publishi
 The quickest way to publish a single document is via the `quarto publish` command, providing the document filename as an argument:
 
 ``` {.bash filename="Terminal"}
-quarto publish document.qmd
+quarto publish mochi.qmd
 ```
 
 The command will prompt you to select a **Provider**:
@@ -47,13 +47,17 @@ Once done, Quarto will give you a URL to view your published content, as shown i
 
 ![After publishing, Quarto opens a browser to the content view on Posit Connect Cloud.](images/publishing-posit-connect-cloud.png){#fig-posit-connect-cloud fig-alt="Screenshot of the admin view of a published document on Posit Connect Cloud."}
 
+::: todo
+[CVW] Retake this screenshot and the next one after publishing `_examples/mochi/r/mochi.qmd`. The title shows as "Mochi the alarm clock". Then update `_publish.yml` below with the real `id` and `url`.
+:::
+
 For Posit Connect Cloud, the URL Quarto returns is for managing your content, not for sharing.
 To find your shareable URL, navigate to **Settings** > **URL**, as shown in @fig-posit-connect-cloud-settings.
 
 ![The Settings > URL page shows the Default URL for sharing your content.](images/publishing-posit-connect-cloud-settings.png){#fig-posit-connect-cloud-settings fig-alt="Screenshot of the Settings URL page on Posit Connect Cloud showing the Default URL."}
 
 Shareable URLs end in `.share.connect.posit.cloud`.
-By default, URLs use an auto-generated identifier, but you can customize them to something memorable like `my-document.share.connect.posit.cloud`.
+By default, URLs use an auto-generated identifier, but you can customize them to something memorable like `mochi.share.connect.posit.cloud`.
 Share the URL and anyone can view your rendered content.
 
 ### The publishing process {#sec-publishing-process}
@@ -75,7 +79,7 @@ If you'd rather share a single HTML file, see @sec-html-sharing-self-contained.
 When you use `quarto publish` details about what and where you publish are stored in a file called `_publish.yml`:
 
 ``` {.yaml filename="_publish.yml"}
-- source: document.qmd
+- source: mochi.qmd
   posit-connect-cloud:
     - id: 019cd4a5-d2da-c2cf-f7f9-dc78e0748f72
       url: 'https://connect.posit.cloud/cwickham/content/019cd4a5-d2da-c2cf-f7f9-dc78e0748f72'

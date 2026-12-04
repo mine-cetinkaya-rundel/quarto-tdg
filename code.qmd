@@ -25,7 +25,7 @@ You need only one of the following:
 
 - **R**: Install R and the `knitr` package. Check the `Checking R installation` section in the `quarto check` output.
 
-- **Python**: Install Python and the `jupyter` package. Check the `Checking Python 3 installation` section in the `quarto check`  output.
+- **Python**: Install Python and the `jupyter` package. Check the `Checking Python 3 installation` section in the `quarto check`  output. The Python version of the example in this chapter also uses `matplotlib` for its plot, so install it too (`pip install matplotlib`).
 
 ## Code cell syntax {#sec-code-syntax}
 
@@ -58,6 +58,40 @@ An empty code cell in R and Python.
 
 :::
 
+For example, @fig-code-cell-data shows the cell in `mochi.qmd` that stores how many minutes before the alarm Mochi started meowing, one value for each morning in February, in a variable called `early`.
+
+::: {#fig-code-cell-data}
+
+::: {.panel-tabset group="language"}
+
+## R
+
+````{.markdown filename="mochi.qmd"}
+```{{r}}
+early <- c(16, 22, 14, 28, 19, 21, 20,
+           29, 32, 23, 35, 27, 33, 38,
+           36, 41, 32, 44, 39, 40, 46,
+           49, 43, 52, 47, 54, 50, 57)
+```
+````
+
+## Python
+
+````{.markdown filename="mochi.qmd"}
+```{{python}}
+early = [16, 22, 14, 28, 19, 21, 20,
+         29, 32, 23, 35, 27, 33, 38,
+         36, 41, 32, 44, 39, 40, 46,
+         49, 43, 52, 47, 54, 50, 57]
+```
+````
+
+:::
+
+A code cell that stores Mochi's data.
+
+:::
+
 
 Inside a code cell, you can only include:
 
@@ -77,7 +111,8 @@ Inside a code cell, you can only include:
 
 Code cell options control how a code cell is executed and how its output appears in your document. 
 You set options using a special comment at the top of the code cell that starts with `#|`.
-For example, @fig-code-cell-option sets the `echo` option to `false`.
+For example, @fig-code-cell-option shows the cell in `mochi.qmd` that draws the plot of Mochi's early mornings.
+It sets the `echo` option to `false`, so the plot appears in the output but the code does not.
 
 ::: {#fig-code-cell-option}
 
@@ -85,19 +120,28 @@ For example, @fig-code-cell-option sets the `echo` option to `false`.
 
 ## R
  
-````{.markdown filename="document.qmd"}
+````{.markdown filename="mochi.qmd"}
 ```{{r}}
+#| label: fig-early
+#| fig-cap: "Minutes Mochi woke us before the alarm, by day."
 #| echo: false
-1 + 1
+plot(early, type = "b",
+     xlab = "Day in February",
+     ylab = "Minutes before alarm")
 ```
 ````
  
 ## Python
  
-````{.markdown filename="document.qmd"}
+````{.markdown filename="mochi.qmd"}
 ```{{python}}
+#| label: fig-early
+#| fig-cap: "Minutes Mochi woke us before the alarm, by day."
 #| echo: false
-1 + 1
+plt.plot(range(1, 29), early, marker="o")
+plt.xlabel("Day in February")
+plt.ylabel("Minutes before alarm")
+plt.show()
 ```
 ````
  
@@ -117,9 +161,12 @@ Some options control how your code is executed or appears in your output:
 
 These options can generally be set for all code cells by moving the option to the document header:
 
-```{.yaml filename="document.qmd"}
+```{.yaml filename="mochi.qmd"}
 ---
-title: "My Document"
+title: Mochi the alarm clock
+author: Sam Okafor
+date: 2026-03-01
+format: html
 echo: false
 ---
 ```
@@ -130,7 +177,13 @@ Other options might add information specific to the code cell:
 
 - `fig-cap`: Adds a caption to a figure produced by the code cell.
 
+The cell in @fig-code-cell-option uses both: `label: fig-early` lets the text refer to the plot as `@fig-early`, and `fig-cap` gives the plot its caption.
+
 You'll learn how to know which options are available and where to put them in  @sec-yaml-reference.
+
+::: todo
+[CVW] This should probably either go into more detail here, or link to @sec-options, rather than all the way to @sec-yaml-reference.
+:::
 
 ## Inline code {#sec-inline-code}
 
@@ -144,21 +197,24 @@ The syntax uses single backticks with the language in curly braces, `{r}` or `{p
 
 ## R
 
-```{.markdown filename="document.qmd"}
-The mean temperature was `{{r}} mean(c(68, 72, 75, 71))` degrees.
+```{.markdown filename="mochi.qmd"}
+On the first day, Mochi woke us `{{r}} early[1]` minutes before the alarm.
 ```
 
 ## Python
 
-```{.markdown filename="document.qmd"}
-The mean temperature was `{{python}} sum([68, 72, 75, 71]) / 4` degrees.
+```{.markdown filename="mochi.qmd"}
+On the first day, Mochi woke us `{{python}} early[0]` minutes before the alarm.
 ```
 
 :::
 
-Inline code that computes a mean temperature within a sentence.
+Inline code that inserts Mochi's first morning into a sentence.
 
 :::
+
+Here `early` is the variable from the code cell in @fig-code-cell-data.
+R counts from 1 and Python from 0, so `early[1]` and `early[0]` are both the first morning.
 
 We recommend that you avoid complex function calls or operations that do significant work in inline code and instead compute values in a code cell and then reference them inline, as in @fig-inline-precomputed.
 
@@ -168,24 +224,22 @@ We recommend that you avoid complex function calls or operations that do signifi
 
 ## R
 
-````{.markdown filename="document.qmd"}
+````{.markdown filename="mochi.qmd"}
 ```{{r}}
-temps <- c(68, 72, 75, 71)
-avg_temp <- mean(temps)
+avg_early <- round(mean(early))
 ```
 
-The mean temperature was `{{r}} avg_temp` degrees.
+On average, Mochi woke us `{{r}} avg_early` minutes before the alarm.
 ````
 
 ## Python
 
-````{.markdown filename="document.qmd"}
+````{.markdown filename="mochi.qmd"}
 ```{{python}}
-temps = [68, 72, 75, 71]
-avg_temp = sum(temps) / len(temps)
+avg_early = round(mean(early))
 ```
 
-The mean temperature was `{{python}} avg_temp` degrees.
+On average, Mochi woke us `{{python}} avg_early` minutes before the alarm.
 ````
 
 :::
@@ -194,44 +248,8 @@ A value computed in a code cell and referenced with inline code.
 
 :::
 
-```{r}
-#| include: false
-temps <- c(68, 72, 75, 71)
-avg_temp <- mean(temps)
-```
-
-In either language, this renders as: The mean temperature was `r avg_temp` degrees.
-
-By default, inline code produces plain text.
-To generate markdown-formatted output, wrap the result in `I()` in R, or `Markdown()` from `IPython.display` in Python, as shown in @fig-inline-markdown.
-
-::: {#fig-inline-markdown}
-
-::: {.panel-tabset group="language"}
-
-## R
-
-```{.markdown filename="document.qmd"}
-The result is `{{r}} I("**significant**")`.
-```
-
-## Python
-
-````{.markdown filename="document.qmd"}
-```{{python}}
-from IPython.display import Markdown
-```
-
-The result is `{{python}} Markdown("**significant**")`.
-````
-
-:::
-
-Inline code that produces markdown output.
-
-:::
-
-This produces bold text in the rendered output.
+In either language, this renders as:
+On average, Mochi woke us 35 minutes before the alarm.
 
 ::: callout-note
 ## Inline code in YAML
