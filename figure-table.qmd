@@ -1424,27 +1424,12 @@ A figure with light and dark renderings: (a) the page in the light theme and (b)
 
 :::
 
-Tables work the same way.
-Markdown tables use the theme's colors, so they switch with the theme without any extra work.
-But a package that styles its own tables, like gt or great_tables, might give a table a white background that stands out in the dark theme.
-To switch between two versions of a table, use `renderings` in a code cell inside a `tbl-` fenced div:
-
-````{.markdown .code-overflow-wrap}
-::: {#tbl-id}
-```{LANGUAGE}
-#| renderings: [light, dark]
-
-# Code to generate the light table
-# Code to generate the dark table
-```
-
-Caption
-:::
-````
-
-For example, for the dark version of a gt table, set `table.background.color` and `table.font.color` in `tab_options()`.
-In great_tables, these options are `table_background_color` and `table_font_color`.
-For tables that aren't from code, wrap each version in a fenced div with the `.light-content` or `.dark-content` class, inside the `tbl-` fenced div.
+You can do the same thing with tables.
+Markdown tables use the theme's colors, so they switch with the theme on their own.
+But an HTML table with its own colors, like a raw HTML table or one from gt or great_tables, can keep a white background in the dark theme.
+To switch it with the theme, make a light and a dark version of the table.
+Use `renderings` for a table from a code cell, or the `.light-content` and `.dark-content` classes on fenced divs around each version of any other table.
+As with figures, put both versions inside one `tbl-` fenced div to give them a single caption and cross-reference.
 
 Formats without a toggle show one version, the light one by default.
 In `typst` and `revealjs`, set `brand-mode: dark` to show the dark one instead (@sec-typst-fonts-colors).
