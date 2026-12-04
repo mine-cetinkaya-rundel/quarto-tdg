@@ -365,7 +365,7 @@ For a complete list of Jupyter cell options, see the [Quarto reference](https://
 
 ## Data frame printing {#sec-df-print-python}
 
-Quarto's `df-print` option only applies to the knitr engine.
+Quarto's `df-print` option only applies to the knitr engine (@sec-df-print-r).
 With Jupyter, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.
 
 For polars, you control the display with `pl.Config`.
@@ -424,10 +424,10 @@ That way, you don't need to set `fig-format` differently for each format.
 ## Conditional execution {#sec-conditional-execution-python}
 
 Sometimes you need code to behave differently depending on the output format.
-There are no Python helper functions for this like knitr's `is_html_output()`, but Quarto exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering.[^python-1]
+There are no Python helper functions for this like knitr's `is_html_output()` (@sec-conditional-execution-r), but Quarto exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering. For more information, see Quarto documentation on [Execution Context Information
+](https://quarto.org/docs/advanced/quarto-execute-info.html).
 The variable holds the path to a JSON file, which you can read with the standard library:
 
-[^python-1]: For more information, see Quarto documentation on execution context information at <https://quarto.org/docs/advanced/quarto-execute-info.html>.
 
 ```{{python}}
 import json
