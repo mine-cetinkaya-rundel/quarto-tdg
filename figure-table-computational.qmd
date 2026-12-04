@@ -1,20 +1,20 @@
+---
+engine: markdown
+---
+
 # Computational figures and tables {#sec-figure-table-computational}
 
-```{r}
-#| eval: false
-#| label: screenshots
-#| include: false
+<!--
+This chapter runs no code (engine: markdown), so quoted cells can use
+single braces.
 
-# Regenerates the screenshots for this chapter and figure-table.qmd.
-# See _examples/figure-table/README.md.
+Regenerate the screenshots for this chapter and figure-table.qmd
+(see _examples/figure-table/README.md):
 source("_examples/figure-table/generate-screenshots.R")
-```
-```{r}
-#| eval: false
-#| label: code-setup
-#| include: false
-{{< include _examples/figure-table/_code-snippets/setup.R >}}
-```
+
+Setup for running the code snippets interactively:
+_examples/figure-table/_code-snippets/setup.R
+-->
 
 This chapter covers topics specific to figures and tables that are the output of executable code cells.
 Producing figures and tables with code has many advantages:
@@ -25,7 +25,7 @@ Producing figures and tables with code has many advantages:
 
 You'll start by reviewing the most common code cell options for figures and tables---those that add captions, identifiers, and alternative text.
 
-We've split the rest of the chapter into two sections: one for figures (covering size, format, resolution, and multiple figures) and one for tables (covering table formats and multiple tables).
+We've split the rest of the chapter into three sections: one for figures (covering size, format, resolution, and multiple figures), one for tables (covering table formats and multiple tables), and one for troubleshooting figures and tables that don't come out as you expect.
 
 Much of the control of computational figures and tables comes from code cell options.
 To help you navigate this, and other chapters, we list the most common code cell options in @tbl-figtab-ref.
@@ -66,15 +66,13 @@ These examples are designed to be almost identical between R and Python,
 so we've limited ourselves to a few packages (ggplot2 and gt in R, and plotnine and great_tables in Python).
 
 We've provided examples in both R and Python so you can reproduce them in your favorite language.
-The concepts you are learning are independent of language and package, 
-so while the executable code is different,
-the code cell options and markdown syntax are identical.
+The concepts you are learning are independent of language and package, so while the executable code is different, the code cell options and Markdown syntax are identical.
 
 The code to generate the example figures and tables is shown without any other context.
 If you want to recreate them, you'll need the setup code as shown in @fig-setup.
 We also show the rendered examples without the code; that is, we set `echo: false` in our document header:
 
-```{.yaml filename="document.qmd" .code-overflow-wrap}
+```{.yaml .code-overflow-wrap filename="document.qmd"}
 ---
 echo: false
 ---
@@ -86,13 +84,13 @@ echo: false
 
 ## R
 
-````{.r filename="setup.R" .code-overflow-wrap}
+````{.r .code-overflow-wrap filename="setup.R"}
 {{< include _examples/figure-table/_code-snippets/setup.R >}}
 ````
 
 ## Python
 
-```{.python filename="setup.py" .code-overflow-wrap}
+```{.python .code-overflow-wrap filename="setup.py"}
 {{< include _examples/figure-table/_code-snippets/setup.py >}}
 ```
 
@@ -119,7 +117,7 @@ For example, in @fig-figure-quick the code cell produces a figure.
 ````{.markdown .code-overflow-wrap}
 Some text before the code cell.
 
-```{{r}}
+```{r}
 {{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
 ```
 
@@ -131,7 +129,7 @@ Some text after the code cell.
 ````{.markdown .code-overflow-wrap}
 Some text before the code cell.
 
-```{{python}}
+```{python}
 {{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
 ```
 
@@ -148,7 +146,7 @@ When the document is rendered, the figure appears right where the code cell was 
 
 ![A rendered document with a figure produced by a code cell.](images/figure-table-quick-start-figure.png){#fig-quick-start-figure .border fig-alt="Screenshot of Quarto HTML document with a scatterplot shown below the line of text 'Some text before the code cell' and above the line of text 'Some text after the code cell'."}
 
-For non-computational figures and tables, you add context, like a caption or identifier, with markdown syntax.
+For non-computational figures and tables, you can add context, such as a caption or identifier, using Markdown syntax.
 For computational ones, you use code cell options.
 
 The most common options are:
@@ -157,9 +155,13 @@ The most common options are:
     If the label starts with `fig-` or `tbl-`, the figure or table will be numbered, and can be cross-referenced. 
 
 *  `fig-cap`/`tbl-cap`: The caption for the resulting figure or table. 
-    Use standard YAML syntax for long strings (@sec-yaml-long-strings) if you need to break across lines, but ensure each line starts with `#|`. (TODO: Currently not true for `jupyter` engine. Check on state of <https://github.com/quarto-dev/quarto-cli/issues/11290>)
+    Use standard YAML syntax for long strings (@sec-yaml-long-strings) if you need to break across lines, but ensure each line starts with `#|`.
 
 *  `fig-alt`: Alternative text for the resulting figure. There is no `tbl` equivalent, because tables are text-based and generally accessible to screen readers.
+
+::: todo
+[CVW] Multi-line `fig-cap`/`tbl-cap` with YAML long strings is currently not true for the `jupyter` engine. Check on state of <https://github.com/quarto-dev/quarto-cli/issues/11290>.
+:::
 
 For example, @fig-figures uses the same code as @fig-figure-quick but adds an identifier, caption, and alternative text with code cell options.
 
@@ -170,7 +172,7 @@ For example, @fig-figures uses the same code as @fig-figure-quick but adds an id
 ## R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| label: fig-scatter
 #| fig-cap: "Penguin bill length versus depth by species"
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
@@ -182,7 +184,7 @@ For example, @fig-figures uses the same code as @fig-figure-quick but adds an id
 ## Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| label: fig-scatter
 #| fig-cap: "Penguin bill length versus depth by species"
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
@@ -214,7 +216,7 @@ and start the label with `tbl-` to make it cross-referenceable.
 ## R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 
@@ -225,7 +227,7 @@ and start the label with `tbl-` to make it cross-referenceable.
 ## Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 
@@ -260,7 +262,7 @@ As a concrete example, @fig-fenced-div-code-figure gives the same labeled and ca
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-scatter}
-```{{r}}
+```{r}
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
 {{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
@@ -275,7 +277,7 @@ Penguin bill length versus depth by species
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-scatter}
-```{{python}}
+```{python}
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
 {{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
@@ -302,7 +304,7 @@ The equivalent fenced div syntax for @fig-figures.
 ````{.markdown .code-overflow-wrap}
 ::: {#tbl-species-count}
 
-```{{r}}
+```{r}
 {{< include _examples/figure-table/_code-snippets/species-count.R >}}
 ```
 
@@ -315,7 +317,7 @@ Number of penguins sampled from each species in the Palmer Archipelago
 ````{.markdown .code-overflow-wrap}
 ::: {#tbl-species-count}
 
-```{{python}}
+```{python}
 {{< include _examples/figure-table/_code-snippets/species-count.py >}}
 ```
 
@@ -355,7 +357,7 @@ and for `format: typst` it is 5.5 × 3.5 inches.
 You can override these defaults using `fig-width` and `fig-height` document options.
 For example, the following sets the default figure size to 4 × 6 inches for `html` output:
 
-```{.yaml filename="document.qmd" .code-overflow-wrap}
+```{.yaml .code-overflow-wrap filename="document.qmd"}
 ---
 format:
   html:    
@@ -370,7 +372,7 @@ You could also set `fig-width` and `fig-height` in `_quarto.yml` to apply to all
 ### Custom figure size {#sec-figure-size}
 
 The defaults set by the document options will apply to all code cells. 
-However, you often want to customize figure sizes, and aspect ratios, for individual plots.
+However, you often want to customize the size and aspect ratio of individual plots.
 How you do this depends on the engine. 
 
 #### `knitr`
@@ -378,7 +380,7 @@ How you do this depends on the engine.
 With the `knitr` engine, use the `fig-width` and `fig-height` code cell options, specified in inches, to customize figure size for individual plots:
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| fig-width: 4
 #| fig-height: 6
 
@@ -386,6 +388,13 @@ With the `knitr` engine, use the `fig-width` and `fig-height` code cell options,
 ```
 ````
 
+To set the shape of a figure rather than its exact height, use `fig-asp`, the ratio of height to width.
+For example, `fig-asp: 0.618` with `fig-width: 6` gives a figure about 3.7 inches tall.
+If you set both `fig-asp` and `fig-height`, `fig-asp` wins.
+
+::: todo
+[MCR] Add a screenshot comparing the same plot at the default size and with custom `fig-width`/`fig-height` (e.g., the 4 × 6 example above) or `fig-asp`, in `html` output. Make the point that because the figure scales to the body width, a smaller `fig-width` makes text and points look larger, and `fig-height` changes the shape.
+:::
 
 #### `jupyter` 
 
@@ -398,7 +407,7 @@ For plotting packages that use matplotlib and respect its defaults, you can set 
 For example, the following code creates a scatterplot of seaborn's own `penguins` data using [seaborn](https://seaborn.pydata.org): 
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 import seaborn as sns
 penguins = sns.load_dataset("penguins")
 sns.scatterplot(
@@ -412,7 +421,7 @@ With no further adjustment, the size of the figure will reflect the default `fig
 To change the size of the figure you change the matplotlib default plot size using `rcParams`:
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 import matplotlib as mpl
 mpl.rcParams['figure.figsize'] = (8, 4)
 
@@ -427,7 +436,7 @@ This mimics the way the `jupyter` engine sets the default plot sizes and will ap
 Alternatively, to apply a new default for a single plot, use `rc_context`:
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 import matplotlib as mpl
 with mpl.rc_context({'figure.figsize': (8, 4)}):
     sns.scatterplot(
@@ -440,7 +449,7 @@ For packages that don't use matplotlib, or don't respect its defaults, you'll ne
 For example, in plotnine you can resize a plot through the `figure_size` argument to the `theme()` function:
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 (
     ggplot(penguins, aes(x="bill_length_mm", y="bill_depth_mm"))
     + geom_point(aes(color="species"))
@@ -451,15 +460,15 @@ For example, in plotnine you can resize a plot through the `figure_size` argumen
 ```
 ````
 
-### Figure format and resolution
+### Figure format and resolution {#sec-figure-format}
 
-The default image format saved by the engines differs by target format.
-For example, for `format: html`, images will be PNG (`.png`) by default; for `format: typst`, images will be SVG (`.svg`) by default.
+The default image format saved by the engines depends on the output format.
+The format chapters give each default and explain when you might choose a different one: see @sec-html-figure-formats for `html` and @sec-typst-figure-format for `typst`.
 
-You can override these defaults using the `fig-format` document option.
+You can override the default using the `fig-format` document option.
 For example, the following sets the default figure format to `svg` for `html` output:
 
-````{.yaml filename="document.qmd" .code-overflow-wrap}
+````{.yaml .code-overflow-wrap filename="document.qmd"}
 ---
 format:
   html:
@@ -474,7 +483,7 @@ For raster image formats like `png` and `jpg`, you can also control the resoluti
 
 For example, the following sets the default figure resolution to 300 dots per inch (DPI) for `html` output:
 
-````{.yaml filename="document.qmd" .code-overflow-wrap}
+````{.yaml .code-overflow-wrap filename="document.qmd"}
 ---
 format:
   html:
@@ -483,6 +492,10 @@ format:
 ````
 
 Like `fig-format`, you can set `fig-dpi` for all formats, or for all documents in a project with `_quarto.yml`.
+
+::: todo
+[MCR] Add a screenshot of a zoomed-in crop of the same figure at a low `fig-dpi` and at 300, or as PNG next to SVG, to show the difference in sharpness.
+:::
 
 ### Multiple figures {#sec-multiple-figures}
 
@@ -497,7 +510,7 @@ To arrange the figures in the panel, see @sec-multiple-outputs.
 ## R
  
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| label: fig-scatter
 #| fig-cap: Physical dimensions of penguins
 #| fig-alt: 
@@ -516,7 +529,7 @@ To arrange the figures in the panel, see @sec-multiple-outputs.
 ## Python
  
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| label: fig-scatter
 #| fig-cap: Physical dimensions of penguins
 #| fig-alt: 
@@ -549,7 +562,7 @@ For example, the `layout-ncol` code cell option will arrange the figures in a sp
 Adding the code cell option `layout-ncol: 2` to @fig-multiple-figures would result in the figures laid out side by side rather than one above the other.
 
 Using `fig-subcap` is a quick way to make a multi-panel figure.
-But if you want to mix figures and tables, control where each item goes on the page, or caption and cross-reference items in your own way, we recommend one code cell for each output, with the fenced div syntax to label, caption, and arrange them.
+But if you want to mix figures and tables, control where each item appears on the page, or caption and cross-reference items your own way, we recommend one code cell per output, using fenced div syntax to label, caption, and arrange them.
 You can learn more about this approach in @sec-figtab-layout.
 
 
@@ -569,18 +582,24 @@ Choose:
 
 * **Markdown**: for simple tables that don't require any row-, cell-, or column-specific formatting.
 
-* **HTML**: for more complex tables that require row-, cell-, or column-specific styling.
+* **HTML**: for more complex tables, with a structure like merged cells or hierarchical headers, or that require row-, cell-, or column-specific styling.
     While HTML allows for more control over the appearance of the table, not all customization will propagate through to all target formats.
     The best support for HTML styling is in HTML-based formats (`html`, `dashboard`, and `revealjs`), and `typst`.
 
 Your package and function choices, along with your target format, determine which format is produced.
 Often the format is explicit in your code, e.g., by a call to `Markdown()` in Python.
-If it isn't, and you aren't sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (@sec-figtab-troubleshooting).
+If it isn't, and you aren't sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (@sec-figtab-intermediate-md).
+
+How Quarto handles each kind of table depends on the output format; see @sec-html-table-formats for `html` and @sec-typst-table-formats for `typst`.
+
+::: todo
+[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (`kable()`/`tabulate()`) and as an HTML table from gt/great_tables, in `html` output. The gt one could reuse `images/figure-table-basic-cell-options-table.png`.
+:::
 
 #### Markdown 
 
 Using the markdown pipe syntax mimics how you might write a table out by hand in Quarto (@sec-markdown-tables). 
-There are many ways to produce a markdown table computationally, but we highlight the most general approach for each language here.
+There are many ways to produce a Markdown table computationally, but we highlight the most general approach for each language here.
 
 ##### R
 
@@ -588,7 +607,7 @@ The `kable()` function from the [knitr](https://yihui.org/knitr/) package produc
 Pass your table object to `kable()` and it will return the markdown table:
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 {{< include _examples/figure-table/_code-snippets/species-count-markdown.R >}}
 ```
 ````
@@ -622,7 +641,7 @@ A general approach to create markdown tables is:
 For example, to apply this strategy to a summary table created by Polars:
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 {{< include _examples/figure-table/_code-snippets/species-count-markdown.py >}}
 ```
 ````
@@ -655,7 +674,7 @@ For example, @fig-intermediate-markdown-table shows a simplified excerpt from th
 
 ## R
  
-````{.markdown filename="document.html.md" .code-overflow-wrap}
+````{.markdown .code-overflow-wrap filename="document.html.md"}
 ::: {.cell-output-display}
 
 ```{=html}
@@ -673,7 +692,7 @@ For example, @fig-intermediate-markdown-table shows a simplified excerpt from th
  
 ## Python
  
-````{.markdown filename="document.html.md" .code-overflow-wrap}
+````{.markdown .code-overflow-wrap filename="document.html.md"}
 ::: {.cell-output .cell-output-display execution_count=8}
 ```{=html}
 <div id="jnzyjbmsji" ...>
@@ -697,15 +716,15 @@ Inside the `::: {.cell-output-display}` div, you'll notice the raw HTML block sy
 In other words, the code cell has produced an HTML table.
 
 When producing HTML tables, you'll often find the package you are using provides its own styling (i.e., inside `<style>` tags), and ways to customize styling via its own functions.
-Read the documentation for your chosen package to see how to customize the appearance of your tables.
+Read the documentation for your chosen package to learn how to customize the appearance of your tables.
 
 #### Other formats {#sec-tables-other-formats}
 
-The computational engine tells your code which format you're rendering to, so a package can choose what kind of table to produce.
+The computational engine tells your code which format you're rendering to, so a package can choose the right table type to produce.
 Some packages produce a table in the target format directly.
 For example, flextable (R) produces a native Word table when the target is `docx`.
 Other packages always produce HTML and rely on Quarto to convert it.
-For example, gt (R) and great_tables (Python) produce HTML tables when the target is `typst`, and Quarto converts them to Typst tables.
+For example, gt (R) and great_tables (Python) produce HTML tables when the target is `typst`, and Quarto converts them to Typst tables (@sec-typst-table-formats).
 Refer to the documentation for your chosen package to see which formats it supports.
 
 ### Multiple tables {#sec-multiple-tables}
@@ -724,7 +743,7 @@ To arrange the tables in the panel, see @sec-multiple-outputs.
 ## R
  
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 #| tbl-subcap: 
@@ -740,7 +759,7 @@ To arrange the tables in the panel, see @sec-multiple-outputs.
 ## Python
  
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 #| tbl-subcap: 
@@ -788,17 +807,17 @@ The following sections provide some tips for doing this.
 ### Execute your code interactively
 
 Execute the code cell interactively in your computational environment.
-Be careful to ensure your local computational environment (interpreter versions and package versions) matches those used by Quarto.
+Be careful to ensure your local computational environment (interpreter and package versions) matches those used by Quarto.
 Check that the figure or table looks as you expect.
 If it doesn't, you need to fix your code based on the documentation for the packages you are using.
 
-### Examine intermediate markdown
+### Examine intermediate markdown {#sec-figtab-intermediate-md}
 
 The execution engine translates the output of your code cell into markdown.
 A good way to see what it has done is to examine the intermediate markdown after the engine has finished.
 Set `keep-md: true` in your document header:
 
-```{.yaml filename="document.qmd" .code-overflow-wrap}
+```{.yaml .code-overflow-wrap filename="document.qmd"}
 ---
 title: My Document
 keep-md: true
@@ -859,7 +878,7 @@ For example, if your code saves an image to a path defined in `image_path`, @fig
 ## R
  
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| echo: false
 #| output: asis
 
@@ -870,7 +889,7 @@ cat(paste0("![Caption](", image_path, "){#fig-plot1 fig-alt='Alt text'}\n"))
 ## Python
  
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| echo: false
 #| output: asis
 
@@ -889,6 +908,10 @@ If you see no problems with your intermediate markdown, you should be able to re
 Replace your executable code cells with markdown equivalents.
 For example, save your figure as an image file, and include it with standard markdown image syntax.
 
-You can use your intermediate markdown as a guide, but simplify as much as you can, while still reproducing your problem.
+You can use your intermediate markdown as a guide, but simplify as much as you can while still reproducing your problem.
 You have now eliminated the computational environment as a source of the problem, so it's possibly a Quarto problem.
 It's time to ask for help (@sec-ask-for-help).
+
+::: todo
+[CVW] Write a Wrap up section once the chapter is reworked into a broader "Computational Outputs" chapter.
+:::

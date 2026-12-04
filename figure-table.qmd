@@ -1,3 +1,7 @@
+---
+engine: markdown
+---
+
 # Figures and tables {#sec-figure-table}
 
 Figures and tables are how most scientific and technical documents communicate data and results. 
@@ -51,7 +55,7 @@ Markdown
 
 ::: {#fig-figure-syntax-comp}
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: fig-id
 #| fig-cap: "Caption"
 #| fig-alt: "Alternative text"
@@ -84,7 +88,7 @@ Markdown
 
 ::: {#fig-table-syntax-comp}
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: tbl-id
 #| tbl-cap: "Caption"
 
@@ -101,7 +105,7 @@ Syntax for a table with a numbered caption produced with (a) markdown and (b) an
 
 The key difference is that for computational figures and tables you use code cell options to specify captions, identifiers, and alternative text.
 When the computational engine executes a code cell that produces a table or figure, it uses the output, along with the code cell options, to construct the same markdown you would write by hand to render a figure or table.
-This means for figure or table tweaks that involve setting document options, or surrounding the figure or table in additional markdown, you can swap a markdown example with a computational one and vice versa.
+This means that for figure or table tweaks that involve setting document options or surrounding the figure or table in additional markdown, you can swap a markdown example with a computational one, and vice versa.
 For tweaks that involve changes to the markdown itself, like adding an attribute, you'll usually find a corresponding code cell option for a computational output.
 
 ### Fenced div syntax
@@ -128,7 +132,7 @@ Markdown
 :::{#fig-fenced-div-figure-comp}
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-id}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| fig-alt: "Alternative text"
 
 # Code to generate a single figure
@@ -141,41 +145,41 @@ Caption
 Executable code cell
 :::
 
-Fenced div syntax for a figure with a numbered caption and alternative text produced with (a) markdown and (b) an executable code cell.
+Fenced div syntax for a figure with a numbered caption and alternative text produced with (a) Markdown and (b) an executable code cell.
 
 :::
 
-The fenced div syntax abstracts away whether the figure or table is produced in markdown or computationally.
+The fenced div syntax abstracts away whether the figure or table is produced in Markdown or computationally.
 So, in the rest of this chapter and in @sec-figure-table-computational, we'll use the shorthand:
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-id}
-{ IMAGE }
+IMAGE
 
 Caption
 :::
 ````
 
-where `{ IMAGE }` could be a markdown image or a code cell generating a figure.
-Conveniently, even if you don't replace `{ IMAGE }`, this is valid Quarto markdown and will render like @fig-id.
+where `IMAGE` could be a markdown image or a code cell generating a figure.
+Conveniently, even if you don't replace `IMAGE`, this is valid Quarto markdown and will render like @fig-id.
 
 ::: {#fig-id}
-{ IMAGE }
+IMAGE
 
 Caption
 :::
 
-The same fenced div syntax applies to tables and we'll use a similar shorthand:
+The same fenced div syntax applies to tables, and we'll use a similar shorthand:
 
 ````{.markdown .code-overflow-wrap}
 ::: {#tbl-id}
-{ TABLE }
+TABLE
 
 Caption
 :::
 ````
 
-where `{ TABLE }` could be a code cell generating a table, or a table written directly in markdown as a pipe table, list table, or HTML table in a raw HTML block.
+where `TABLE` could be a code cell generating a table, or a table written directly in Markdown as a pipe table, list table, or HTML table in a raw HTML block.
 
 ## Cross-references {#sec-figtab-crossref}
 
@@ -201,7 +205,7 @@ Depending on how you create your figure or table, there are three ways to add an
 * **Fenced div syntax**: as an ID attribute, starting with `#`, in the fenced div syntax
 
 We illustrate each of these for figures in @fig-id-figure and for tables in @fig-id-table.
-The caption, and alternative text for figures, are optional, but you'll generally include them, so our examples do too.
+Figure captions and alternative text are optional, but you'll generally include them, so our examples do too.
 
 
 ::: {#fig-id-figure}
@@ -216,7 +220,7 @@ Markdown figure
 
 ::: {#fig-id-figure-comp}
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: fig-id
 #| fig-cap: "Caption"
 #| fig-alt: "Alt text"
@@ -242,7 +246,7 @@ Fenced div markdown figure
 :::{#fig-id-fenced-div-comp}
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-id}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| fig-alt: "Alt text"
 # Code to generate a single figure
 ```
@@ -253,7 +257,7 @@ Caption
 Fenced div computational figure
 :::
 
-Ways to add the identifier `fig-id` to a figure using (a) markdown, (b) computational code cell, (c) fenced div with markdown, and (d) fenced div with computational code cell.
+Ways to add the identifier `fig-id` to a figure using (a) Markdown, (b) a computational code cell, (c) a fenced div with Markdown, and (d) a fenced div with a computational code cell.
 :::
 
 ::: {#fig-id-table}
@@ -271,7 +275,7 @@ Markdown table
 
 ::: {#fig-id-table-comp}
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: tbl-id
 #| tbl-cap: "Caption"
 # Code to generate a single table
@@ -296,7 +300,7 @@ Fenced div markdown table
 ::: {#fig-id-table-fenced-comp}
 ````{.markdown .code-overflow-wrap}
 ::: {#tbl-id}
-```{{LANGUAGE}}
+```{LANGUAGE}
 # Code to generate a single table
 ```
 Caption
@@ -305,7 +309,7 @@ Caption
 Fenced div computational table
 :::  
 
-Ways to add the identifier `tbl-id` to a table using (a) markdown, (b) a computational code cell, (c) a fenced div with markdown, and (d) a fenced div with a computational code cell.
+Ways to add the identifier `tbl-id` to a table using (a) Markdown, (b) a computational code cell, (c) a fenced div with Markdown, and (d) a fenced div with a computational code cell.
 
 :::
 
@@ -327,8 +331,12 @@ For example, using `fig-` gets you a "Figure X" regardless of the content.
 
 To refer to a figure or table, use `@` followed by the identifier (@fig-crossref-inline-syntax).
 When rendered, the cross-references are replaced with the figure or table counter and become links (@fig-crossref-inline-rendered).
-In HTML formats, hovering on the links also shows a preview of the figure or table.
+In HTML formats, hovering over the links also shows a preview of the figure or table.
 For variations on this syntax, like customizing the prefix or showing only the number, see @tbl-crossref-examples.
+
+::: todo
+[MCR] Add a screenshot of the hover preview for a cross-reference in `html` output, e.g., the popup over a "Figure 1" link. Consider whether it belongs here or in `@sec-html-reference-popups`, with a link from the other.
+:::
 
 ::: {#fig-crossref-inline layout-ncol="2"}
 
@@ -361,7 +369,7 @@ For documents in a website project, an alternative approach is to link to the fi
 ### Sub-references {#sec-sub-references}
 
 Sub-references let you refer to one part of a multi-part figure or table, for example "Figure 1 (a)".
-To make sub-references, nest your cross-referenceable elements inside a parent fenced div that has a caption and an identifier.
+To create sub-references, nest your cross-referenceable elements inside a parent fenced div with a caption and an identifier.
 The children's identifiers must use the same prefix as the parent's.
 
 For example, here the parent div has the identifier `fig-animals` and contains two markdown images, each with its own `fig-` identifier:
@@ -449,11 +457,11 @@ The fenced div syntax only gives you a caption when the div's identifier starts 
 
 A long caption is hard to edit as a code cell option, because it must be a valid YAML string on one line.
 In a fenced div, the caption is a markdown paragraph, so you can break lines where it makes sense and use markdown formatting.
-In this example, `{ IMAGE }` is a markdown image or a code cell that makes a figure (@sec-syntax-variations):
+In this example, `IMAGE` is a markdown image or a code cell that makes a figure (@sec-syntax-variations):
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-scatter}
-{ IMAGE }
+IMAGE
 
 Scatter plot of bill length (mm) against bill depth (mm) for three penguin species.
 The species form separate clusters:
@@ -472,6 +480,10 @@ A caption must be one paragraph.
 If you leave a blank line in the caption, Quarto uses only the last paragraph as the caption, and puts the earlier paragraphs in the body of the figure or table.
 :::
 
+::: todo
+[MCR] Add a screenshot showing what goes wrong with a multi-paragraph caption: the earlier paragraphs rendered in the body of the figure, and only the last paragraph as the caption.
+:::
+
 ### Dynamic captions {#sec-dynamic-captions}
 
 A dynamic caption includes a computed value.
@@ -486,9 +498,9 @@ For example, the caption in @fig-dynamic-captions includes the number of penguin
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-scatter}
-{ IMAGE }
+IMAGE
 
-Bill length versus depth for `{{r}} nrow(penguins)` penguins.
+Bill length versus depth for `{r} nrow(penguins)` penguins.
 :::
 ````
 
@@ -496,9 +508,9 @@ Bill length versus depth for `{{r}} nrow(penguins)` penguins.
 
 ````{.markdown .code-overflow-wrap}
 ::: {#fig-scatter}
-{ IMAGE }
+IMAGE
 
-Bill length versus depth for `{{python}} len(penguins)` penguins.
+Bill length versus depth for `{python} len(penguins)` penguins.
 :::
 ````
 
@@ -561,7 +573,7 @@ You can set these options at three levels:
     Use the code cell option for computational outputs:
 
     ````{.markdown .code-overflow-wrap}
-    ```{{LANGUAGE}}
+    ```{LANGUAGE}
     #| label: tbl-island-count
     #| tbl-cap: "Penguins sampled from the Palmer Archipelago"
     #| cap-location: bottom
@@ -586,7 +598,7 @@ You can set these options at three levels:
 
     ```{.markdown .code-overflow-wrap}
     ::: {#tbl-island-count cap-location="bottom"}
-    { TABLE }
+    TABLE
 
     Penguins sampled from the Palmer Archipelago
     :::
@@ -619,7 +631,7 @@ The default title and number in a table caption and in a cross-reference to the 
 
 ::: {#tbl-crossref-options}
 
-::: {.list-table header-rows=1 aligns=l,l,l}
+::: {.list-table header-rows=1 aligns="l,l,l"}
 
 * - Option
   - Controls
@@ -657,7 +669,7 @@ Options under `crossref` that change caption titles and numbering.
 
 :::
 
-You can choose from these available styles for `fig-labels`, `tbl-labels`, and `ref-labels`:
+You can choose from these available styles for `fig-labels`, `tbl-labels`, and `subref-labels`:
 
 * `arabic`: 1, 2, 3
 * `roman`: I, II, III
@@ -724,11 +736,11 @@ Put each element of the panel in its own fenced div, as shown in @fig-panel-imag
 ````{.markdown .code-overflow-wrap}
 :::: {layout-ncol="2"}
 ::: {}
-{ CONTENT 1 }
+CONTENT 1
 :::
 
 ::: {}
-{ CONTENT 2 }
+CONTENT 2
 :::
 ::::
 ````
@@ -746,7 +758,7 @@ Content side by side. Neither item is cross-referenceable.
 Increase `layout-ncol` to add additional columns.
 If you have more than `layout-ncol` elements, Quarto adds rows to accommodate them.
 
-The placeholders, `{ CONTENT 1 }` and `{ CONTENT 2 }`, could be anything, including any variation of a figure or table: a markdown image, a markdown table, or a code cell that produces a figure or table.
+The placeholders `CONTENT 1` and `CONTENT 2` can be anything, including a figure or table: a Markdown image, a Markdown table, or a code cell that produces a figure or table.
 
 Neither element in @fig-panel-images is cross-referenceable. 
 To make one or more cross-referenceable elements, add identifiers.
@@ -760,13 +772,13 @@ Do both to make one cross-referenceable figure with sub-figures (@fig-panel-subf
 ````{.markdown .code-overflow-wrap}
 :::: {layout-ncol="2"}
 ::: {#fig-1}
-{ CONTENT 1 }
+CONTENT 1
 
 Caption 1
 :::
 
 ::: {#tbl-1}
-{ CONTENT 2 }
+CONTENT 2
 
 Caption 2
 :::
@@ -787,11 +799,11 @@ Cross-referenceable figures or tables side by side. Each item has its own captio
 ::::: {#fig-main}
 :::: {layout-ncol="2"}
 ::: {}
-{ CONTENT 1 }
+CONTENT 1
 :::
 
 ::: {}
-{ CONTENT 2 }
+CONTENT 2
 :::
 ::::
 
@@ -813,13 +825,13 @@ One cross-referenceable figure that contains both items. You can refer to the wh
 ::::: {#fig-main}
 :::: {layout-ncol="2"}
 ::: {#fig-sub1}
-{ CONTENT 1 }
+CONTENT 1
 
 Sub-caption 1
 :::
 
 ::: {#fig-sub2}
-{ CONTENT 2 }
+CONTENT 2
 
 Sub-caption 2
 :::
@@ -848,7 +860,7 @@ If it does, use one fenced div for the cross-reference and a separate, nested fe
 If one code cell makes all the figures or tables, you can use `layout-ncol` as a code cell option instead of a fenced div:
 
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: fig-id
 #| fig-cap: "Main caption"
 #| fig-subcap:
@@ -869,7 +881,7 @@ When it is appropriate, the code cell option has concise syntax, but you'll need
 `layout-nrow` sets the number of rows, and Quarto adds columns as necessary.
 Each item gets the same width.
 
-For different widths, or a different number of items in each row, use the `layout` attribute.
+For different widths or a different number of items in each row, use the `layout` attribute.
 Its value is an array of rows.
 Each row is an array of numbers that give the relative width of each item.
 For example, `layout="[[1,1],[1]]"` puts two items of equal width in the first row and one item at full width in the second row (@fig-panel-custom-grid).
@@ -880,15 +892,15 @@ For example, `layout="[[1,1],[1]]"` puts two items of equal width in the first r
 ````{.markdown .code-overflow-wrap}
 :::: {layout="[[1,1],[1]]"}
 ::: {}
-{ CONTENT 1 }
+CONTENT 1
 :::
 
 ::: {}
-{ CONTENT 2 }
+CONTENT 2
 :::
 
 ::: {}
-{ CONTENT 3 }
+CONTENT 3
 :::
 ::::
 ````
@@ -917,11 +929,11 @@ Use `layout-valign` to set the vertical alignment of the items in each row: `top
 ````{.markdown .code-overflow-wrap}
 :::: {layout-ncol="2" layout-valign="bottom"}
 ::: {}
-{ CONTENT 1 }
+CONTENT 1
 :::
 
 ::: {}
-{ CONTENT 2 }
+CONTENT 2
 :::
 ::::
 ````
@@ -934,7 +946,7 @@ Content of different heights aligned with `layout-valign="bottom"`. The bottom e
 :::::::
 
 Use `layout-align` to set the horizontal alignment of each item in its cell: `left`, `center`, or `right`.
-You can also set `layout-valign` and `layout-valign` as code cell options.
+You can also set `layout-align` and `layout-valign` as code cell options.
 
 ## Position, size, and alignment {#sec-figtab-position}
 
@@ -951,7 +963,7 @@ For example, to give a wide figure the full width of the screen, use `.column-sc
 ````{.markdown .code-overflow-wrap}
 :::: {.column-screen}
 ::: {#fig-id}
-{ IMAGE }
+IMAGE
 
 Caption
 :::
@@ -966,7 +978,7 @@ For a code cell, use the `column` code cell option instead of a class.
 The value is the class name without the `column-` prefix:
 
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: fig-id
 #| fig-cap: "Caption"
 #| column: screen
@@ -987,6 +999,7 @@ tbl-column: margin
 ```
 
 In the header, `fig-column` and `tbl-column` apply to every cross-referenceable figure or table, from markdown or from a code cell.
+Figures and tables without an identifier stay in the body column.
 `column` in the header applies to both figures and tables, but not to other cell output.
 @fig-page-columns shows the result in `html` output.
 
@@ -1002,14 +1015,7 @@ A figure in different columns of the page: (a) the full width of the screen and 
 
 You can find all the possible column values in the Quarto documentation on [Article Layout](https://quarto.org/docs/authoring/article-layout.html#available-columns).
 
-::: callout-tip
-
-## Columns are responsive in `html` output
-
-In HTML output, the columns change with the screen size.
-For example, a small screen has only one column, so all content uses the full width of the screen, whatever its column class.
-
-:::
+In `html` output, columns collapse on narrower screens; see @sec-html-responsive-columns.
 
 ### Figure width {#sec-figure-width}
 
@@ -1020,6 +1026,10 @@ To set the width of a figure in the document, add a `width` attribute with a per
 ```
 
 This scales the display of the figure; the image itself is unchanged.
+
+::: todo
+[MCR] Add a screenshot of the same image at its natural width and with `width="50%"`.
+:::
 
 ::: callout-note
 
@@ -1036,7 +1046,7 @@ For a figure from a code cell with the `knitr` engine, use the `out-width` code 
 Its value uses the same units as the `width` attribute:
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| label: fig-id
 #| fig-cap: "Caption"
 #| out-width: 50%
@@ -1044,6 +1054,9 @@ Its value uses the same units as the `width` attribute:
 # Code to generate a single figure
 ```
 ````
+
+There's also an `out-height` code cell option for the display height.
+Set only one of `out-width` and `out-height` so the figure keeps its aspect ratio.
 
 The `jupyter` engine has no code cell option for the width of a figure in the document.
 
@@ -1097,7 +1110,7 @@ To align one figure, and override the document option, add a `fig-align` attribu
 Or, for a figure from a code cell, use the `fig-align` code cell option:
 
 ````{.markdown .code-overflow-wrap}
-```{{LANGUAGE}}
+```{LANGUAGE}
 #| label: fig-id
 #| fig-cap: "Caption"
 #| fig-align: right
@@ -1128,6 +1141,10 @@ This list table has the same alignment as the pipe table above:
 {{< include _examples/authoring/tables/list-table-align.qmd >}}
 ````
 
+::: todo
+[MCR] Add a screenshot of the rendered table with left-, center-, and right-aligned columns. The pipe table and list table examples render the same, so one screenshot covers both.
+:::
+
 For a table from a code cell, there is no code cell option for column alignment.
 Instead, set the alignment with the function that makes the table.
 A code cell can output a markdown table, for example with `knitr::kable()` in R or `tabulate()` from the tabulate package in Python.
@@ -1139,7 +1156,7 @@ In @fig-tbl-align-code, the `align` argument to `knitr::kable()` and the `colali
 ### R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 {{< include _examples/figure-table/_code-snippets/species-count-markdown-align.R >}}
 ```
 ````
@@ -1147,7 +1164,7 @@ In @fig-tbl-align-code, the `align` argument to `knitr::kable()` and the `colali
 ### Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 {{< include _examples/figure-table/_code-snippets/species-count-markdown-align.py >}}
 ```
 ````
@@ -1168,7 +1185,7 @@ In @fig-tbl-align-gt, `cols_align()` aligns the count column to the right.
 ### R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 penguins |>
   count(species) |>
   gt() |>
@@ -1179,13 +1196,13 @@ penguins |>
 ### Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 (
-  pl.DataFrame(penguins)
-  .group_by('species')
-  .len()
-  .pipe(GT)
-  .cols_align(align="right", columns="len")
+    pl.DataFrame(penguins)
+    .group_by("species")
+    .len()
+    .pipe(GT)
+    .cols_align(align="right", columns="len")
 )
 ```
 ````
@@ -1209,6 +1226,10 @@ This table gives the first column 80% of the width, and the other two columns 10
 {{< include _examples/authoring/tables/markdown-table-colwidths.md >}}
 ````
 
+::: todo
+[MCR] Add a screenshot of the rendered 80/10/10 table. Consider pairing it with the rendered gt/great_tables example (`tab_options()` + `cols_width()`) below, to show markdown and HTML tables reaching the same layout in different ways.
+:::
+
 For a list table, you can add the same `tbl-colwidths` attribute to the `.list-table` div.
 Or, use the list table attribute `widths`, with a comma-separated list of widths:
 
@@ -1224,7 +1245,7 @@ For a code cell that outputs a markdown table, use the `tbl-colwidths` code cell
 ### R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 #| tbl-colwidths: [25, 75]
 {{< include _examples/figure-table/_code-snippets/species-count-markdown.R >}}
 ```
@@ -1233,7 +1254,7 @@ For a code cell that outputs a markdown table, use the `tbl-colwidths` code cell
 ### Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 #| tbl-colwidths: [25, 75]
 {{< include _examples/figure-table/_code-snippets/species-count-markdown.py >}}
 ```
@@ -1255,7 +1276,7 @@ In @fig-tbl-colwidths-gt, `tab_options()` makes the table the full width of its 
 ### R
 
 ````{.markdown .code-overflow-wrap}
-```{{r}}
+```{r}
 penguins |>
   count(species) |>
   gt() |>
@@ -1270,17 +1291,14 @@ penguins |>
 ### Python
 
 ````{.markdown .code-overflow-wrap}
-```{{python}}
+```{python}
 (
-  pl.DataFrame(penguins)
-  .group_by('species')
-  .len()
-  .pipe(GT)
-  .tab_options(table_width="100%")
-  .cols_width(
-    species="25%",
-    len="75%"
-  )
+    pl.DataFrame(penguins)
+    .group_by("species")
+    .len()
+    .pipe(GT)
+    .tab_options(table_width="100%")
+    .cols_width(species="25%", len="75%")
 )
 ```
 ````
