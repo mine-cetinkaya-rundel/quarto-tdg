@@ -30,7 +30,7 @@ We expect you'll turn to these chapters to solve particular tasks with your own 
 | Align or size the columns of a table | @sec-table-column-alignment, @sec-table-column-widths |
 | Control the size or aspect ratio of a computational figure | @sec-figure-size |
 | Control the format and styling of a computational table | @sec-figtab-tables |
-| Provide light and dark versions of a figure | @sec-figtab-light-dark |
+| Provide light and dark versions of a figure or table | @sec-figtab-light-dark |
 | Troubleshoot figure or table output from a package | @sec-figtab-troubleshooting |
 
 : Common figure and table tasks. {#tbl-figtab-tasks}
@@ -1320,7 +1320,7 @@ tbl-colwidths: [80, 10, 10]
 A `tbl-colwidths` attribute on a table, or a `tbl-colwidths` code cell option, overrides the document option.
 A list table `widths` attribute does not.
 
-## Light and dark figures {#sec-figtab-light-dark}
+## Light and dark figures and tables {#sec-figtab-light-dark}
 
 In `html` output, you can give your document both a light and a dark theme, and readers switch between them with a toggle:
 
@@ -1424,10 +1424,32 @@ A figure with light and dark renderings: (a) the page in the light theme and (b)
 
 :::
 
+Tables work the same way.
+Markdown tables use the theme's colors, so they switch with the theme without any extra work.
+But a package that styles its own tables, like gt or great_tables, might give a table a white background that stands out in the dark theme.
+To switch between two versions of a table, use `renderings` in a code cell inside a `tbl-` fenced div:
+
+````{.markdown .code-overflow-wrap}
+::: {#tbl-id}
+```{LANGUAGE}
+#| renderings: [light, dark]
+
+# Code to generate the light table
+# Code to generate the dark table
+```
+
+Caption
+:::
+````
+
+For example, for the dark version of a gt table, set `table.background.color` and `table.font.color` in `tab_options()`.
+In great_tables, these options are `table_background_color` and `table_font_color`.
+For tables that aren't from code, wrap each version in a fenced div with the `.light-content` or `.dark-content` class, inside the `tbl-` fenced div.
+
 Formats without a toggle show one version, the light one by default.
 In `typst` and `revealjs`, set `brand-mode: dark` to show the dark one instead (@sec-typst-fonts-colors).
 For a code cell with `renderings`, Quarto keeps only that version.
-For markdown images, `revealjs` also shows only that version, but formats that aren't HTML, like `typst`, show both.
+For markdown images and tables, `revealjs` also shows only that version, but formats that aren't HTML, like `typst`, show both.
 To hide one of them in those formats, wrap it in a `::: {.content-visible when-format="html"}` fenced div (see [Conditional Content](https://quarto.org/docs/authoring/conditional.html) in the Quarto documentation).
 
 The `.light-content` and `.dark-content` classes work on any element, not only images.
