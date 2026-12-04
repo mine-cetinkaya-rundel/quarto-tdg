@@ -131,9 +131,6 @@ Polars shows the shape of the data frame, the type of each column, and the first
 In formats that can't display HTML, such as PDF, you get a plain-text version of the same table instead.
 @sec-df-print-python shows how to change this display, for example to show more rows.
 
-<!-- No python counterpart. -->
-<!-- The R chapter shows `df-print: paged` here. `df-print` only applies to the knitr engine; see @sec-df-print-python for how to control data frame display with Jupyter. -->
-
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
 The **great_tables** package turns a data frame into a table you can format and style, and that works in HTML, PDF, and Word output:
 
@@ -427,10 +424,9 @@ That way, you don't need to set `fig-format` differently for each format.
 ## Conditional execution {#sec-conditional-execution-python}
 
 Sometimes you need code to behave differently depending on the output format.
-There are no Python helper functions for this like knitr's `is_html_output()` (@sec-conditional-execution-r), but Quarto exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering. For more information, see Quarto documentation on [Execution Context Information
-](https://quarto.org/docs/advanced/quarto-execute-info.html).
+There are no Python helper functions for this like knitr's `is_html_output()` (@sec-conditional-execution-r), but Quarto exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering.
+For more information, see the Quarto documentation on [execution context information](https://quarto.org/docs/advanced/quarto-execute-info.html).
 The variable holds the path to a JSON file, which you can read with the standard library:
-
 
 ```{{python}}
 import json
@@ -744,9 +740,9 @@ quarto check jupyter
 The output will include the detected Python version and path, along with the Jupyter version and the available kernels, e.g.:
 
 ```bash
-Quarto 1.10.18
+Quarto 1.11.9
 [✓] Checking Python 3 installation....OK
-      Version: 3.12.6
+      Version: 3.14.3
       Path: /Users/mine/Desktop/posit/quarto-tdg/.venv/bin/python3
       Jupyter: 5.9.1
       Kernels: python3
@@ -794,8 +790,8 @@ quarto check jupyter --log-level debug
 The output names each Python executable Quarto tries, in order, which one it found, and which kernel it prefers (the output below is trimmed):
 
 ```bash
-Quarto version: 1.10.18
-Quarto 1.10.18
+Quarto version: 1.11.9
+Quarto 1.11.9
 Looking for Python binaries and Jupyter capabilities.
 Looking for Jupyter capabilities from conda 'python' binary
 [execProcess] python /Applications/quarto/share/capabilities/jupyter.py

@@ -284,7 +284,7 @@ When a parameter needs to stand in for a complex object, pass a value that ident
 
 You've now seen the most common things R code cells produce: values you can weave into your text, data frames and tables, plots, and reports that vary with parameters.
 In each case, the defaults give you a working document, and a few options get you closer to what you want.
-The rest of this chapter collects the details behind those options, from execution options and graphics devices to rendering and the R environment Quarto runs in.
+The rest of this chapter collects the details behind those options, from execution options and figure formats to rendering and the R environment Quarto runs in.
 
 ## Execution {#sec-execution-options-r}
 
@@ -325,7 +325,7 @@ knitr:
     collapse: true
     comment: "#>"
     R.options:
-      knitr.graphics.auto_pdf: true
+      digits: 3
 ---
 ```
 
@@ -397,7 +397,7 @@ In HTML documents, the `paged` option enables interactive tables with pagination
 
 With knitr, a *graphics device* decides how plots are saved; with Jupyter, the closest equivalent is the figure format Quarto sets when the kernel starts (@sec-figure-formats-python).
 When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output.
-The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for typst.
+The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for Typst.
 You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.
 
 You can set the graphics device with the `dev` option, either at the document level or for individual cells:
@@ -420,9 +420,9 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
 
 Common choices include the following:
 
-- The `png` device is the default for HTML output.
+- The `png` device creates standard PNG images.
 - The `ragg_png` device creates higher-quality PNG images for better text rendering and anti-aliasing. Generating figures with this device requires the [**ragg**](https://ragg.r-lib.org/) package.
-- The `svglite` device creates scalable HTML output in vector format. Figures created with this device are sharp at any zoom level. This device requires the [**svglite**](https://svglite.r-lib.org/) package.
+- The `svglite` device creates SVG images, a vector format. Figures created with this device are sharp at any zoom level. This device requires the [**svglite**](https://svglite.r-lib.org/) package.
 - The `pdf` device generates figures in standard PDF format. It is the default vector device for LaTeX/PDF output.
 - The `cairo_pdf` device generates figures in PDF format with Unicode text. It is especially useful for handling non-Latin characters and special symbols.
 
@@ -473,9 +473,8 @@ knitr::pandoc_to("typst")
 # Returns TRUE if the output is typst
 ```
 
-Quarto also exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering:[^r-2]
-
-[^r-2]: For more information, see Quarto documentation on execution context information at <https://quarto.org/docs/advanced/quarto-execute-info.html>.
+Quarto also exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering.
+For more information, see the Quarto documentation on [execution context information](https://quarto.org/docs/advanced/quarto-execute-info.html).
 
 ```{{r}}
 info <- jsonlite::fromJSON(Sys.getenv("QUARTO_EXECUTE_INFO"))
@@ -770,9 +769,9 @@ quarto check knitr
 The output will include the detected R version and path, along with the knitr and rmarkdown package versions, e.g.:
 
 ```bash
-Quarto 1.10.18
+Quarto 1.11.9
 [✓] Checking R installation...........OK
-      Version: 4.6.1
+      Version: 4.6.2
       Path: /Library/Frameworks/R.framework/Resources
       LibPaths:
         - /Users/mine/Desktop/posit/quarto-tdg/renv/library/R-4.6/aarch64-apple-darwin23
@@ -818,8 +817,8 @@ quarto check knitr --log-level debug
 The output names each location Quarto tries, in order, and which one succeeded:
 
 ```bash
-Quarto version: 1.10.18
-Quarto 1.10.18
+Quarto version: 1.11.9
+Quarto 1.11.9
 -- Searching for R binary --
 Looking for 'Rscript' in QUARTO_R: undefined
 Looking for 'Rscript' in R_HOME: undefined
