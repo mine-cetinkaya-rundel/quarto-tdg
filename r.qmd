@@ -602,7 +602,25 @@ Mean body mass: 5076 grams.
 
 Separating each piece of output with `\n\n` is important: the blank line tells Quarto to treat the heading and the paragraph as distinct markdown blocks rather than running them together.
 
-This approach works well for text output, but not for code cells that produce figures or tables.[^r-1]
+Figures and tables can be part of the loop too.
+`print()` each plot or table inside the loop, and follow it with `cat("\n\n")` so that the next heading starts a new block:
+
+```{{r}}
+#| output: asis
+#| echo: false
+for (sp in levels(penguins$species)) {
+  cat("###", sp, "penguins\n\n")
+
+  group <- penguins[penguins$species == sp, ]
+  print(
+    ggplot(group, aes(x = flipper_length_mm, y = body_mass_g)) +
+      geom_point(na.rm = TRUE)
+  )
+  cat("\n\n")
+}
+```
+
+What a loop can't do is give each figure its own label for cross-referencing, because `label` is a cell option that applies to the whole cell.[^r-1]
 
 [^r-1]: For situations like this, we refer readers to the R Markdown Cookbook [@xie2020] for knitr functionality on [child documents](https://pkg.yihui.org/rmarkdown-cookbook/child-document) and [`knit_expand()`](https://pkg.yihui.org/rmarkdown-cookbook/knit-expand).
 
