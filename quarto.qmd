@@ -24,7 +24,7 @@ The best place to learn about Quarto and explore its capabilities, aside from th
 
 Quarto is available under the [MIT license](https://quarto.org/license.html).
 
-## Installation
+## Installation {#sec-installation}
 
 Usually when we say "Quarto" we mean the Quarto Command Line Interface (CLI).
 This is the tool that allows you to render Quarto documents into other formats. 
@@ -34,6 +34,23 @@ Some IDEs, like RStudio and Positron, come with the Quarto CLI bundled with them
 Beyond ensuring you have a recent version of these IDEs, you don't need to install anything else.
 
 If your IDE doesn't bundle Quarto, or you'd like to install a version more recent than that in your IDE, you can download the latest release version of the Quarto CLI at [https://quarto.org/docs/get-started](https://quarto.org/docs/get-started/).
+
+::: callout-tip
+
+## Installing Quarto with pip or uv
+
+If you work in Python, you can also install the Quarto CLI as a Python package, [**quarto-cli**](https://pypi.org/project/quarto-cli/), into the same virtual environment as your other packages:
+
+```bash
+uv add quarto-cli      # in a uv project
+pip install quarto-cli # in any other virtual environment
+```
+
+This puts a `quarto` command inside the environment, alongside its Python.
+Run through that environment, for example with `uv run quarto render report.qmd`, Quarto uses the environment's Python without any further setup, and the Quarto version is recorded with the rest of your project's dependencies.
+If you also have Quarto installed system-wide, which one runs depends on your `PATH`, so check with `quarto --version` if you're unsure.
+
+:::
 
 ::: callout-note
 
