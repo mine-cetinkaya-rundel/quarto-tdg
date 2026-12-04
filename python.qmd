@@ -201,7 +201,7 @@ Unlike with knitr, you can't set the size of a single plot with the `fig-width` 
 Instead, set it in your code; with plotnine, `theme(figure_size=(6, 4))` makes the plot 6 inches wide and 4 inches tall.
 You can set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-python), and plotnine uses those document-level dimensions for any plot that doesn't set its own size.
 
-How a plot looks also depends on the *figure format* Quarto asks matplotlib, which plotnine uses for drawing, to produce.
+How a plot looks also depends on the *figure format*, the kind of image file Quarto asks for when your plots are saved.
 The defaults work well, but if you want vector output or a different resolution, see @sec-figure-formats-python.
 plotnine plots are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output-python).
 
@@ -313,7 +313,8 @@ Common document-level execution options include the following, which take `true`
 - `include`: Whether to include any output at all
 
 Additionally, `fig-width` and `fig-height` can be set at the document level to define default figure dimensions in inches.
-With the Jupyter engine, these are only available at the document level, because Quarto applies them as matplotlib's defaults when the kernel starts.
+With the Jupyter engine, these are only available at the document level, because Quarto passes them to the kernel when it starts, before any cell runs.
+It sets them as matplotlib's defaults, which libraries built on matplotlib, such as seaborn, follow, and it also stores them in the `QUARTO_FIG_WIDTH` and `QUARTO_FIG_HEIGHT` environment variables, which plotnine reads.
 
 Furthermore, the `jupyter` key in your document header chooses which Jupyter kernel runs your code:
 
@@ -389,7 +390,8 @@ with pl.Config(tbl_rows=5):
 ## Figure formats {#sec-figure-formats-python}
 
 Unlike with R and knitr, there are no graphics devices with Jupyter (@sec-figure-formats-r).
-Instead, plotnine draws its plots with matplotlib, and Quarto tells matplotlib which file format to save figures in when the kernel starts.
+Instead, Quarto tells the kernel which file format to save figures in when it starts.
+It sets the format for matplotlib, which libraries built on it, such as seaborn, follow, and it also stores the format in the `QUARTO_FIG_FORMAT` environment variable, which plotnine reads.
 
 You control this with the `fig-format` option, which works across all Quarto engines:
 
