@@ -1320,13 +1320,9 @@ tbl-colwidths: [80, 10, 10]
 A `tbl-colwidths` attribute on a table, or a `tbl-colwidths` code cell option, overrides the document option.
 A list table `widths` attribute does not.
 
-## Light and dark content {#sec-figtab-light-dark}
+## Light and dark figures {#sec-figtab-light-dark}
 
-::: todo
-[CVW] Moved as-is from `html.qmd`. Rewrite for this chapter following the proposal in https://github.com/mine-cetinkaya-rundel/quarto-tdg/issues/36. Example sources are in `_examples/figure-table/light-dark-content/` and the screenshots (`images/html-light-dark-content-crossref{,-dark}.png`) were taken with `_examples/html/screenshot-examples.R` in the `html` branch, so they need regenerating with this chapter's tooling.
-:::
-
-When you give your document both a light and a dark theme, readers can switch between them with a toggle:
+In `html` output, you can give your document both a light and a dark theme, and readers switch between them with a toggle:
 
 ```{.yaml filename="report.qmd"}
 ---
@@ -1340,103 +1336,99 @@ format:
 
 You'll learn more about light and dark themes, including light and dark brands, in @sec-websites-theme.
 
-Although text and backgrounds change with the theme, 
-images will not.
-An image with a light background might look great in your light theme, but stick out in your dark theme.
-To provide an integrated look, provide two versions of the image that Quarto switches depending on the theme.
+Text and backgrounds change with the theme, but figures don't.
+A plot with a white background looks good in the light theme, but stands out in the dark theme.
+To fix this, provide a light and a dark version of the figure.
+Quarto puts both in the page and shows the one that matches the theme.
 
-Depending on how your content is generated you either add `.light-content` and `.dark-content` classes, or use the `renderings` code cell option.
+For a markdown image, add the `.light-content` class to the light version and the `.dark-content` class to the dark version.
+To make the figure cross-referenceable, put both images in one fenced div (@sec-syntax-variations):
 
-### Images and other content
+````{.markdown .code-overflow-wrap}
+::: {#fig-id}
+![](path/to/image-light.png){.light-content fig-alt="Alternative text"}
 
-Add the class `.light-content` to content that should appear only in light mode, and `.dark-content` to content that should appear only in dark mode.
-For example, for an image with a light and a dark version:
+![](path/to/image-dark.png){.dark-content fig-alt="Alternative text"}
 
-```{.markdown filename="report.qmd"}
-![](diagram-light.png){.light-content fig-alt="..."}
-
-![](diagram-dark.png){.dark-content fig-alt="..."}
-```
-
-Both images are present in the HTML, but only one will be visible at a time.
-Give both versions the same alternative text. 
-
-The classes work on any element, not only images.
-For example, you could use a fenced div to show a note only in dark mode:
-
-```{.markdown filename="report.qmd"}
-::: {.dark-content}
-The diagrams on this page use the dark color scheme.
+Caption
 :::
+````
+
+Give both versions the same alternative text, because a reader gets only one of them.
+
+For a code cell, use the `renderings` code cell option instead of the classes.
+List the renderings in the order your code produces them, and Quarto adds `.light-content` to the light one and `.dark-content` to the dark one:
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-id}
+```{LANGUAGE}
+#| renderings: [light, dark]
+#| fig-alt: "Alternative text"
+
+# Code to generate the light figure
+# Code to generate the dark figure
 ```
 
-If your images needs to be cross-referencable you'll need to use the fenced div syntax (@sec-syntax-variations):
-
-```{.markdown filename="report.qmd"}
-::: {#fig-diagram}
-![](diagram-light.png){.light-content fig-alt="..."}
-
-![](diagram-dark.png){.dark-content fig-alt="..."}
-
-The architecture of the system.
+Caption
 :::
-```
+````
 
-### Computational figures
+The order matters: with `renderings: [dark, light]`, the first figure your code makes is the dark version.
+The `fig-alt` option applies to both renderings.
+Use the fenced div syntax for the identifier and caption.
+If you set `label` and `fig-cap` in the code cell instead, Quarto ignores `renderings` and makes two separate figures.
 
-For an image made by a code cell, use the `renderings` code cell option.
-For example, set `renderings: [light, dark]`, and produce two plots in your code cell:
+For example, this code cell makes the scatterplot from earlier in this chapter twice, the second time with white ink on a dark background to match the `darkly` theme:
 
 ::: {.panel-tabset group="language"}
 
 ## R
 
-````{.markdown filename="report.qmd" .code-overflow-wrap}
+````{.markdown .code-overflow-wrap}
+::: {#fig-bill-scatter}
 ```{{r}}
-{{< include _examples/figure-table/light-dark-content/_rate-plot.R >}}
+#| renderings: [light, dark]
+#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."
+{{< include _examples/figure-table/_code-snippets/bill-scatter-light-dark.R >}}
 ```
+
+Bill length and depth of penguins
+:::
 ````
 
 ## Python
 
-````{.markdown filename="report.qmd" .code-overflow-wrap}
+````{.markdown .code-overflow-wrap}
+::: {#fig-bill-scatter}
 ```{{python}}
-{{< include _examples/figure-table/light-dark-content/_rate-plot.py >}}
+#| renderings: [light, dark]
+#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."
+{{< include _examples/figure-table/_code-snippets/bill-scatter-light-dark.py >}}
 ```
+
+Bill length and depth of penguins
+:::
 ````
 
 :::
 
-Quarto adds the `.light-content` class to the first output and the `.dark-content` class to the second.
-A single `fig-alt` string applies to both renderings, so the light and dark plots get the same alternative text.
+@fig-light-dark shows the result in each theme.
 
-To add a caption and cross-reference, use the fenced div syntax, as for images:
+::: {#fig-light-dark layout-ncol="2"}
 
-````{.markdown .code-overflow-wrap filename="report.qmd"}
-@fig-rate shows on-time rates across the network's routes.
+![Light theme](images/figure-table-light-dark.png){#fig-light-dark-light .border .p-3 fig-alt="A sentence that links to Figure 1, followed by a scatterplot of penguin bill depth versus bill length colored by species, with black axes and text on a white page."}
 
-::: {#fig-rate}
+![Dark theme](images/figure-table-light-dark-dark.png){#fig-light-dark-dark .border .p-3 fig-alt="The same sentence and scatterplot, with white axes and text on a dark gray page."}
 
-```{{r}}
-#| echo: false
-{{< include _examples/figure-table/light-dark-content/_rate-crossref.R >}}
-```
-
-On-time rate by route
+A figure with light and dark renderings: (a) the page in the light theme and (b) the page in the dark theme. Light and dark versions switch only in HTML formats.
 
 :::
-````
 
-The plot switches along with the rest of the page (@fig-html-light-dark-content-crossref).
+In other formats, Quarto keeps only the light rendering of a code cell.
+For markdown images, both versions appear.
+To hide the dark version in other formats, wrap it in a `::: {.content-visible when-format="html"}` fenced div (see [Conditional Content](https://quarto.org/docs/authoring/conditional.html) in the Quarto documentation).
 
-::: {#fig-html-light-dark-content-crossref layout-ncol="2"}
-![Light mode](images/html-light-dark-content-crossref.png){#fig-html-light-dark-content-crossref-light .border fig-alt="A heading, a sentence linking to Figure 1, and a captioned bar chart of on-time rates, with dark text and dark grey bars on a white page."}
-
-![Dark mode](images/html-light-dark-content-crossref-dark.png){#fig-html-light-dark-content-crossref-dark .border fig-alt="The same heading, sentence, and captioned bar chart, with white text and light grey bars on a dark grey page."}
-
-The cross-referenced figure, with the page in light mode and in dark mode.
-:::
-
+The `.light-content` and `.dark-content` classes work on any element, not only images.
 
 ## Wrapping Up
 
