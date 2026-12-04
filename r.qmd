@@ -83,6 +83,7 @@ This renders as:
 > The average penguin weighs `r round(avg_mass)` grams.
 
 Because the value is computed every time you render, the sentence stays correct when the data change.
+If the value itself contains markdown, such as bold text, see @sec-raw-markdown-output-r.
 
 Sometimes you want R to write more than a single value into your text, for example a bulleted list with one item per species.
 Print the markdown with `cat()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
@@ -602,6 +603,33 @@ Separating each piece of output with `\n\n` is important: the blank line tells Q
 This approach works well for text output, but not for code cells that produce figures or tables.[^r-1]
 
 [^r-1]: For situations like this, we refer readers to the R Markdown Cookbook [@xie2020] for knitr functionality on [child documents](https://pkg.yihui.org/rmarkdown-cookbook/child-document) and [`knit_expand()`](https://pkg.yihui.org/rmarkdown-cookbook/knit-expand).
+
+Inline code works the other way by default: Quarto treats its result as plain text, so markdown inside the value shows up literally.
+If `x` is `"**Gentoo**"`, then `` `{{r}} x` `` shows the asterisks rather than bold text.
+To have the result treated as markdown, wrap it in `I()`.
+
+Often you don't need to: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold, and inline code also works inside math and link URLs as it is.
+`I()` is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
+
+```{r}
+heaviest <- species_mass$species[which.max(species_mass$body_mass_g)]
+species_list <- paste(
+  ifelse(
+    species_mass$species == heaviest,
+    paste0("**", species_mass$species, "**"),
+    as.character(species_mass$species)
+  ),
+  collapse = ", "
+)
+```
+
+```markdown
+The three species are `{{r}} I(species_list)`, with the heaviest in bold.
+```
+
+This renders as:
+
+> The three species are `r I(species_list)`, with the heaviest in bold.
 
 ## Rendering {#sec-rendering-r}
 

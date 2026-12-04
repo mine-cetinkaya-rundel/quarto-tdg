@@ -95,6 +95,7 @@ This renders as:
 > The average penguin weighs `{python} round(avg_mass)` grams.
 
 Because the value is computed every time you render, the sentence stays correct when the data change.
+If the value itself contains markdown, such as bold text, see @sec-raw-markdown-output-python.
 
 Sometimes you want Python to write more than a single value into your text, for example a bulleted list with one item per species.
 Print the markdown with `print()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
@@ -561,6 +562,30 @@ This approach works well for text output, but not for code cells that produce fi
 
 If you only need a piece of markdown as a cell's result, rather than a whole cell's printed output, you can also return a `Markdown` object from `IPython.display`, such as `Markdown(f"**{species}** penguins")`.
 Quarto treats it as markdown even without `output: asis`.
+
+`Markdown()` is also how you get markdown from inline code.
+By default, Quarto treats the result of inline code as plain text, so markdown inside the value shows up literally.
+If `x` is `"**Gentoo**"`, then `` `{{python}} x` `` shows the asterisks rather than bold text, while `` `{{python}} Markdown(x)` `` shows **Gentoo**.
+
+Often you don't need to: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold, and inline code also works inside math and link URLs as it is.
+`Markdown()` is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
+
+```{python}
+from IPython.display import Markdown
+
+heaviest = species_mass.sort("body_mass_g", descending=True)["species"][0]
+species_list = ", ".join(
+    f"**{s}**" if s == heaviest else s for s in species_mass["species"]
+)
+```
+
+```markdown
+The three species are `{{python}} Markdown(species_list)`, with the heaviest in bold.
+```
+
+This renders as:
+
+> The three species are `{python} Markdown(species_list)`, with the heaviest in bold.
 
 ## Rendering {#sec-rendering-python}
 
