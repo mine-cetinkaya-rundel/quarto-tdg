@@ -427,7 +427,11 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <li><a href="#sec-figure-formats-r" id="toc-sec-figure-formats-r" class="nav-link" data-scroll-target="#sec-figure-formats-r"><span class="header-section-number">7.5</span> Figure formats</a></li>
   <li><a href="#sec-conditional-execution-r" id="toc-sec-conditional-execution-r" class="nav-link" data-scroll-target="#sec-conditional-execution-r"><span class="header-section-number">7.6</span> Conditional execution</a></li>
   <li><a href="#sec-interactive-output-r" id="toc-sec-interactive-output-r" class="nav-link" data-scroll-target="#sec-interactive-output-r"><span class="header-section-number">7.7</span> Interactive output</a></li>
-  <li><a href="#sec-raw-markdown-output-r" id="toc-sec-raw-markdown-output-r" class="nav-link" data-scroll-target="#sec-raw-markdown-output-r"><span class="header-section-number">7.8</span> Raw markdown output</a></li>
+  <li><a href="#sec-raw-markdown-output-r" id="toc-sec-raw-markdown-output-r" class="nav-link" data-scroll-target="#sec-raw-markdown-output-r"><span class="header-section-number">7.8</span> Raw markdown output</a>
+  <ul class="collapse">
+  <li><a href="#sec-raw-markdown-cell-r" id="toc-sec-raw-markdown-cell-r" class="nav-link" data-scroll-target="#sec-raw-markdown-cell-r"><span class="header-section-number">7.8.1</span> Markdown from a code cell</a></li>
+  <li><a href="#sec-raw-markdown-inline-r" id="toc-sec-raw-markdown-inline-r" class="nav-link" data-scroll-target="#sec-raw-markdown-inline-r"><span class="header-section-number">7.8.2</span> Markdown from inline code</a></li>
+  </ul></li>
   <li><a href="#sec-rendering-r" id="toc-sec-rendering-r" class="nav-link" data-scroll-target="#sec-rendering-r"><span class="header-section-number">7.9</span> Rendering</a>
   <ul class="collapse">
   <li><a href="#sec-render-from-r" id="toc-sec-render-from-r" class="nav-link" data-scroll-target="#sec-render-from-r"><span class="header-section-number">7.9.1</span> Rendering from R</a></li>
@@ -464,7 +468,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </header>
 
 
-<p>When you include R code cells in your document, Quarto uses the knitr engine to execute them. The basics of code cells, including syntax and common options like <code>echo</code> and <code>include</code>, are covered in <a href="code.html" class="quarto-xref"><span>Chapter 4</span></a>. This chapter covers the features specific to R and knitr.</p>
+<p>When you include R code cells in your document, Quarto uses the <code>knitr</code> engine to execute them. The basics of code cells, including syntax and common options like <code>echo</code> and <code>include</code>, are covered in <a href="code.html" class="quarto-xref"><span>Chapter 4</span></a>. This chapter covers the features specific to R and the <code>knitr</code> engine.</p>
 <p><a href="#sec-code-cell-results-r" class="quarto-xref"><span>Section 7.1</span></a> walks through the most common kinds of results R code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.</p>
 <p>You’ll then see how parameters let one document produce many variations of a report (<a href="#sec-parameters-r" class="quarto-xref"><span>Section 7.2</span></a>). The rest of the chapter, starting with <a href="#sec-execution-options-r" class="quarto-xref"><span>Section 7.3</span></a>, covers the details of controlling R code cells.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -530,7 +534,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <blockquote class="blockquote">
 <p>The average penguin weighs 4202 grams.</p>
 </blockquote>
-<p>Because the value is computed every time you render, the sentence stays correct when the data change. If the value itself contains markdown, such as bold text, see <a href="#sec-raw-markdown-output-r" class="quarto-xref"><span>Section 7.8</span></a>.</p>
+<p>Because the value is computed every time you render, the sentence stays correct when the data change. If the value itself contains markdown, such as bold text, see <a href="#sec-raw-markdown-inline-r" class="quarto-xref"><span>Section 7.8.2</span></a>.</p>
 <p>Sometimes you want R to write more than a single value into your text, for example a bulleted list with one item per species. Print the markdown with <code>cat()</code> and set <code>output: asis</code>, so that Quarto treats the result as markdown rather than code output:</p>
 <div class="rendered">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
@@ -752,7 +756,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <li><code>include</code>: Whether to include any output at all</li>
 </ul>
 <p>Additionally, <code>fig-width</code> and <code>fig-height</code> can be set at the document level to define default figure dimensions in inches.</p>
-<p>Furthermore, the knitr engine has additional options that you can set at the document level using the <code>knitr</code> key. These map directly to knitr’s chunk options:</p>
+<p>Furthermore, the <code>knitr</code> engine has additional options that you can set at the document level using the <code>knitr</code> key. These map directly to knitr’s chunk options:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Document</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">knitr</span><span class="kw">:</span></span>
@@ -768,11 +772,11 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>With knitr, caching works cell by cell: when you render again, only cells whose code or options have changed run again, and the rest reuse their stored results, kept in a folder next to your document (for example, <code>report_cache/</code> for <code>report.qmd</code>). Use the <code>dependson</code> cell option, listed below, when a cell should also rerun after a change in another cell it depends on.</p>
+<p>With the <code>knitr</code> engine, caching works cell by cell: when you render again, only cells whose code or options have changed run again, and the rest reuse their stored results, kept in a folder next to your document (for example, <code>report_cache/</code> for <code>report.qmd</code>). Use the <code>dependson</code> cell option, listed below, when a cell should also rerun after a change in another cell it depends on.</p>
 </section>
 <section id="cell-level-execution-options" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="cell-level-execution-options"><span class="header-section-number">7.3.2</span> Cell-level execution options</h3>
-<p>Individual code cells can override document-level settings. The knitr engine supports a large set of cell-level options.</p>
+<p>Individual code cells can override document-level settings. The <code>knitr</code> engine supports a large set of cell-level options.</p>
 <ul>
 <li>Some options control code appearance:
 <ul>
@@ -803,7 +807,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <li><code>dependson</code>: Specify cells this one depends on</li>
 </ul></li>
 </ul>
-<p>For a complete list of knitr cell options, see the <a href="https://quarto.org/docs/reference/cells/cells-knitr.html" class="quarto-docs"><span class="docs-lead">Quarto</span> reference</a>.</p>
+<p>For a complete list of <code>knitr</code> cell options, see <a href="https://quarto.org/docs/reference/cells/cells-knitr.html" class="quarto-docs"><span class="docs-lead">Code</span> Cells: Knitr</a> in the Quarto documentation.</p>
 </section>
 </section>
 <section id="sec-df-print-r" class="level2" data-number="7.4">
@@ -819,7 +823,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 </section>
 <section id="sec-figure-formats-r" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="sec-figure-formats-r"><span class="header-section-number">7.5</span> Figure formats</h2>
-<p>With knitr, a <em>graphics device</em> decides how plots are saved; with Jupyter, the closest equivalent is the figure format Quarto sets when the kernel starts (<a href="python.html#sec-figure-formats-python" class="quarto-xref"><span>Section 8.5</span></a>). When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output. The default device is <code>png</code> for HTML formats, <code>pdf</code> for LaTeX, and <code>svg</code> for Typst. You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.</p>
+<p>With the <code>knitr</code> engine, a <em>graphics device</em> decides how plots are saved; with the <code>jupyter</code> engine, the closest equivalent is the figure format Quarto sets when the kernel starts (<a href="python.html#sec-figure-formats-python" class="quarto-xref"><span>Section 8.5</span></a>). When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output. The default device is <code>png</code> for HTML formats, <code>pdf</code> for LaTeX, and <code>svg</code> for Typst. You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.</p>
 <p>You can set the graphics device with the <code>dev</code> option, either at the document level or for individual cells:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">knitr</span><span class="kw">:</span></span>
@@ -853,7 +857,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <p>Because each output format has its own default graphics device, you get PNG figures in HTML, PDF figures in PDF output, and SVG figures in Typst output without setting anything. That way, you rarely need to set <code>dev</code> differently for each format.</p>
 </div>
 </div>
-<p>While not knitr-specific, the <code>fig-format</code> option is also worth knowing about alongside <code>dev</code>. It works across all Quarto engines:</p>
+<p>While not <code>knitr</code>-specific, the <code>fig-format</code> option is also worth knowing about alongside <code>dev</code>. It works across all Quarto engines:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
@@ -878,7 +882,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Returns e.g., "html", "latex", "docx"</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">pandoc_to</span>(<span class="st">"typst"</span>)</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Returns TRUE if the output is typst</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quarto also exposes format information through the <code>QUARTO_EXECUTE_INFO</code> environment variable, which it sets during rendering. For more information, see the Quarto documentation on <a href="https://quarto.org/docs/advanced/quarto-execute-info.html" class="quarto-docs"><span class="docs-lead">execution</span> context information</a>. The variable holds the path to a JSON file, which <code>jsonlite::fromJSON()</code> can read directly:</p>
+<p>Quarto also exposes format information through the <code>QUARTO_EXECUTE_INFO</code> environment variable, which it sets during rendering. For more information, see <a href="https://quarto.org/docs/advanced/quarto-execute-info.html" class="quarto-docs"><span class="docs-lead">Execution</span> Context Information</a> in the Quarto documentation. The variable holds the path to a JSON file, which <code>jsonlite::fromJSON()</code> can read directly:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">fromJSON</span>(<span class="fu">Sys.getenv</span>(<span class="st">"QUARTO_EXECUTE_INFO"</span>))</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>format_name <span class="ot">&lt;-</span> info<span class="sc">$</span>format<span class="sc">$</span>identifier<span class="sc">$</span><span class="st">`</span><span class="at">base-format</span><span class="st">`</span></span>
@@ -930,7 +934,10 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 </section>
 <section id="sec-raw-markdown-output-r" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="sec-raw-markdown-output-r"><span class="header-section-number">7.8</span> Raw markdown output</h2>
-<p>Sometimes you want your R code to produce raw markdown that Quarto processes directly, rather than being wrapped in output containers. Use <code>output: asis</code> for this, and you will usually want <code>echo: false</code> as well:</p>
+<p>By default, Quarto treats the output of R code as plain text, so any markdown in it shows up literally. You can tell Quarto that output is markdown in two ways. Set <code>output: asis</code> on a cell so that Quarto treats everything the cell prints as markdown, or wrap a single inline value in <code>I()</code>.</p>
+<section id="sec-raw-markdown-cell-r" class="level3" data-number="7.8.1">
+<h3 data-number="7.8.1" class="anchored" data-anchor-id="sec-raw-markdown-cell-r"><span class="header-section-number">7.8.1</span> Markdown from a code cell</h3>
+<p>To generate document structure, set <code>output: asis</code> and print the markdown with <code>cat()</code>. Quarto then puts everything the cell prints directly into the document, with no output container. You will usually want <code>echo: false</code> as well:</p>
 <div class="rendered">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
@@ -942,7 +949,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 
 This paragraph was generated by R.</code></pre>
 </div>
-<p>One common use case is programmatically generating sections in a loop. For example, you can iterate over the groups in a dataset, emitting a heading and some content for each:</p>
+<p>One common use is generating a section for each group in a dataset:</p>
 <div class="rendered">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
@@ -970,8 +977,8 @@ Mean body mass: 3733 grams.
 
 Mean body mass: 5076 grams.</code></pre>
 </div>
-<p>Separating each piece of output with <code>\n\n</code> is important: the blank line tells Quarto to treat the heading and the paragraph as distinct markdown blocks rather than running them together.</p>
-<p>Figures and tables can be part of the loop too. <code>print()</code> each plot or table inside the loop, and follow it with <code>cat("\n\n")</code> so that the next heading starts a new block:</p>
+<p>Markdown needs a blank line between blocks, such as a heading and the paragraph after it. <code>cat()</code> doesn’t add any newlines itself, so end each piece with <code>\n\n</code> to make a blank line.</p>
+<p>To include figures or tables in the generated sections, <code>print()</code> each plot or table inside the loop:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
@@ -986,9 +993,25 @@ Mean body mass: 5076 grams.</code></pre>
 <span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
 <span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>What a loop can’t do is give each figure its own label for cross-referencing, because <code>label</code> is a cell option that applies to the whole cell.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p>Inline code works the other way by default: Quarto treats its result as plain text, so markdown inside the value shows up literally. If <code>x</code> is <code>"**Gentoo**"</code>, then <code>`{r} x`</code> shows the asterisks rather than bold text. To have the result treated as markdown, wrap it in <code>I()</code>.</p>
-<p>Often you don’t need to: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold, and inline code also works inside math and link URLs as it is. <code>I()</code> is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
+<p>The same blank-line rule applies here: the <code>cat("\n\n")</code> after each plot separates it from the next heading.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cross-referencing figures from a loop
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A loop can’t give each figure its own label for cross-referencing, because <code>label</code> is a cell option that applies to the whole cell.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+</div>
+</section>
+<section id="sec-raw-markdown-inline-r" class="level3" data-number="7.8.2">
+<h3 data-number="7.8.2" class="anchored" data-anchor-id="sec-raw-markdown-inline-r"><span class="header-section-number">7.8.2</span> Markdown from inline code</h3>
+<p>Quarto also treats the result of inline code as plain text. If <code>x</code> is <code>"**Gentoo**"</code>, then <code>`{r} x`</code> shows the asterisks rather than bold text, while <code>`{r} I(x)`</code> shows <strong>Gentoo</strong>.</p>
+<p>Often you don’t need <code>I()</code>: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold. Inline code also works inside math and link URLs without <code>I()</code>. <code>I()</code> is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>heaviest <span class="ot">&lt;-</span> species_mass<span class="sc">$</span>species[<span class="fu">which.max</span>(species_mass<span class="sc">$</span>body_mass_g)]</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>species_list <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
@@ -1005,6 +1028,8 @@ Mean body mass: 5076 grams.</code></pre>
 <blockquote class="blockquote">
 <p>The three species are Adelie, Chinstrap, <strong>Gentoo</strong>, with the heaviest in bold.</p>
 </blockquote>
+<p>Only inline markdown, such as bold, italics, and links, works this way. Block-level markdown, such as a heading or a list, comes out as literal text, so generate it from a code cell with <code>output: asis</code> instead.</p>
+</section>
 </section>
 <section id="sec-rendering-r" class="level2" data-number="7.9">
 <h2 data-number="7.9" class="anchored" data-anchor-id="sec-rendering-r"><span class="header-section-number">7.9</span> Rendering</h2>
@@ -1104,7 +1129,7 @@ Mean body mass: 5076 grams.</code></pre>
 <li>On Windows only, the R installation recorded in the registry, and failing that, an <code>R</code> directory under <code>%programfiles%</code></li>
 </ol>
 <p>On macOS and Linux there are no further fallbacks: if none of the first three locate R, Quarto tries to run <code>R</code> directly and the render fails if your shell can’t resolve it.</p>
-<p>If Quarto is using a different R than you expect, you can override the lookup by setting <code>QUARTO_R</code> to the path of your preferred R binary. You can give it either the binary itself or the directory containing it, and Quarto warns you if the path doesn’t exist rather than silently moving on. In a Quarto project, one way to do this is an <a href="https://quarto.org/docs/projects/environment.html" class="quarto-docs"><span class="docs-lead"><code>_environment</code></span> file</a> alongside <code>_quarto.yml</code>:</p>
+<p>If Quarto is using a different R than you expect, you can override the lookup by setting <code>QUARTO_R</code> to the path of your preferred R binary. You can give it either the binary itself or the directory containing it, and Quarto warns you if the path doesn’t exist rather than silently moving on. In a Quarto project, one way to do this is an <code>_environment</code> file alongside <code>_quarto.yml</code>, described in the <a href="https://quarto.org/docs/projects/environment.html#environment-file" class="quarto-docs"><span class="docs-lead">Environment</span> File</a> section of the Quarto documentation:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>_environment</strong></pre>
@@ -1157,7 +1182,7 @@ Mean body mass: 5076 grams.</code></pre>
 </section>
 <section id="sec-multiple-languages-r" class="level2" data-number="7.11">
 <h2 data-number="7.11" class="anchored" data-anchor-id="sec-multiple-languages-r"><span class="header-section-number">7.11</span> Multiple languages</h2>
-<p>While this chapter focuses on R, documents using the knitr engine can include code cells in other languages. Quarto itself does nothing special here: any document with at least one <code>{r}</code> cell is run through the knitr engine, and knitr then evaluates each non-R cell with one of its own language engines—Python, Julia, SQL, and others.</p>
+<p>While this chapter focuses on R, documents using the <code>knitr</code> engine can include code cells in other languages. Quarto itself does nothing special here: any document with at least one <code>{r}</code> cell is run through the <code>knitr</code> engine, and knitr then evaluates each non-R cell with one of its own language engines—Python, Julia, SQL, and others.</p>
 <p>For Python cells, knitr uses the <a href="https://rstudio.github.io/reticulate/"><strong>reticulate</strong></a> package by default, which runs R and Python in a single session. That means values move between the two languages: Python reads R objects through <code>r.</code>, and R reads Python objects through <code>py$</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">42</span></span>
@@ -1191,7 +1216,7 @@ Mean body mass: 5076 grams.</code></pre>
 <p>R and Python are then fully independent: <code>r.</code> and <code>py$</code> are unavailable, and you’d have to pass data between the languages by writing it to files (e.g., CSV or Parquet). We don’t recommend this, as knitr’s support for Python is built around reticulate and much of it doesn’t apply without it.</p>
 </div>
 </div>
-<p>reticulate is one way to combine languages, but not the only one. You can also show the same task in R and Python side by side in a tabset, use <code>ojs_define()</code> to pass R data to Observable JS cells that run in the reader’s browser, run R through Jupyter with an R kernel, or keep each language in its own document within a project. <a href="python.html#sec-multiple-languages-python" class="quarto-xref"><span>Section 8.11</span></a> describes each of these options and when to use it.</p>
+<p>reticulate is one way to combine languages, but not the only one. You can also show the same task in R and Python side by side in a tabset, use <code>ojs_define()</code> to pass R data to Observable JS cells that run in the reader’s browser, run R through the <code>jupyter</code> engine with an R kernel, or keep each language in its own document within a project. <a href="python.html#sec-multiple-languages-python" class="quarto-xref"><span>Section 8.11</span></a> describes each of these options and when to use it.</p>
 <p>For the full set of rules Quarto uses to choose an engine—including what happens in documents with no R cells at all—see <a href="troubleshooting.html#sec-engine-selection" class="quarto-xref"><span>Section 18.2.1</span></a>.</p>
 
 
