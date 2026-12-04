@@ -13,7 +13,7 @@ The rest of the chapter, starting with @sec-execution-options-python, covers the
 
 ## Code cell fences in this chapter
 
-Remember from @sec-code that code cells are fenced with three backticks and then the engine name in curly braces.
+Remember from @sec-code that code cells are fenced with three backticks and then the language name in curly braces.
 For example, Python code cells look like the following in a Quarto markdown (`.qmd`) file:
 
 ```{python}
@@ -26,7 +26,7 @@ For example, Python code cells look like the following in a Quarto markdown (`.q
 In this chapter, we omit the fences around code cells in most examples, except when we introduce code cell options.
 
 The examples in this chapter use four Python packages: [**palmerpenguins**](https://github.com/mcnakhaee/palmerpenguins) for data, [**polars**](https://pola.rs/) for working with data frames, [**plotnine**](https://plotnine.org/) for plots, and [**great_tables**](https://posit-dev.github.io/great-tables/) for tables.
-Let's import them first:
+Let's add a code cell to import them first:
 
 ```{python}
 import polars as pl
@@ -135,7 +135,7 @@ In formats that can't display HTML, such as PDF, you get a plain-text version of
 @sec-df-print-python shows how to change this display, for example to show more rows.
 
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
-The **great_tables** package turns a data frame into a table that you can format and style for HTML, PDF, and Word output:
+The **great_tables** package turns a data frame into a table that you can format and style:
 
 ::: {.rendered}
 
@@ -562,6 +562,10 @@ Mean body mass: 5076 grams.
 Separate each piece of output with a blank line so Quarto treats the heading and the paragraph as distinct markdown blocks.
 `print()` adds one newline, and the extra `\n` adds the second one needed for a blank line.
 
+::: todo
+[MCR] Add a screenshot for at least one example in this section to show the rendered result
+:::
+
 Figures and tables can be part of the loop too.
 Instead of `print()`, use `display()` for each piece: wrap markdown in `Markdown()` from `IPython.display`, and pass plots and tables to `display()` directly:
 
@@ -708,6 +712,9 @@ quarto preview analysis.py
 ```
 
 This lets you keep your analysis as a plain Python script that can also be run with `python analysis.py` or interactively, cell by cell, in your editor.
+
+### Rendering Python notebooks
+
 Quarto can also render Jupyter notebooks (`.ipynb` files) directly, with one important difference: by default, it doesn't run the code in a notebook.
 Instead, it uses the outputs already saved in the notebook, so the rendered document shows whatever results were there when you last ran it.
 To have Quarto run the code when it renders, add the `--execute` flag:
