@@ -1,8 +1,8 @@
 # Quarto and Python {#sec-python}
 
-When you include Python code cells in your document, Quarto uses the Jupyter computational engine to execute them.
+When you include Python code cells in your document, Quarto uses the `jupyter` computational engine to execute them.
 The basics of code cells, including syntax and common options like `echo` and `include`, are covered in @sec-code.
-This chapter covers the features specific to Python and Jupyter.
+This chapter covers the features specific to Python and the `jupyter` engine.
 
 @sec-code-cell-results-python walks through the most common kinds of results Python code cells produce (a single value, a data frame, and a plot) and the options you're most likely to use with each.
 
@@ -197,7 +197,7 @@ Code cell options take care of both:
 The `fig-` prefix on the label makes the plot a numbered figure you can cross-reference with `@fig-mass-flipper` (@sec-computational-figure).
 `fig-alt` adds alternative text, and `warning: false` hides the warning.
 
-With the Jupyter engine, you can't set the size of a single plot with the `fig-width` and `fig-height` cell options.
+With the `jupyter` engine, you can't set the size of a single plot with the `fig-width` and `fig-height` cell options.
 Instead, set it in your code; with plotnine, `theme(figure_size=(6, 4))` makes the plot 6 inches wide and 4 inches tall.
 You can set `fig-width`, `fig-height`, and `warning` for every cell in the document (@sec-execution-options-python), and plotnine uses those document-level dimensions for any plot that doesn't set its own size.
 
@@ -212,7 +212,7 @@ Suppose you want the same report for each species instead: the same table, plot,
 You could make three copies of the document and edit each one, but then every later change has to be made three times.
 Parameters let you write the document once and choose which variation to produce when you render it.
 
-With the Jupyter engine, you define parameters in a code cell by assigning each parameter a default value, and adding the `parameters` tag to the code cell:
+With the `jupyter` engine, you define parameters in a code cell by assigning each parameter a default value, and adding the `parameters` tag to the code cell:
 
 ```{{python}}
 #| tags: [parameters]
@@ -234,7 +234,7 @@ This report covers `{{python}} species` penguins observed in `{{python}} year`.
 ```
 
 Boolean parameters like `show_details` are handy for turning parts of a report on or off.
-Jupyter cell options can't be set from Python expressions, so use an `if` statement in the code itself:
+With the `jupyter` engine, cell options can't be set from Python expressions, so use an `if` statement in the code itself:
 
 ```{{python}}
 if show_details:
@@ -312,7 +312,7 @@ Common document-level execution options include the following, which take `true`
 - `include`: Whether to include any output at all
 
 Additionally, `fig-width` and `fig-height` can be set at the document level to define default figure dimensions in inches.
-With the Jupyter engine, these are only available at the document level because Quarto passes them to the kernel when it starts, before any cell runs.
+With the `jupyter` engine, these are only available at the document level because Quarto passes them to the kernel when it starts, before any cell runs.
 Quarto sets them as matplotlib's defaults, which also apply to libraries built on matplotlib, such as seaborn.
 It also stores them in the `QUARTO_FIG_WIDTH` and `QUARTO_FIG_HEIGHT` environment variables, which plotnine reads.
 
@@ -338,13 +338,13 @@ execute:
 ---
 ```
 
-With the Jupyter engine, caching works on the whole document rather than on individual cells: if none of the code has changed since the last render, Quarto reuses the stored results instead of running any of the cells.
+With the `jupyter` engine, caching works on the whole document rather than on individual cells: if none of the code has changed since the last render, Quarto reuses the stored results instead of running any of the cells.
 Caching requires the [**jupyter-cache**](https://jupyter-cache.readthedocs.io/) package.
 
 ### Cell-level execution options
 
 Individual code cells can override document-level settings.
-The Jupyter engine supports a smaller set of cell-level options than knitr.
+The `jupyter` engine supports a smaller set of cell-level options than `knitr`.
 
 - Some options control code appearance:
   - `code-fold`: Collapse code into an expandable section
@@ -363,12 +363,12 @@ The Jupyter engine supports a smaller set of cell-level options than knitr.
 
 - Finally, `tags` attaches Jupyter cell tags, such as the `parameters` tag from @sec-parameters-python.
 
-For a complete list of Jupyter cell options, see the [Quarto reference](https://quarto.org/docs/reference/cells/cells-jupyter.html).
+For a complete list of `jupyter` cell options, see the [Quarto reference](https://quarto.org/docs/reference/cells/cells-jupyter.html).
 
 ## Data frame printing {#sec-df-print-python}
 
-Quarto's `df-print` option only applies to the knitr engine (@sec-df-print-r).
-With Jupyter, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.
+Quarto's `df-print` option only applies to the `knitr` engine (@sec-df-print-r).
+With the `jupyter` engine, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.
 
 For polars, you control the display with `pl.Config`.
 For example, to show more rows and widen string columns throughout a document, use these settings in a code cell near the top:
@@ -389,7 +389,7 @@ with pl.Config(tbl_rows=5):
 
 ## Figure formats {#sec-figure-formats-python}
 
-Jupyter doesn't use graphics devices like those in R and knitr (@sec-figure-formats-r).
+The `jupyter` engine doesn't use graphics devices like those in R and `knitr` (@sec-figure-formats-r).
 Instead, when Quarto starts the kernel, it tells the kernel which file format to use when saving figures.
 Quarto sets the format for matplotlib, which also applies to libraries built on it, such as seaborn.
 It also stores the format in the `QUARTO_FIG_FORMAT` environment variable, which plotnine reads.
@@ -423,7 +423,7 @@ That way, you don't need to set `fig-format` differently for each format.
 :::
 
 <!-- No python counterpart. -->
-<!-- The R chapter discusses how `dev` and `fig-format` interact; there is no `dev` option with the Jupyter engine. -->
+<!-- The R chapter discusses how `dev` and `fig-format` interact; there is no `dev` option with the `jupyter` engine. -->
 
 ## Conditional execution {#sec-conditional-execution-python}
 
@@ -832,34 +832,34 @@ This is the quickest way to tell whether a stale `QUARTO_PYTHON` or an unexpecte
 
 ## Multiple languages {#sec-multiple-languages-python}
 
-This chapter focuses on Python with the Jupyter engine, one of several combinations of languages and engines you can use with Quarto.
-Quarto runs each document through exactly one engine, and with the Jupyter engine, all of a document's code runs in a single kernel.
+This chapter focuses on Python with the `jupyter` engine, one of several combinations of languages and engines you can use with Quarto.
+Quarto runs each document through exactly one engine, and with the `jupyter` engine, all of a document's code runs in a single kernel.
 A document with a Python kernel therefore runs only Python: if you add a cell in another language, such as `{bash}`, Quarto doesn't execute it and shows it as plain code instead.
 
 When a project calls for more than one language, you have several options, depending on whether the languages need to share data and whether they need to be in the same document.
 
 - **Python and R, sharing objects.**
-  Any document with an `{r}` cell uses the knitr engine, which runs Python cells through the **reticulate** package in the same session as R.
+  Any document with an `{r}` cell uses the `knitr` engine, which runs Python cells through the **reticulate** package in the same session as R.
   Each language can then read the other's objects directly, as described in @sec-multiple-languages-r.
   Use this when one step of your analysis is easier in one language and the next step is easier in the other, for example fitting a model in Python and then plotting its predictions with ggplot2.
 
 
 - **Python and Observable JS.**
   `{ojs}` cells aren't run by an engine at all: Quarto passes them through to the HTML output, and they run in the reader's browser.
-  They therefore work alongside Python cells in a Jupyter document.
+  They therefore work alongside Python cells in a document that uses the `jupyter` engine.
   Use this when you want readers to interact with your results, such as filtering a table or adjusting a plot with a slider, without running a Python server.
   The two languages don't share a session, but Quarto provides an `ojs_define()` function in Python cells that passes data to OJS.
   It converts pandas data frames for you but not polars ones, so convert first, as in `ojs_define(penguins = penguins.to_pandas())`, and then use `transpose(penguins)` in an `{ojs}` cell to get one row per penguin.
 
-- **R with the Jupyter engine.**
-  The Jupyter engine isn't limited to Python.
-  If you install an R kernel, such as [IRkernel](https://irkernel.github.io/), and set `jupyter: ir` in your document header, your `{r}` cells run through Jupyter instead of knitr.
+- **R with the `jupyter` engine.**
+  The `jupyter` engine isn't limited to Python.
+  If you install an R kernel, such as [IRkernel](https://irkernel.github.io/), and set `jupyter: ir` in your document header, your `{r}` cells run through the `jupyter` engine instead of `knitr`.
   Use this if you prefer working in Jupyter notebooks and want the same tools and workflow for R as for Python.
-  However note that you lose knitr-specific features, like `df-print` and graphics devices.
+  However note that you lose `knitr`-specific features, like `df-print` and graphics devices.
 
 - **Different languages in different documents.**
-  Within a project, each document chooses its own engine, so one file can use knitr and R while another uses Jupyter and Python.
-  This book works this way: @sec-r is rendered with knitr and this chapter with Jupyter.
+  Within a project, each document chooses its own engine, so one file can use `knitr` and R while another uses `jupyter` and Python.
+  This book works this way: @sec-r is rendered with `knitr` and this chapter with `jupyter`.
   Use this when different people, or different parts of a project, work in different languages, and each part can stand on its own.
   If one document needs results from another, pass them through files, such as CSV or Parquet, written by one document and read by the other.
 

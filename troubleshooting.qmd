@@ -58,11 +58,8 @@ Include shortcodes (@sec-includes) are also resolved at this stage because they 
 It's at this stage you'll get errors about malformed YAML in your document header---these start with `ERROR: YAMLError:`.
 You can learn more about common YAML issues in @sec-yaml-errors.
 
-Each input file is only ever run through one computational engine: `knitr`, `jupyter`, or `julia`.[^troubleshooting-1]
+Each input file is only ever run through one computational engine: `knitr`, `jupyter`, or `julia`.
 With no additional information from the metadata (e.g. none of the options `engine`, `jupyter`, nor `knitr` are set), Quarto will choose the engine based on the file extension and the language of executable code cells in the document.
-
-[^troubleshooting-1]: We use lower-case engine names, e.g. `knitr` vs. Knitr, because a computational engine is more than the tool that does the execution.
-    For example, although the Jupyter project [NBClient](https://github.com/jupyter/nbclient) does the execution when the engine is `jupyter`, the `jupyter` engine also encompasses translating the `.qmd` to an `.ipynb` and back again after execution---tasks that are handled by Quarto itself.
 
 For `.qmd` documents, Quarto will use:
 

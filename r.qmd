@@ -1,8 +1,8 @@
 # Quarto and R {#sec-r}
 
-When you include R code cells in your document, Quarto uses the knitr engine to execute them.
+When you include R code cells in your document, Quarto uses the `knitr` engine to execute them.
 The basics of code cells, including syntax and common options like `echo` and `include`, are covered in @sec-code.
-This chapter covers the features specific to R and knitr.
+This chapter covers the features specific to R and the `knitr` engine.
 
 @sec-code-cell-results-r walks through the most common kinds of results R code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.
 
@@ -314,7 +314,7 @@ Common document-level execution options include the following, which take `true`
 
 Additionally, `fig-width` and `fig-height` can be set at the document level to define default figure dimensions in inches.
 
-Furthermore, the knitr engine has additional options that you can set at the document level using the `knitr` key.
+Furthermore, the `knitr` engine has additional options that you can set at the document level using the `knitr` key.
 These map directly to knitr's chunk options:
 
 ```yaml
@@ -341,13 +341,13 @@ execute:
 ---
 ```
 
-With knitr, caching works cell by cell: when you render again, only cells whose code or options have changed run again, and the rest reuse their stored results, kept in a folder next to your document (for example, `report_cache/` for `report.qmd`).
+With the `knitr` engine, caching works cell by cell: when you render again, only cells whose code or options have changed run again, and the rest reuse their stored results, kept in a folder next to your document (for example, `report_cache/` for `report.qmd`).
 Use the `dependson` cell option, listed below, when a cell should also rerun after a change in another cell it depends on.
 
 ### Cell-level execution options
 
 Individual code cells can override document-level settings.
-The knitr engine supports a large set of cell-level options.
+The `knitr` engine supports a large set of cell-level options.
 
 - Some options control code appearance:
   - `code-fold`: Collapse code into an expandable section
@@ -373,7 +373,7 @@ The knitr engine supports a large set of cell-level options.
   - `cache`: Enable caching for the cell
   - `dependson`: Specify cells this one depends on
 
-For a complete list of knitr cell options, see the [Quarto reference](https://quarto.org/docs/reference/cells/cells-knitr.html).
+For a complete list of `knitr` cell options, see the [Quarto reference](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
 ## Data frame printing {#sec-df-print-r}
 
@@ -395,7 +395,7 @@ In HTML documents, the `paged` option enables interactive tables with pagination
 
 ## Figure formats {#sec-figure-formats-r}
 
-With knitr, a *graphics device* decides how plots are saved; with Jupyter, the closest equivalent is the figure format Quarto sets when the kernel starts (@sec-figure-formats-python).
+With the `knitr` engine, a *graphics device* decides how plots are saved; with the `jupyter` engine, the closest equivalent is the figure format Quarto sets when the kernel starts (@sec-figure-formats-python).
 When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output.
 The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for Typst.
 You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.
@@ -435,7 +435,7 @@ That way, you rarely need to set `dev` differently for each format.
 
 :::
 
-While not knitr-specific, the `fig-format` option is also worth knowing about alongside `dev`.
+While not `knitr`-specific, the `fig-format` option is also worth knowing about alongside `dev`.
 It works across all Quarto engines:
 
 ```yaml
@@ -853,8 +853,8 @@ This is the quickest way to tell whether a stale `QUARTO_R` or `R_HOME` is redir
 
 ## Multiple languages {#sec-multiple-languages-r}
 
-While this chapter focuses on R, documents using the knitr engine can include code cells in other languages.
-Quarto itself does nothing special here: any document with at least one `{r}` cell is run through the knitr engine, and knitr then evaluates each non-R cell with one of its own language engines---Python, Julia, SQL, and others.
+While this chapter focuses on R, documents using the `knitr` engine can include code cells in other languages.
+Quarto itself does nothing special here: any document with at least one `{r}` cell is run through the `knitr` engine, and knitr then evaluates each non-R cell with one of its own language engines---Python, Julia, SQL, and others.
 
 For Python cells, knitr uses the [**reticulate**](https://rstudio.github.io/reticulate/) package by default, which runs R and Python in a single session.
 That means values move between the two languages: Python reads R objects through `r.`, and R reads Python objects through `py$`.
@@ -897,7 +897,7 @@ We don't recommend this, as knitr's support for Python is built around reticulat
 :::
 
 reticulate is one way to combine languages, but not the only one.
-You can also show the same task in R and Python side by side in a tabset, use `ojs_define()` to pass R data to Observable JS cells that run in the reader's browser, run R through Jupyter with an R kernel, or keep each language in its own document within a project.
+You can also show the same task in R and Python side by side in a tabset, use `ojs_define()` to pass R data to Observable JS cells that run in the reader's browser, run R through the `jupyter` engine with an R kernel, or keep each language in its own document within a project.
 @sec-multiple-languages-python describes each of these options and when to use it.
 
 For the full set of rules Quarto uses to choose an engine---including what happens in documents with no R cells at all---see @sec-engine-selection.

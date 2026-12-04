@@ -142,6 +142,7 @@ In this chapter, you'll dive into the three big components of a website:
   - URLs and paths: `_site/`, `{ base }/about.html`
 - **Italics** for occasional emphasis (e.g., "...things you *do* want") - use sparingly
 - **Tool/language capitalization**: Capitalize names such as Julia, Jupyter, Pandoc, Knitr (use lower case only when talking about particular commands, e.g., "running the pandoc command")
+  - **Exception: computational engines.** When referring to a Quarto engine, use the lower-case, code-formatted engine name: `knitr`, `jupyter`, `julia` (e.g., "the `jupyter` engine", "`knitr`-specific options"). An engine is more than the tool that executes the code (see the footnote in `code.qmd`). Keep the tool name when you mean the tool itself, e.g., a Jupyter kernel, Jupyter notebooks, or knitr's chunk options.
 - **markdown**: Use lower case "markdown" for markdown in general, including Quarto markdown and Pandoc markdown (e.g., "Quarto reads your markdown with Pandoc's markdown reader"). Capitalize "Markdown" only when you refer explicitly to John Gruber's original Markdown syntax.
 
 #### Format Terminology
