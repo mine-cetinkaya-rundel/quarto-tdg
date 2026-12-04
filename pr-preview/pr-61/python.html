@@ -446,8 +446,8 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </header>
 
 
-<p>When you include Python code cells in your document, Quarto uses the Jupyter engine to execute them. The basics of code cells, including syntax and common options like <code>echo</code> and <code>include</code>, are covered in <a href="code.html" class="quarto-xref"><span>Chapter 4</span></a>. This chapter covers the features specific to Python and Jupyter.</p>
-<p><a href="#sec-code-cell-results-python" class="quarto-xref"><span>Section 8.1</span></a> walks through the most common kinds of results Python code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.</p>
+<p>When you include Python code cells in your document, Quarto uses the Jupyter computational engine to execute them. The basics of code cells, including syntax and common options like <code>echo</code> and <code>include</code>, are covered in <a href="code.html" class="quarto-xref"><span>Chapter 4</span></a>. This chapter covers the features specific to Python and Jupyter.</p>
+<p><a href="#sec-code-cell-results-python" class="quarto-xref"><span>Section 8.1</span></a> walks through the most common kinds of results Python code cells produce (a single value, a data frame, and a plot) and the options you’re most likely to use with each.</p>
 <p>You’ll then see how parameters let one document produce many variations of a report (<a href="#sec-parameters-python" class="quarto-xref"><span>Section 8.2</span></a>). The rest of the chapter, starting with <a href="#sec-execution-options-python" class="quarto-xref"><span>Section 8.3</span></a>, covers the details of controlling Python code cells.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -460,16 +460,16 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 <div class="callout-body-container callout-body">
 <p>Remember from <a href="code.html" class="quarto-xref"><span>Chapter 4</span></a> that code cells are fenced with three backticks and then the engine name in curly braces. For example, Python code cells look like the following in a Quarto markdown (<code>.qmd</code>) file:</p>
-<div id="623e5aa7" class="cell" data-execution_count="1">
+<div id="2811598a" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Python code goes here</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
-<p>In this chapter we omit the fences around code cells in most of the examples, except for those where we want to also display and introduce the code cell options.</p>
-<p>Additionally, the examples in this chapter use four Python packages: <a href="https://github.com/mcnakhaee/palmerpenguins"><strong>palmerpenguins</strong></a> for data, <a href="https://pola.rs/"><strong>polars</strong></a> for working with data frames, <a href="https://plotnine.org/"><strong>plotnine</strong></a> for plots, and <a href="https://posit-dev.github.io/great-tables/"><strong>great_tables</strong></a> for tables. Let’s import them first:</p>
-<div id="76d82eee" class="cell" data-execution_count="2">
+<p>In this chapter, we omit the fences around code cells in most examples, except when we introduce code cell options.</p>
+<p>The examples in this chapter use four Python packages: <a href="https://github.com/mcnakhaee/palmerpenguins"><strong>palmerpenguins</strong></a> for data, <a href="https://pola.rs/"><strong>polars</strong></a> for working with data frames, <a href="https://plotnine.org/"><strong>plotnine</strong></a> for plots, and <a href="https://posit-dev.github.io/great-tables/"><strong>great_tables</strong></a> for tables. Let’s import them first:</p>
+<div id="5ea7e138" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> great_tables <span class="im">import</span> GT</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> palmerpenguins <span class="im">import</span> load_penguins</span>
@@ -478,7 +478,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> pl.from_pandas(load_penguins())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>load_penguins()</code> returns a pandas data frame, so <code>pl.from_pandas()</code> converts it to a polars data frame.</p>
-<p>When you render, Quarto starts a fresh Jupyter kernel to run this code, not the Python session you might have open in your editor, so the packages need to be installed in the Python environment Quarto uses.</p>
+<p>When you render, Quarto runs this code in a fresh Jupyter kernel. The packages therefore need to be installed in the Python environment Quarto uses.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -489,35 +489,35 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If Quarto reports <code>ModuleNotFoundError</code> even though the import works fine in your Python Console, Quarto is probably running a different Python installation or virtual environment. See <a href="#sec-environment-python" class="quarto-xref"><span>Section 8.10</span></a> for how to diagnose and fix this.</p>
-<p>If you render from Positron or VS Code, check that the interpreter selected in your editor is the one with your packages installed. If you render from a Terminal, make sure the virtual environment with your packages is activated in that Terminal before you run <code>quarto render</code>. If you use uv, you can skip activating it: <code>uv run quarto render</code> runs Quarto with your project’s environment. To make every render in a project use the same environment, wherever you start it from, set <code>QUARTO_PYTHON</code> in an <code>_environment.local</code> file (<a href="#sec-quarto-finds-python" class="quarto-xref"><span>Section 8.10.1</span></a>).</p>
+<p>If Quarto reports <code>ModuleNotFoundError</code> even though the import works in your Python console, Quarto is probably running a different Python installation or virtual environment. See <a href="#sec-environment-python" class="quarto-xref"><span>Section 8.10</span></a> for how to diagnose and fix this.</p>
+<p>If you render from Positron, check that the interpreter selected in your editor is the one with your packages installed. If you render from a terminal, make sure the virtual environment with your packages is activated in that terminal before you run <code>quarto render</code>. If you use uv, <code>uv run quarto render</code> runs Quarto with your project’s environment. To make every render in a project use the same environment, wherever you start it from, set <code>QUARTO_PYTHON</code> in an <code>_environment.local</code> file (<a href="#sec-quarto-finds-python" class="quarto-xref"><span>Section 8.10.1</span></a>).</p>
 </div>
 </div>
 <section id="sec-code-cell-results-python" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="sec-code-cell-results-python"><span class="header-section-number">8.1</span> Code cell results</h2>
 <section id="a-single-value" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="a-single-value"><span class="header-section-number">8.1.1</span> A single value</h3>
-<p>Start with a code cell that computes a single number: the average body mass of the penguins in the <strong>palmerpenguins</strong> package. Quarto shows the code followed by its result, as it would appear in a Jupyter notebook:</p>
+<p>Let’s start with a code cell that computes a single number: the average body mass of the penguins in the <strong>palmerpenguins</strong> package. Quarto shows the code followed by its result, as it would appear in a Jupyter notebook:</p>
 <div class="rendered">
-<div id="2e55cbc1" class="cell" data-execution_count="3">
+<div id="0d8b0a29" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>penguins[<span class="st">"body_mass_g"</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="36">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>4201.754385964912</code></pre>
 </div>
 </div>
 </div>
 <p>If a code cell produces multiple values, Jupyter displays the value of the last expression:</p>
 <div class="rendered">
-<div id="d00efb18" class="cell" data-execution_count="4">
+<div id="5077c5f5" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>penguins[<span class="st">"body_mass_g"</span>].mean()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>penguins[<span class="st">"body_mass_g"</span>].median()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="37">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>4050.0</code></pre>
 </div>
 </div>
 </div>
-<p>Output like this is fine for showing your work, but if a number belongs in a sentence, you don’t want to copy it out of the output by hand. Instead, save the result in a code cell and insert it into your text with inline code (<a href="code.html#sec-inline-code" class="quarto-xref"><span>Section 4.4</span></a>):</p>
-<div id="e666af70" class="cell" data-execution_count="5">
+<p>Output like this is fine for showing your work, but if a number belongs in a sentence, you don’t want to copy it out of the output by hand. Instead, you can save the result in a code cell and insert it into your text with inline code (<a href="code.html#sec-inline-code" class="quarto-xref"><span>Section 4.4</span></a>):</p>
+<div id="8a0fa419" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>avg_mass <span class="op">=</span> penguins[<span class="st">"body_mass_g"</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>The average penguin weighs <span class="in">`{python} round(avg_mass)`</span> grams.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -526,7 +526,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>The average penguin weighs 4202 grams.</p>
 </blockquote>
 <p>Because the value is computed every time you render, the sentence stays correct when the data change. If the value itself contains markdown, such as bold text, see <a href="#sec-raw-markdown-output-python" class="quarto-xref"><span>Section 8.8</span></a>.</p>
-<p>Sometimes you want Python to write more than a single value into your text, for example a bulleted list with one item per species. Print the markdown with <code>print()</code> and set <code>output: asis</code>, so that Quarto treats the result as markdown rather than code output:</p>
+<p>Sometimes you want Python to write more than a single value into your text, such as a bulleted list with one item per species. Print the markdown with <code>print()</code> and set <code>output: asis</code>, so that Quarto treats the result as markdown rather than code output:</p>
 <div class="rendered">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
@@ -546,9 +546,9 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <h3 data-number="8.1.2" class="anchored" data-anchor-id="a-data-frame"><span class="header-section-number">8.1.2</span> A data frame</h3>
 <p>Data frames are the most common result in a data analysis. By default, a data frame displays as it would in a Jupyter notebook:</p>
 <div class="rendered">
-<div id="7afe16c6" class="cell" data-execution_count="7">
+<div id="87cef163" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>penguins</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="40">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -698,63 +698,63 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 <p>Polars shows the shape of the data frame, the type of each column, and the first and last five rows as an HTML table. In formats that can’t display HTML, such as PDF, you get a plain-text version of the same table instead. <a href="#sec-df-print-python" class="quarto-xref"><span>Section 8.4</span></a> shows how to change this display, for example to show more rows.</p>
-<p>When a table is part of what you’re reporting, rather than a quick look at the data, you will want to build it explicitly. The <strong>great_tables</strong> package turns a data frame into a table you can format and style, and that works in HTML, PDF, and Word output:</p>
+<p>When a table is part of what you’re reporting, rather than a quick look at the data, you will want to build it explicitly. The <strong>great_tables</strong> package turns a data frame into a table that you can format and style for HTML, PDF, and Word output:</p>
 <div class="rendered">
-<div id="f44cad57" class="cell" data-execution_count="8">
+<div id="8ff1c0da" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>species_mass <span class="op">=</span> (</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    penguins.group_by(<span class="st">"species"</span>).agg(pl.col(<span class="st">"body_mass_g"</span>).mean()).sort(<span class="st">"species"</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>GT(species_mass).fmt_number(columns<span class="op">=</span><span class="st">"body_mass_g"</span>, decimals<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="41">
-<div id="srfwkxprus" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="cqicpqxwuw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>
-#srfwkxprus table {
+#cqicpqxwuw table {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#srfwkxprus thead, tbody, tfoot, tr, td, th { border-style: none; }
+#cqicpqxwuw thead, tbody, tfoot, tr, td, th { border-style: none; }
  tr { background-color: transparent; }
-#srfwkxprus p { margin: 0; padding: 0; }
- #srfwkxprus .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #srfwkxprus .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #srfwkxprus .gt_title { color: #333333; font-size: 125%; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #srfwkxprus .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #srfwkxprus .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #srfwkxprus .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #srfwkxprus .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #srfwkxprus .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: normal; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #srfwkxprus .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: normal; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #srfwkxprus .gt_column_spanner_outer:first-child { padding-left: 0; }
- #srfwkxprus .gt_column_spanner_outer:last-child { padding-right: 0; }
- #srfwkxprus .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
- #srfwkxprus .gt_spanner_row { border-bottom-style: hidden; }
- #srfwkxprus .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #srfwkxprus .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
- #srfwkxprus .gt_from_md> :first-child { margin-top: 0; }
- #srfwkxprus .gt_from_md> :last-child { margin-bottom: 0; }
- #srfwkxprus .gt_row { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #srfwkxprus .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #srfwkxprus .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #srfwkxprus .gt_row_group_first td { border-top-width: 2px; }
- #srfwkxprus .gt_row_group_first th { border-top-width: 2px; }
- #srfwkxprus .gt_striped { color: #333333; background-color: #F4F4F4; }
- #srfwkxprus .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #srfwkxprus .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #srfwkxprus .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #srfwkxprus .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #srfwkxprus .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #srfwkxprus .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #srfwkxprus .gt_left { text-align: left; }
- #srfwkxprus .gt_center { text-align: center; }
- #srfwkxprus .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #srfwkxprus .gt_font_normal { font-weight: normal; }
- #srfwkxprus .gt_font_bold { font-weight: bold; }
- #srfwkxprus .gt_font_italic { font-style: italic; }
- #srfwkxprus .gt_super { font-size: 65%; }
- #srfwkxprus .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #srfwkxprus .gt_asterisk { font-size: 100%; vertical-align: 0; }
+#cqicpqxwuw p { margin: 0; padding: 0; }
+ #cqicpqxwuw .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #cqicpqxwuw .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #cqicpqxwuw .gt_title { color: #333333; font-size: 125%; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #cqicpqxwuw .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #cqicpqxwuw .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #cqicpqxwuw .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #cqicpqxwuw .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #cqicpqxwuw .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: normal; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #cqicpqxwuw .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: normal; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #cqicpqxwuw .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #cqicpqxwuw .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #cqicpqxwuw .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #cqicpqxwuw .gt_spanner_row { border-bottom-style: hidden; }
+ #cqicpqxwuw .gt_group_heading { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
+ #cqicpqxwuw .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #cqicpqxwuw .gt_from_md> :first-child { margin-top: 0; }
+ #cqicpqxwuw .gt_from_md> :last-child { margin-bottom: 0; }
+ #cqicpqxwuw .gt_row { padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
+ #cqicpqxwuw .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #cqicpqxwuw .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #cqicpqxwuw .gt_row_group_first td { border-top-width: 2px; }
+ #cqicpqxwuw .gt_row_group_first th { border-top-width: 2px; }
+ #cqicpqxwuw .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #cqicpqxwuw .gt_table_body { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #cqicpqxwuw .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #cqicpqxwuw .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #cqicpqxwuw .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #cqicpqxwuw .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #cqicpqxwuw .gt_sourcenote { font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #cqicpqxwuw .gt_left { text-align: left; }
+ #cqicpqxwuw .gt_center { text-align: center; }
+ #cqicpqxwuw .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #cqicpqxwuw .gt_font_normal { font-weight: normal; }
+ #cqicpqxwuw .gt_font_bold { font-weight: bold; }
+ #cqicpqxwuw .gt_font_italic { font-style: italic; }
+ #cqicpqxwuw .gt_super { font-size: 65%; }
+ #cqicpqxwuw .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #cqicpqxwuw .gt_asterisk { font-size: 100%; vertical-align: 0; }
  
 </style>
 
@@ -786,14 +786,14 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 </div>
-<p>You can further improve this display by adding a <code>label</code> and <code>tbl-cap</code> to turn it into a numbered table with a caption that you can cross-reference (<a href="authoring.html#sec-computational-table" class="quarto-xref"><span>Section 9.7.4</span></a>). great_tables also has functions for titles, column labels, colors, and much more: the code cell returns a table, and Quarto includes it in your document.</p>
+<p>You can further improve this display by adding a <code>label</code> and <code>tbl-cap</code> to turn it into a numbered table with a caption that you can cross-reference (<a href="authoring.html#sec-computational-table" class="quarto-xref"><span>Section 9.7.4</span></a>). The <strong>great_tables</strong> package also has functions for titles, column labels, colors, and much more. The code cell returns a table, and Quarto includes it in your document.</p>
 <p>If you want readers to be able to search and sort the data themselves, you can use an interactive table such as <code>itables.show(penguins)</code>. Interactive tables only work in HTML output; <a href="#sec-interactive-output-python" class="quarto-xref"><span>Section 8.7</span></a> covers them, along with what to do when you also render to PDF or Word.</p>
 </section>
 <section id="a-plot" class="level3" data-number="8.1.3">
 <h3 data-number="8.1.3" class="anchored" data-anchor-id="a-plot"><span class="header-section-number">8.1.3</span> A plot</h3>
 <p>A code cell that creates a plot includes it in your document as an image:</p>
 <div class="rendered">
-<div id="90ea32dd" class="cell" data-execution_count="9">
+<div id="071c704e" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    ggplot(penguins, aes(x<span class="op">=</span><span class="st">"flipper_length_mm"</span>, y<span class="op">=</span><span class="st">"body_mass_g"</span>, color<span class="op">=</span><span class="st">"species"</span>))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -801,7 +801,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <div class="cell-output cell-output-stderr">
 <pre><code>/Users/mine/Desktop/posit/quarto-tdg/.venv/lib/python3.14/site-packages/plotnine/layer.py:374: PlotnineWarning: geom_point : Removed 2 rows containing missing values.</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="42">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 <figure class="figure">
 <p><img src="python_files/figure-html/cell-10-output-2.png" width="672" height="480" class="figure-img"></p>
@@ -810,7 +810,6 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 </div>
-<p>If you know ggplot2, plotnine will look familiar: it uses the same grammar of graphics, with column names given as strings and the whole expression wrapped in parentheses so it can span multiple lines.</p>
 <p>Two things stand out. First, plotnine warns about the two penguins with missing measurements. That warning is useful while you work, but you probably don’t want it in your final report. Second, the plot has no caption, and readers who can’t see it get no description of it. Code cell options take care of both:</p>
 <div class="rendered">
 <div id="cell-fig-mass-flipper" class="cell" data-execution_count="10">
@@ -825,7 +824,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> theme(figure_size<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="43">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div id="fig-mass-flipper" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot of body mass against flipper length for Adelie, Chinstrap, and Gentoo penguins, showing that penguins with longer flippers tend to be heavier.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass-flipper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -839,15 +838,15 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 </div>
 </div>
 </div>
-<p>The <code>fig-</code> prefix on the label makes the plot a numbered figure you can cross-reference with <code>@fig-mass-flipper</code> (<a href="authoring.html#sec-computational-figure" class="quarto-xref"><span>Section 9.8.2</span></a>). <code>fig-alt</code> adds alternative text and <code>warning: false</code> hides the warning.</p>
-<p>Unlike with knitr, you can’t set the size of a single plot with the <code>fig-width</code> and <code>fig-height</code> cell options. Instead, set it in your code; with plotnine, <code>theme(figure_size=(6, 4))</code> makes the plot 6 inches wide and 4 inches tall. You can set <code>fig-width</code>, <code>fig-height</code>, and <code>warning</code> for every cell in the document (<a href="#sec-execution-options-python" class="quarto-xref"><span>Section 8.3</span></a>), and plotnine uses those document-level dimensions for any plot that doesn’t set its own size.</p>
-<p>How a plot looks also depends on the <em>figure format</em>, the kind of image file Quarto asks for when your plots are saved. The defaults work well, but if you want vector output or a different resolution, see <a href="#sec-figure-formats-python" class="quarto-xref"><span>Section 8.5</span></a>. plotnine plots are static; for plots readers can hover over and zoom into, you need a different plotting library (<a href="#sec-interactive-output-python" class="quarto-xref"><span>Section 8.7</span></a>).</p>
+<p>The <code>fig-</code> prefix on the label makes the plot a numbered figure you can cross-reference with <code>@fig-mass-flipper</code> (<a href="authoring.html#sec-computational-figure" class="quarto-xref"><span>Section 9.8.2</span></a>). <code>fig-alt</code> adds alternative text, and <code>warning: false</code> hides the warning.</p>
+<p>With the Jupyter engine, you can’t set the size of a single plot with the <code>fig-width</code> and <code>fig-height</code> cell options. Instead, set it in your code; with plotnine, <code>theme(figure_size=(6, 4))</code> makes the plot 6 inches wide and 4 inches tall. You can set <code>fig-width</code>, <code>fig-height</code>, and <code>warning</code> for every cell in the document (<a href="#sec-execution-options-python" class="quarto-xref"><span>Section 8.3</span></a>), and plotnine uses those document-level dimensions for any plot that doesn’t set its own size.</p>
+<p>How a plot looks also depends on the <em>figure format</em>: the kind of image file Quarto requests when saving your plots. The defaults work well, but if you want vector output or a different resolution, see <a href="#sec-figure-formats-python" class="quarto-xref"><span>Section 8.5</span></a>. Plots made with plotnine are static; for plots readers can hover over and zoom into, you need a different plotting library (<a href="#sec-interactive-output-python" class="quarto-xref"><span>Section 8.7</span></a>).</p>
 </section>
 </section>
 <section id="sec-parameters-python" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="sec-parameters-python"><span class="header-section-number">8.2</span> Parameters</h2>
 <p>Every example so far has summarized all the penguins at once. Suppose you want the same report for each species instead: the same table, plot, and sentences, but for Adelie, Chinstrap, and Gentoo penguins separately. You could make three copies of the document and edit each one, but then every later change has to be made three times. Parameters let you write the document once and choose which variation to produce when you render it.</p>
-<p>With the Jupyter engine, you define parameters in a code cell, rather than in the YAML header. Assign each parameter a default value, and add the <code>parameters</code> tag so that Quarto knows which cell holds them:</p>
+<p>With the Jupyter engine, you define parameters in a code cell by assigning each parameter a default value, and adding the <code>parameters</code> tag to the code cell:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| tags: [parameters]</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>species <span class="op">=</span> <span class="st">"Adelie"</span></span>
@@ -855,7 +854,7 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>show_details <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This follows the conventions of <a href="https://papermill.readthedocs.io/">Papermill</a>, a tool for parameterizing Jupyter notebooks. Parameters are ordinary Python variables, so you use them by name in both code cells and inline code:</p>
-<div id="dc87af20" class="cell" data-execution_count="11">
+<div id="8aed2619" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>penguins.<span class="bu">filter</span>((pl.col(<span class="st">"species"</span>) <span class="op">==</span> species) <span class="op">&amp;</span> (pl.col(<span class="st">"year"</span>) <span class="op">==</span> year))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>This report covers <span class="in">`{python} species`</span> penguins observed in <span class="in">`{python} year`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -864,10 +863,10 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> show_details:</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    display(penguins.<span class="bu">filter</span>(pl.col(<span class="st">"species"</span>) <span class="op">==</span> species).describe())</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>display()</code> is available in every Jupyter kernel, and is needed here because a value inside an <code>if</code> block isn’t the last expression in the cell, so Jupyter wouldn’t otherwise show it.</p>
+<p>Here, you need <code>display()</code> to show the result because Jupyter doesn’t automatically display the value of an expression inside an <code>if</code> block.</p>
 <p>You can override the default values from the command line using the <code>-P</code> flag:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render report.qmd <span class="at">-P</span> species:Gentoo <span class="at">-P</span> year:2009</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quarto adds a new cell, tagged <code>injected-parameters</code>, right after your <code>parameters</code> cell, which assigns the new values. Since it runs after your defaults, its values win. Overriding parameters requires the <strong>papermill</strong> package to be installed in the Python environment Quarto uses; if it isn’t, Quarto stops with an error asking you to install it.</p>
+<p>Quarto adds a new cell, tagged <code>injected-parameters</code>, right after your <code>parameters</code> cell. The new cell assigns the supplied values, overriding your defaults. Overriding parameters requires the <strong>papermill</strong> package to be installed in the Python environment Quarto uses; if it isn’t, Quarto stops with an error asking you to install it.</p>
 <p>To keep a set of parameter values together, you can put them in a YAML file:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -890,11 +889,11 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>However you set them, parameters reach your document through YAML serialization. Every value must therefore be something YAML can represent: strings, numbers, booleans, and lists or nested maps of those. You cannot pass Python objects as parameters—a data frame, a fitted model, or a function will not survive the trip.</p>
+<p>However you set them, parameters reach your document through YAML serialization. Every value must therefore be something YAML can represent: a string, number, boolean, or a list or nested map of these types. You cannot pass Python objects as parameters—a data frame, a fitted model, or a function will not survive the trip.</p>
 <p>When a parameter needs to stand in for a complex object, pass a value that identifies it instead: a file path, a database query, or an ID that the document uses to load the object itself.</p>
 </div>
 </div>
-<p>You’ve now seen the most common things Python code cells produce: values you can weave into your text, data frames and tables, plots, and reports that vary with parameters. In each case, the defaults give you a working document, and a few options get you closer to what you want. The rest of this chapter collects the details behind those options, from execution options and figure formats to rendering and the Python environment Quarto runs in.</p>
+<p>You’ve now seen how to work with the most common results of Python code cells—single values, data frames and tables, and plots—and how to create reports that vary with parameters. In each case, the defaults give you a working document, and a few options get you closer to what you want. The rest of this chapter collects the details behind those options, from execution options and figure formats to rendering and the Python environment Quarto runs in.</p>
 </section>
 <section id="sec-execution-options-python" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="sec-execution-options-python"><span class="header-section-number">8.3</span> Execution</h2>
@@ -916,8 +915,8 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <li><code>error</code>: Whether to include errors (without halting)</li>
 <li><code>include</code>: Whether to include any output at all</li>
 </ul>
-<p>Additionally, <code>fig-width</code> and <code>fig-height</code> can be set at the document level to define default figure dimensions in inches. With the Jupyter engine, these are only available at the document level, because Quarto passes them to the kernel when it starts, before any cell runs. It sets them as matplotlib’s defaults, which libraries built on matplotlib, such as seaborn, follow, and it also stores them in the <code>QUARTO_FIG_WIDTH</code> and <code>QUARTO_FIG_HEIGHT</code> environment variables, which plotnine reads.</p>
-<p>Furthermore, the <code>jupyter</code> key in your document header chooses which Jupyter kernel runs your code:</p>
+<p>Additionally, <code>fig-width</code> and <code>fig-height</code> can be set at the document level to define default figure dimensions in inches. With the Jupyter engine, these are only available at the document level because Quarto passes them to the kernel when it starts, before any cell runs. Quarto sets them as matplotlib’s defaults, which also apply to libraries built on matplotlib, such as seaborn. It also stores them in the <code>QUARTO_FIG_WIDTH</code> and <code>QUARTO_FIG_HEIGHT</code> environment variables, which plotnine reads.</p>
+<p>The <code>jupyter</code> option in your document header selects the Jupyter kernel that runs your code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Document</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
@@ -942,7 +941,7 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 </ul></li>
 <li>Some control the output:
 <ul>
-<li><code>output</code>: Whether and how to show results (<code>true</code>, <code>false</code>, or <code>asis</code> to indicate that the output is raw markdown and should not have any of Quarto’s standard enclosing markdown)</li>
+<li><code>output</code>: Whether and how to show results (<code>true</code>, <code>false</code>, or <code>asis</code> for raw markdown without Quarto’s standard output containers)</li>
 <li><code>warning</code>: Whether to include warnings</li>
 <li><code>error</code>: Whether to include errors (without halting)</li>
 </ul></li>
@@ -960,20 +959,20 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <section id="sec-df-print-python" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="sec-df-print-python"><span class="header-section-number">8.4</span> Data frame printing</h2>
 <p>Quarto’s <code>df-print</code> option only applies to the knitr engine (<a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>). With Jupyter, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.</p>
-<p>For polars, you control the display with <code>pl.Config</code>. For example, to show more rows and widen string columns throughout a document, set them in a code cell near the top:</p>
-<div id="e066c120" class="cell" data-execution_count="12">
+<p>For polars, you control the display with <code>pl.Config</code>. For example, to show more rows and widen string columns throughout a document, use these settings in a code cell near the top:</p>
+<div id="ac02fbdf" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pl.Config.set_tbl_rows(<span class="dv">20</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pl.Config.set_fmt_str_lengths(<span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>To change the display for a single result only, use <code>pl.Config</code> as a context manager:</p>
-<div id="e9475e98" class="cell" data-execution_count="13">
+<div id="16c07626" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pl.Config(tbl_rows<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    display(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="sec-figure-formats-python" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="sec-figure-formats-python"><span class="header-section-number">8.5</span> Figure formats</h2>
-<p>Unlike with R and knitr, there are no graphics devices with Jupyter (<a href="r.html#sec-figure-formats-r" class="quarto-xref"><span>Section 7.5</span></a>). Instead, Quarto tells the kernel which file format to save figures in when it starts. It sets the format for matplotlib, which libraries built on it, such as seaborn, follow, and it also stores the format in the <code>QUARTO_FIG_FORMAT</code> environment variable, which plotnine reads.</p>
+<p>Jupyter doesn’t use graphics devices like those in R and knitr (<a href="r.html#sec-figure-formats-r" class="quarto-xref"><span>Section 7.5</span></a>). Instead, when Quarto starts the kernel, it tells the kernel which file format to use when saving figures. Quarto sets the format for matplotlib, which also applies to libraries built on it, such as seaborn. It also stores the format in the <code>QUARTO_FIG_FORMAT</code> environment variable, which plotnine reads.</p>
 <p>You control this with the <code>fig-format</code> option, which works across all Quarto engines:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
@@ -1020,14 +1019,14 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># HTML-specific code</span></span>
 <span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    ...</span>
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Because Quarto only sets <code>QUARTO_EXECUTE_INFO</code> while rendering, this code fails when you run it interactively. If you want the cell to also work in your editor, check for the variable first with <code>os.environ.get("QUARTO_EXECUTE_INFO")</code>, and fall back to a default format when it’s missing.</p>
+<p>Because Quarto only sets <code>QUARTO_EXECUTE_INFO</code> while rendering, this code fails when you run it interactively. If you want the cell to work in your editor too, check for the variable first with <code>os.environ.get("QUARTO_EXECUTE_INFO")</code>, and fall back to a default format when it’s missing.</p>
 <!-- No python counterpart. -->
 <!-- The R chapter shows `knitr::pandoc_to()` here. -->
 </section>
 <section id="sec-interactive-output-python" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="sec-interactive-output-python"><span class="header-section-number">8.7</span> Interactive output</h2>
 <p>Many Python packages produce interactive HTML output—plots, tables, maps—that Jupyter knows how to display. Import the package and call the function as you would in a Jupyter notebook. For example, you can use code cells that produce interactive plots with <a href="https://plotly.com/python/">plotly</a>:</p>
-<div id="029269c9" class="cell" data-execution_count="14">
+<div id="94c95794" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>px.scatter(</span>
@@ -1038,20 +1037,20 @@ Figure&nbsp;8.1: Penguins with longer flippers tend to be heavier.
 <span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Or interactive tables with <a href="https://mwouts.github.io/itables/">itables</a>:</p>
-<div id="f210eee3" class="cell" data-execution_count="15">
+<div id="ce1001d6" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itables <span class="im">import</span> show</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>show(penguins, pageLength<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Or interactive maps with <a href="https://ipyleaflet.readthedocs.io/">ipyleaflet</a>, one of many packages built on <a href="https://ipywidgets.readthedocs.io/">Jupyter Widgets</a>:</p>
-<div id="96be9378" class="cell" data-execution_count="16">
+<div id="89fadd5c" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> ipyleaflet <span class="im">import</span> Map, Marker</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Map(center<span class="op">=</span>(<span class="fl">40.73</span>, <span class="op">-</span><span class="fl">73.99</span>), zoom<span class="op">=</span><span class="dv">12</span>)</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>m.add(Marker(location<span class="op">=</span>(<span class="fl">40.73</span>, <span class="op">-</span><span class="fl">73.99</span>), title<span class="op">=</span><span class="st">"New York City"</span>))</span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>m</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>It is important to note that interactive output only works in HTML output formats. A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports. Most interactive packages only provide an HTML version and a plain-text description, so when you render to PDF or Word you won’t see an error, but you will get a line of text like <code>Map(center=[40.73, -73.99], ...)</code> or nothing at all, rather than a plot, table, or map.</p>
+<p>Interactive output only works in HTML output formats. A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports. Most interactive packages only provide an HTML version and a plain-text description. When you render to PDF or Word, you won’t see an error, but you will get a line of text like <code>Map(center=[40.73, -73.99], ...)</code> or nothing at all, rather than a plot, table, or map.</p>
 <p>To provide something better, use the format information from <a href="#sec-conditional-execution-python" class="quarto-xref"><span>Section 8.6</span></a> to include interactive output only in HTML, falling back to a static plot or table for other formats. For example, show an itables table in HTML and a great_tables table everywhere else, or a plotly plot in HTML and its plotnine equivalent everywhere else.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1102,7 +1101,7 @@ Mean body mass: 3733 grams.
 
 Mean body mass: 5076 grams.</code></pre>
 </div>
-<p>Separating each piece of output with a blank line is important: <code>print()</code> adds one newline, and the extra <code>\n</code> gives the second one, which tells Quarto to treat the heading and the paragraph as distinct markdown blocks rather than running them together.</p>
+<p>Separate each piece of output with a blank line so Quarto treats the heading and the paragraph as distinct markdown blocks. <code>print()</code> adds one newline, and the extra <code>\n</code> adds the second one needed for a blank line.</p>
 <p>Figures and tables can be part of the loop too. Instead of <code>print()</code>, use <code>display()</code> for each piece: wrap markdown in <code>Markdown()</code> from <code>IPython.display</code>, and pass plots and tables to <code>display()</code> directly:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
@@ -1119,8 +1118,8 @@ Mean body mass: 5076 grams.</code></pre>
 <p>The <code>\n</code> at the start of each heading matters for the same reason as before: it puts a blank line between the previous plot and the heading, so the heading isn’t run together with the image. Keep <code>output: asis</code>: without it, the headings still render, but they stay inside the cell’s output, so they don’t become sections of your document or appear in its table of contents. What a loop can’t do is give each figure its own label for cross-referencing, because <code>label</code> is a cell option that applies to the whole cell.</p>
 <p>If you only need a piece of markdown as a cell’s result, rather than a whole cell’s printed output, you can also return a <code>Markdown</code> object from <code>IPython.display</code>, such as <code>Markdown(f"**{species}** penguins")</code>. Quarto treats it as markdown even without <code>output: asis</code>.</p>
 <p><code>Markdown()</code> is also how you get markdown from inline code. By default, Quarto treats the result of inline code as plain text, so markdown inside the value shows up literally. If <code>x</code> is <code>"**Gentoo**"</code>, then <code>`{python} x`</code> shows the asterisks rather than bold text, while <code>`{python} Markdown(x)`</code> shows <strong>Gentoo</strong>.</p>
-<p>Often you don’t need to: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold, and inline code also works inside math and link URLs as it is. <code>Markdown()</code> is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
-<div id="c3dda667" class="cell" data-execution_count="17">
+<p>Often you don’t need <code>Markdown()</code>: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold. Inline code also works inside math and link URLs without <code>Markdown()</code>. <code>Markdown()</code> is for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
+<div id="bee568db" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>heaviest <span class="op">=</span> species_mass.sort(<span class="st">"body_mass_g"</span>, descending<span class="op">=</span><span class="va">True</span>)[<span class="st">"species"</span>][<span class="dv">0</span>]</span>
@@ -1219,7 +1218,7 @@ Mean body mass: 5076 grams.</code></pre>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview analysis.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This lets you keep your analysis as a plain Python script that can also be run with <code>python analysis.py</code> or interactively, cell by cell, in your editor. Quarto can also render Jupyter notebooks (<code>.ipynb</code> files) directly, with one important difference: by default, it doesn’t run the code in a notebook. Instead, it uses the outputs already saved in the notebook, so the rendered document shows whatever results were there when you last ran it. To have Quarto run the code when it renders, add the <code>--execute</code> flag:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render analysis.ipynb <span class="at">--execute</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You can also specify this behavior within the notebook’s YAML front matter, which goes in a Raw cell at the top of the notebook, to make this the default for that notebook:</p>
+<p>To make this the default for a notebook, set the option in its document header:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>notebook.ipynb</strong></pre>
@@ -1263,11 +1262,11 @@ Mean body mass: 5076 grams.</code></pre>
 <span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>      <span class="ex">Kernels:</span> python3</span>
 <span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="ex">[✓]</span> Checking Jupyter engine render....OK</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If the Python path shown doesn’t match what you expect, that’s likely the source of any “module not found” or version mismatch issues. A common cause is a Terminal where the virtual environment isn’t activated, or where a different one is.</p>
+<p>If the Python path shown doesn’t match what you expect, that’s likely the source of any “module not found” or version mismatch issues. A common cause is a terminal where the intended virtual environment isn’t activated or a different one is active.</p>
 </section>
 <section id="sec-diagnosing-env-python" class="level3" data-number="8.10.2">
 <h3 data-number="8.10.2" class="anchored" data-anchor-id="sec-diagnosing-env-python"><span class="header-section-number">8.10.2</span> Diagnosing environment issues</h3>
-<p>When Quarto renders a document, it starts a fresh Jupyter kernel. This kernel might use a different Python installation or virtual environment than what you use interactively. In particular, packages you’ve installed in one environment are not available in another, and environment variables like <code>PATH</code> may also differ.</p>
+<p>When Quarto renders a document, it starts a fresh Jupyter kernel. This kernel might use a different Python installation or virtual environment from the one you use interactively. In particular, packages you’ve installed in one environment are not available in another, and environment variables like <code>PATH</code> may also differ.</p>
 <p>Add a code cell to your document that outputs your session information:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -1280,10 +1279,10 @@ Mean body mass: 5076 grams.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> version</span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>version(<span class="st">"polars"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compare either output with your interactive Python session to identify discrepancies. If <code>sys.executable</code> differs, that explains missing packages; see <a href="#sec-quarto-finds-python" class="quarto-xref"><span>Section 8.10.1</span></a> for how to control which Python installation Quarto uses.</p>
+<p>Compare these results with those from your interactive Python session to identify discrepancies. If <code>sys.executable</code> differs, that explains missing packages; see <a href="#sec-quarto-finds-python" class="quarto-xref"><span>Section 8.10.1</span></a> for how to control which Python installation Quarto uses.</p>
 <p>You can watch Quarto perform the search described in <a href="#sec-quarto-finds-python" class="quarto-xref"><span>Section 8.10.1</span></a> by adding <code>--log-level debug</code> to <code>quarto check</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check jupyter <span class="at">--log-level</span> debug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The output names each Python executable Quarto tries, in order, which one it found, and which kernel it prefers (the output below is trimmed):</p>
+<p>The output lists the Python executables Quarto tries in order, identifies the one it finds, and names the kernel it prefers (the output below is trimmed):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Quarto</span> version: 1.11.9</span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Quarto</span> 1.11.9</span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Looking</span> for Python binaries and Jupyter capabilities.</span>
@@ -1300,33 +1299,12 @@ Mean body mass: 5076 grams.</code></pre>
 </section>
 <section id="sec-multiple-languages-python" class="level2" data-number="8.11">
 <h2 data-number="8.11" class="anchored" data-anchor-id="sec-multiple-languages-python"><span class="header-section-number">8.11</span> Multiple languages</h2>
-<p>While this chapter focuses on Python with the Jupyter engine, that’s only one of the combinations of languages and engines Quarto supports. Quarto runs each document through exactly one engine, and with the Jupyter engine, all of a document’s code runs in a single kernel. A document with a Python kernel therefore runs only Python: if you add a cell in another language, such as <code>{bash}</code>, Quarto doesn’t execute it and shows it as plain code instead.</p>
+<p>This chapter focuses on Python with the Jupyter engine, one of several combinations of languages and engines you can use with Quarto. Quarto runs each document through exactly one engine, and with the Jupyter engine, all of a document’s code runs in a single kernel. A document with a Python kernel therefore runs only Python: if you add a cell in another language, such as <code>{bash}</code>, Quarto doesn’t execute it and shows it as plain code instead.</p>
 <p>When a project calls for more than one language, you have several options, depending on whether the languages need to share data and whether they need to be in the same document.</p>
 <ul>
 <li><p><strong>Python and R, sharing objects.</strong> Any document with an <code>{r}</code> cell uses the knitr engine, which runs Python cells through the <strong>reticulate</strong> package in the same session as R. Each language can then read the other’s objects directly, as described in <a href="r.html#sec-multiple-languages-r" class="quarto-xref"><span>Section 7.11</span></a>. Use this when one step of your analysis is easier in one language and the next step is easier in the other, for example fitting a model in Python and then plotting its predictions with ggplot2.</p></li>
-<li><p><strong>Python and R, side by side.</strong> You can use the same knitr setup without passing anything between the languages, with each language doing its own work. This is useful when you want to show the same task in both languages, as in teaching materials or documentation for a tool with both R and Python interfaces, like plotnine and ggplot2 or great_tables and gt. Tabsets work well for this, letting readers pick their language:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>::: panel-tabset</span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## R</span></span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Python</span></span>
-<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> palmerpenguins <span class="im">import</span> load_penguins</span>
-<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> pl.from_pandas(load_penguins())</span>
-<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>penguins[<span class="st">"body_mass_g"</span>].mean()</span>
-<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Each language loads its own copy of the data, so neither depends on the other. Keep in mind that the Python cells still run through reticulate, not Jupyter, so the Jupyter-specific features in this chapter, like the <code>parameters</code> tag and the <code>jupyter</code> key, don’t apply.</p></li>
 <li><p><strong>Python and Observable JS.</strong> <code>{ojs}</code> cells aren’t run by an engine at all: Quarto passes them through to the HTML output, and they run in the reader’s browser. They therefore work alongside Python cells in a Jupyter document. Use this when you want readers to interact with your results, such as filtering a table or adjusting a plot with a slider, without running a Python server. The two languages don’t share a session, but Quarto provides an <code>ojs_define()</code> function in Python cells that passes data to OJS. It converts pandas data frames for you but not polars ones, so convert first, as in <code>ojs_define(penguins = penguins.to_pandas())</code>, and then use <code>transpose(penguins)</code> in an <code>{ojs}</code> cell to get one row per penguin.</p></li>
-<li><p><strong>R with the Jupyter engine.</strong> The Jupyter engine isn’t limited to Python. If you install an R kernel, such as <a href="https://irkernel.github.io/">IRkernel</a>, and set <code>jupyter: ir</code> in your document header, your <code>{r}</code> cells run through Jupyter instead of knitr. Use this if you prefer working in Jupyter notebooks and want the same tools and workflow, like the <code>parameters</code> tag, for R as for Python. You lose knitr-specific features, like <code>df-print</code> and graphics devices.</p></li>
+<li><p><strong>R with the Jupyter engine.</strong> The Jupyter engine isn’t limited to Python. If you install an R kernel, such as <a href="https://irkernel.github.io/">IRkernel</a>, and set <code>jupyter: ir</code> in your document header, your <code>{r}</code> cells run through Jupyter instead of knitr. Use this if you prefer working in Jupyter notebooks and want the same tools and workflow for R as for Python. However note that you lose knitr-specific features, like <code>df-print</code> and graphics devices.</p></li>
 <li><p><strong>Different languages in different documents.</strong> Within a project, each document chooses its own engine, so one file can use knitr and R while another uses Jupyter and Python. This book works this way: <a href="r.html" class="quarto-xref"><span>Chapter 7</span></a> is rendered with knitr and this chapter with Jupyter. Use this when different people, or different parts of a project, work in different languages, and each part can stand on its own. If one document needs results from another, pass them through files, such as CSV or Parquet, written by one document and read by the other.</p></li>
 </ul>
 <p>For the full set of rules Quarto uses to choose an engine—including what happens in documents with no Python cells at all—see <a href="troubleshooting.html#sec-engine-selection" class="quarto-xref"><span>Section 18.2.1</span></a>.</p>
