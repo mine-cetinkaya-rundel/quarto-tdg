@@ -475,6 +475,7 @@ knitr::pandoc_to("typst")
 
 Quarto also exposes format information through the `QUARTO_EXECUTE_INFO` environment variable, which it sets during rendering.
 For more information, see the Quarto documentation on [execution context information](https://quarto.org/docs/advanced/quarto-execute-info.html).
+The variable holds the path to a JSON file, which `jsonlite::fromJSON()` can read directly:
 
 ```{{r}}
 info <- jsonlite::fromJSON(Sys.getenv("QUARTO_EXECUTE_INFO"))
@@ -484,6 +485,8 @@ if (format_name == "html") {
   # HTML-specific code
 }
 ```
+
+Because Quarto only sets `QUARTO_EXECUTE_INFO` while rendering, this code fails when you run it interactively: `Sys.getenv()` returns an empty string, and `fromJSON()` stops with a parse error.
 
 This provides finer-grained format details than `knitr::pandoc_to()`, such as sub-format identifiers and format options.
 
@@ -874,5 +877,9 @@ R and Python are then fully independent: `r.` and `py$` are unavailable, and you
 We don't recommend this, as knitr's support for Python is built around reticulate and much of it doesn't apply without it.
 
 :::
+
+reticulate is one way to combine languages, but not the only one.
+You can also show the same task in R and Python side by side in a tabset, use `ojs_define()` to pass R data to Observable JS cells that run in the reader's browser, run R through Jupyter with an R kernel, or keep each language in its own document within a project.
+@sec-multiple-languages-python describes each of these options and when to use it.
 
 For the full set of rules Quarto uses to choose an engine---including what happens in documents with no R cells at all---see @sec-engine-selection.

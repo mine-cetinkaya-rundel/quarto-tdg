@@ -852,7 +852,8 @@ When a project calls for more than one language, you have several options, depen
   `{ojs}` cells aren't run by an engine at all: Quarto passes them through to the HTML output, and they run in the reader's browser.
   They therefore work alongside Python cells in a Jupyter document.
   Use this when you want readers to interact with your results, such as filtering a table or adjusting a plot with a slider, without running a Python server.
-  The two languages don't share a session; to give OJS your data, write it to a file in a Python cell and read that file in an OJS cell with `FileAttachment()`.
+  The two languages don't share a session, but Quarto provides an `ojs_define()` function in Python cells that passes data to OJS.
+  It converts pandas data frames for you but not polars ones, so convert first, as in `ojs_define(penguins = penguins.to_pandas())`, and then use `transpose(penguins)` in an `{ojs}` cell to get one row per penguin.
 
 - **R with the Jupyter engine.**
   The Jupyter engine isn't limited to Python.
