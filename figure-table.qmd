@@ -1420,13 +1420,15 @@ Bill length and depth of penguins
 
 ![Dark theme](images/figure-table-light-dark-dark.png){#fig-light-dark-dark .border .p-3 fig-alt="The same sentence and scatterplot, with white axes and text on a dark gray page."}
 
-A figure with light and dark renderings: (a) the page in the light theme and (b) the page in the dark theme. Light and dark versions switch only in HTML formats.
+A figure with light and dark renderings: (a) the page in the light theme and (b) the page in the dark theme. Light and dark versions switch only in formats with a light and dark toggle, like `html`.
 
 :::
 
-In other formats, Quarto keeps only the light rendering of a code cell.
-For markdown images, both versions appear.
-To hide the dark version in other formats, wrap it in a `::: {.content-visible when-format="html"}` fenced div (see [Conditional Content](https://quarto.org/docs/authoring/conditional.html) in the Quarto documentation).
+Formats without a toggle show one version, the light one by default.
+In `typst` and `revealjs`, set `brand-mode: dark` to show the dark one instead (@sec-typst-fonts-colors).
+For a code cell with `renderings`, Quarto keeps only that version.
+For markdown images, `revealjs` also shows only that version, but formats that aren't HTML, like `typst`, show both.
+To hide one of them in those formats, wrap it in a `::: {.content-visible when-format="html"}` fenced div (see [Conditional Content](https://quarto.org/docs/authoring/conditional.html) in the Quarto documentation).
 
 The `.light-content` and `.dark-content` classes work on any element, not only images.
 
