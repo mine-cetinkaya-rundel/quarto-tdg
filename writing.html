@@ -85,7 +85,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cc715f85c37742aef90c665a2f7689fb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-572ec528932aebc86ecfad8d321d14c7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -424,18 +424,19 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>Beyond the document header and executable code cells, the content of a Quarto document is written in markdown. But not just any flavor of markdown, Quarto’s own flavor called <strong>Quarto markdown</strong>. In this chapter, you’ll learn just enough about Quarto markdown to get you writing simple documents right away. We’ll tease you with some of the rich content you can create with Quarto markdown, but delay a comprehensive coverage of things like equations, cross-references, citations, callouts, figures and tables to <a href="authoring.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
 <section id="basics" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="basics"><span class="header-section-number">3.1</span> Basics</h2>
-<p>Markdown is a plaintext syntax for describing document structure. Here’s some example markdown in a Quarto document:</p>
+<p>Markdown is a plaintext syntax for describing document structure. Here’s the first section of <code>mochi.qmd</code>, the document from <a href="tools.html" class="quarto-xref"><span>Chapter 2</span></a>:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
-<pre><strong>document.qmd</strong></pre>
+<pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="document.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## My First Section</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="mochi.qmd"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why I counted</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>This is the first paragraph with some **bold text** and _italic text_.</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>You can also include <span class="in">`code`</span> to show function names or variables.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Here's a second paragraph with a <span class="co">[</span><span class="ot">link to Quarto</span><span class="co">](https://quarto.org)</span>.</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>You might also want to use _italic text_ for emphasis.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Our cat, **Mochi**, wakes us up before the alarm most mornings.</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>It _feels_ like it gets earlier every week, so in February I wrote down the time of the first meow.</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>In the analysis, I call the minutes between the first meow and the alarm <span class="in">`early`</span>.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Cats are <span class="co">[</span><span class="ot">crepuscular</span><span class="co">](https://en.wikipedia.org/wiki/Crepuscular_animal)</span>: they are most active at dawn and dusk.</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Mochi's dawn starts well before ours.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Markdown is a popular format, so the syntax above may be familiar. You’ve likely used it if you’ve opened an issue on Github, or formatted some text in a Discord post. However, as markdown’s popularity has grown, so has the number of variants, or flavors, of the syntax.</p>
 <p>The example above illustrates components of markdown syntax that are common across many markdown variants:</p>
@@ -448,7 +449,20 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <li><p>Links: text inside square brackets (<code>[]</code>) followed by a URL in parentheses (<code>()</code>)</p></li>
 </ul>
 <p>When rendered the structure described by markdown is translated to the relevant components in the target format, e.g.&nbsp;HTML tags for <code>format: html</code>, or Typst functions for <code>format: typst</code>.</p>
-<p><a href="#fig-writing-basics-document" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows <code>document.qmd</code> rendered with <code>format: html</code> and with <code>format: typst</code>.</p>
+<p><a href="#fig-writing-basics-document" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows this section of <code>mochi.qmd</code> rendered with <code>format: html</code> and with <code>format: typst</code>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[CVW] Retake both screenshots from <code>_examples/mochi/markdown/mochi.qmd</code>, cropped to the <code>#why-i-counted</code> section (<code>screenshots.yml</code> for html, <code>screenshots-typst.yml</code> for typst). Update the alt text. Then <code>_examples/writing/basics/</code> is no longer used.</p>
+</div>
+</div>
 <div id="fig-writing-basics-document" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-writing-basics-document-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -482,34 +496,35 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-writing-basics-document-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: <code>document.qmd</code> rendered to two formats.
+Figure&nbsp;3.1: The first section of <code>mochi.qmd</code> rendered to two formats.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="features-of-quarto-markdown" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="features-of-quarto-markdown"><span class="header-section-number">3.2</span> Features of Quarto markdown</h2>
-<p>Describing basic document structure, like headings and paragraphs, and simple text formatting is enough to get started with Quarto. But you may soon be looking for richer content like tables, figures, code blocks, citations, and cross-references. Adding these components is a matter of adding the appropriate Quarto markdown. As a teaser, here’s an example contains a callout and a cross-reference:</p>
+<p>Describing basic document structure, like headings and paragraphs, and simple text formatting is enough to get started with Quarto. But you may soon be looking for richer content like tables, figures, code blocks, citations, and cross-references. Adding these components is a matter of adding the appropriate Quarto markdown. As a teaser, here’s another excerpt from <code>mochi.qmd</code> that contains a callout and a cross-reference:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
-<pre><strong>document.qmd</strong></pre>
+<pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="document.qmd"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-caution}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Preliminary Data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="mochi.qmd"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mochi and the sunrise</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>These results are preliminary and subject to change. Use caution when drawing conclusions.</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>@fig-response shows a notable decline in the survey response rate over time.</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="al">![Survey response rate over time](images/response.png)</span>{#fig-response}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>In Corvallis, sunrise moved about 38 minutes earlier over February.</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>Mochi moved about 30 minutes earlier.</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Don't be fooled by @fig-mochi. By 6:00, Mochi is wide awake.</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="al">![Mochi, resting after a hard morning's work.](https://quarto-tdg.org/mochi.jpg)</span>{#fig-mochi width="60%"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>It is important to remember that Quarto markdown is a specific flavor of markdown—although it shares much of its syntax with other variants you shouldn’t expect a component of any arbitrary markdown variant to work with Quarto.</p>
 <p>The above example illustrates two pieces of syntax you’ll see often in Quarto markdown that you might not have seen in other variants:</p>
 <ul>
-<li><p>Attributes: additional metadata for a component specified inside curly braces, e.g the <code>{#fig-repsonse}</code> on the image. You’ll see lots of examples in <a href="authoring.html" class="quarto-xref"><span>Chapter 9</span></a>, and can specifically learn more in <a href="authoring.html#tip-attributes" class="quarto-xref">Tip&nbsp;<span>9.1</span></a>.</p></li>
+<li><p>Attributes: additional metadata for a component specified inside curly braces, e.g the <code>{#fig-mochi width="60%"}</code> on the image. You’ll see lots of examples in <a href="authoring.html" class="quarto-xref"><span>Chapter 9</span></a>, and can specifically learn more in <a href="authoring.html#tip-attributes" class="quarto-xref">Tip&nbsp;<span>9.1</span></a>.</p></li>
 <li><p>Fenced divs: blocks of content inside colon delimited sections, often with attributes attached, e.g.&nbsp;the callout:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-caution}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Content</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Fenced divs are used in Quarto to implement lots of different block level treatments: callouts, figure or table panels, and complex layouts.</p></li>
