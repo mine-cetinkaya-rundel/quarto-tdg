@@ -8,7 +8,7 @@
 
 <meta name="author" content="Mine Çetinkaya-Rundel and Charlotte Wickham">
 
-<title>11&nbsp; Computational figures and tables – Quarto: The Practical Guide</title>
+<title>11&nbsp; Computational output – Quarto: The Practical Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -85,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-572ec528932aebc86ecfad8d321d14c7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cc715f85c37742aef90c665a2f7689fb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +158,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./content.html">Content</a></li><li class="breadcrumb-item"><a href="./figure-table-computational.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational figures and tables</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./content.html">Content</a></li><li class="breadcrumb-item"><a href="./figure-table-computational.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational output</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -272,7 +291,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./figure-table-computational.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational figures and tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational output</span></span></a>
   </div>
 </li>
       </ul>
@@ -392,23 +411,33 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <ul class="collapse">
   <li><a href="#fenced-div-syntax" id="toc-fenced-div-syntax" class="nav-link" data-scroll-target="#fenced-div-syntax"><span class="header-section-number">11.1.1</span> Fenced div syntax</a></li>
   </ul></li>
-  <li><a href="#sec-figtab-figures" id="toc-sec-figtab-figures" class="nav-link" data-scroll-target="#sec-figtab-figures"><span class="header-section-number">11.2</span> Figures</a>
+  <li><a href="#sec-computational-figures" id="toc-sec-computational-figures" class="nav-link" data-scroll-target="#sec-computational-figures"><span class="header-section-number">11.2</span> Figures</a>
   <ul class="collapse">
   <li><a href="#default-figure-size" id="toc-default-figure-size" class="nav-link" data-scroll-target="#default-figure-size"><span class="header-section-number">11.2.1</span> Default figure size</a></li>
   <li><a href="#sec-figure-size" id="toc-sec-figure-size" class="nav-link" data-scroll-target="#sec-figure-size"><span class="header-section-number">11.2.2</span> Custom figure size</a></li>
   <li><a href="#sec-figure-format" id="toc-sec-figure-format" class="nav-link" data-scroll-target="#sec-figure-format"><span class="header-section-number">11.2.3</span> Figure format and resolution</a></li>
   <li><a href="#sec-multiple-figures" id="toc-sec-multiple-figures" class="nav-link" data-scroll-target="#sec-multiple-figures"><span class="header-section-number">11.2.4</span> Multiple figures</a></li>
   </ul></li>
-  <li><a href="#sec-figtab-tables" id="toc-sec-figtab-tables" class="nav-link" data-scroll-target="#sec-figtab-tables"><span class="header-section-number">11.3</span> Tables</a>
+  <li><a href="#sec-computational-tables" id="toc-sec-computational-tables" class="nav-link" data-scroll-target="#sec-computational-tables"><span class="header-section-number">11.3</span> Tables</a>
   <ul class="collapse">
   <li><a href="#table-format" id="toc-table-format" class="nav-link" data-scroll-target="#table-format"><span class="header-section-number">11.3.1</span> Table format</a></li>
   <li><a href="#sec-multiple-tables" id="toc-sec-multiple-tables" class="nav-link" data-scroll-target="#sec-multiple-tables"><span class="header-section-number">11.3.2</span> Multiple tables</a></li>
   </ul></li>
-  <li><a href="#sec-figtab-troubleshooting" id="toc-sec-figtab-troubleshooting" class="nav-link" data-scroll-target="#sec-figtab-troubleshooting"><span class="header-section-number">11.4</span> Troubleshooting</a>
+  <li><a href="#sec-interactive-output" id="toc-sec-interactive-output" class="nav-link" data-scroll-target="#sec-interactive-output"><span class="header-section-number">11.4</span> Interactive output</a>
   <ul class="collapse">
-  <li><a href="#execute-your-code-interactively" id="toc-execute-your-code-interactively" class="nav-link" data-scroll-target="#execute-your-code-interactively"><span class="header-section-number">11.4.1</span> Execute your code interactively</a></li>
-  <li><a href="#sec-figtab-intermediate-md" id="toc-sec-figtab-intermediate-md" class="nav-link" data-scroll-target="#sec-figtab-intermediate-md"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</a></li>
-  <li><a href="#check-rendering-with-a-non-computational-output" id="toc-check-rendering-with-a-non-computational-output" class="nav-link" data-scroll-target="#check-rendering-with-a-non-computational-output"><span class="header-section-number">11.4.3</span> Check rendering with a non-computational output</a></li>
+  <li><a href="#sec-interactive-non-html" id="toc-sec-interactive-non-html" class="nav-link" data-scroll-target="#sec-interactive-non-html"><span class="header-section-number">11.4.1</span> Non-HTML formats</a></li>
+  </ul></li>
+  <li><a href="#sec-raw-markdown-output" id="toc-sec-raw-markdown-output" class="nav-link" data-scroll-target="#sec-raw-markdown-output"><span class="header-section-number">11.5</span> Markdown output</a>
+  <ul class="collapse">
+  <li><a href="#sec-raw-markdown-cell" id="toc-sec-raw-markdown-cell" class="nav-link" data-scroll-target="#sec-raw-markdown-cell"><span class="header-section-number">11.5.1</span> Markdown from a code cell</a></li>
+  <li><a href="#sec-raw-markdown-inline" id="toc-sec-raw-markdown-inline" class="nav-link" data-scroll-target="#sec-raw-markdown-inline"><span class="header-section-number">11.5.2</span> Markdown from inline code</a></li>
+  </ul></li>
+  <li><a href="#sec-computational-troubleshooting" id="toc-sec-computational-troubleshooting" class="nav-link" data-scroll-target="#sec-computational-troubleshooting"><span class="header-section-number">11.6</span> Troubleshooting</a>
+  <ul class="collapse">
+  <li><a href="#sec-common-problems" id="toc-sec-common-problems" class="nav-link" data-scroll-target="#sec-common-problems"><span class="header-section-number">11.6.1</span> Common problems</a></li>
+  <li><a href="#execute-your-code-interactively" id="toc-execute-your-code-interactively" class="nav-link" data-scroll-target="#execute-your-code-interactively"><span class="header-section-number">11.6.2</span> Execute your code interactively</a></li>
+  <li><a href="#sec-computational-intermediate-md" id="toc-sec-computational-intermediate-md" class="nav-link" data-scroll-target="#sec-computational-intermediate-md"><span class="header-section-number">11.6.3</span> Examine intermediate markdown</a></li>
+  <li><a href="#check-rendering-with-a-non-computational-output" id="toc-check-rendering-with-a-non-computational-output" class="nav-link" data-scroll-target="#check-rendering-with-a-non-computational-output"><span class="header-section-number">11.6.4</span> Check rendering with a non-computational output</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/edit/main/figure-table-computational.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -416,9 +445,9 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./content.html">Content</a></li><li class="breadcrumb-item"><a href="./figure-table-computational.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational figures and tables</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./content.html">Content</a></li><li class="breadcrumb-item"><a href="./figure-table-computational.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational output</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-figure-table-computational" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational figures and tables</span></span></h1>
+<h1 class="title"><span id="sec-computational-output" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational output</span></span></h1>
 </div>
 
 
@@ -446,19 +475,26 @@ source("_examples/figure-table/generate-screenshots.R")
 Setup for running the code snippets interactively:
 _examples/figure-table/_code-snippets/setup.R
 -->
-<p>This chapter covers topics specific to figures and tables that are the output of executable code cells. Producing figures and tables with code has many advantages:</p>
+<p>This chapter covers the output of executable code cells: figures, tables, interactive output, and markdown. Producing output with code has many advantages:</p>
 <ul>
-<li>Your figures and tables are always up to date.</li>
+<li>Your figures, tables, and text are always up to date.</li>
 <li>You can change labeling, styling, colors, etc., right in the document source.</li>
 <li>Quarto handles file formats and paths, so you don’t have to.</li>
 </ul>
 <p>You’ll start by reviewing the most common code cell options for figures and tables—those that add captions, identifiers, and alternative text.</p>
-<p>We’ve split the rest of the chapter into three sections: one for figures (covering size, format, resolution, and multiple figures), one for tables (covering table formats and multiple tables), and one for troubleshooting figures and tables that don’t come out as you expect.</p>
-<p>Much of the control of computational figures and tables comes from code cell options. To help you navigate this, and other chapters, we list the most common code cell options in <a href="#tbl-figtab-ref" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. With one exception, we only list options common to both the <code>knitr</code> and <code>jupyter</code> engines. Use the <a href="https://quarto.org/docs/reference/cells/" class="quarto-docs"><span class="docs-lead">Quarto</span> Code Cell Reference</a> for the full list of available options.</p>
+<p>We’ve split the rest of the chapter into five sections:</p>
+<ul>
+<li><a href="#sec-computational-figures" class="quarto-xref"><span>Section 11.2</span></a> covers figure size, format, resolution, and multiple figures.</li>
+<li><a href="#sec-computational-tables" class="quarto-xref"><span>Section 11.3</span></a> covers table formats and multiple tables.</li>
+<li><a href="#sec-interactive-output" class="quarto-xref"><span>Section 11.4</span></a> covers interactive plots, tables, and maps, and what happens when you render them to a non-HTML format.</li>
+<li><a href="#sec-raw-markdown-output" class="quarto-xref"><span>Section 11.5</span></a> covers generating markdown, such as headings, sections, and formatted text, from code.</li>
+<li><a href="#sec-computational-troubleshooting" class="quarto-xref"><span>Section 11.6</span></a> covers what to do when output from code doesn’t come out as you expect.</li>
+</ul>
+<p>Much of the control of computational output comes from code cell options. To help you navigate this, and other chapters, we list the most common code cell options in <a href="#tbl-figtab-ref" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. With one exception, we only list options common to both the <code>knitr</code> and <code>jupyter</code> engines. Use the <a href="https://quarto.org/docs/reference/cells/" class="quarto-docs"><span class="docs-lead">Quarto</span> Code Cell Reference</a> for the full list of available options.</p>
 <div id="tbl-figtab-ref" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,5,40,30]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-figtab-ref-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11.1: Common code cell options for figures and tables
+Table&nbsp;11.1: Common code cell options for computational output
 </figcaption>
 <div aria-describedby="tbl-figtab-ref-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -573,6 +609,12 @@ Table&nbsp;11.1: Common code cell options for figures and tables
 <td style="text-align: left;">Location of caption relative to figure or table</td>
 <td style="text-align: left;"><a href="figure-table.html#sec-caption-location" class="quarto-xref"><span>Section 10.3.3</span></a></td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;"><code>output</code></td>
+<td>☑</td>
+<td style="text-align: left;">How Quarto treats the output; <code>asis</code> treats it as markdown</td>
+<td style="text-align: left;"><a href="#sec-raw-markdown-cell" class="quarto-xref"><span>Section 11.5.1</span></a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -589,7 +631,7 @@ Table&nbsp;11.1: Common code cell options for figures and tables
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>We wanted authentic examples of figures and tables generated by code in this chapter. However, the focus of this chapter isn’t on the code, and we don’t want it to distract you. To balance those objectives we’ve selected a small number of examples that we’ll repeat throughout the chapter. These examples are designed to be almost identical between R and Python, so we’ve limited ourselves to a few packages (ggplot2 and gt in R, and plotnine and great_tables in Python).</p>
+<p>We wanted authentic examples of figures and tables generated by code in this chapter. However, the focus of this chapter isn’t on the code, and we don’t want it to distract you. To balance those objectives we’ve selected a small number of examples that we’ll repeat throughout the chapter. These examples are designed to be almost identical between R and Python, so we’ve limited ourselves to a few packages (ggplot2 and gt in R, and plotnine and great_tables in Python). The exception is <a href="#sec-interactive-output" class="quarto-xref"><span>Section 11.4</span></a>, which needs packages that produce interactive output.</p>
 <p>We’ve provided examples in both R and Python so you can reproduce them in your favorite language. The concepts you are learning are independent of language and package, so while the executable code is different, the code cell options and Markdown syntax are identical.</p>
 <p>The code to generate the example figures and tables is shown without any other context. If you want to recreate them, you’ll need the setup code as shown in <a href="#fig-setup" class="quarto-xref">Figure&nbsp;<span>11.1</span></a>. We also show the rendered examples without the code; that is, we set <code>echo: false</code> in our document header:</p>
 <div class="code-with-filename">
@@ -942,8 +984,8 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <p>The fenced div syntax is useful if you want long captions (<a href="figure-table.html#sec-long-captions" class="quarto-xref"><span>Section 10.3.1</span></a>), dynamic captions that depend on code output (<a href="figure-table.html#sec-dynamic-captions" class="quarto-xref"><span>Section 10.3.2</span></a>), or to combine multiple figures and tables into a single panel with a shared caption (<a href="figure-table.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>).</p>
 </section>
 </section>
-<section id="sec-figtab-figures" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="sec-figtab-figures"><span class="header-section-number">11.2</span> Figures</h2>
+<section id="sec-computational-figures" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-computational-figures"><span class="header-section-number">11.2</span> Figures</h2>
 <p>In this section you’ll learn about figure-specific options: figure size, format and resolution, and multiple figures. For figure alignment, see <a href="figure-table.html#sec-figure-alignment" class="quarto-xref"><span>Section 10.5.3</span></a>. Some of these controls are document options (set in your document header and applied to all figures), some are code cell options (applied to individual code cells), and others need to be configured directly in your plotting code.</p>
 <section id="default-figure-size" class="level3" data-number="11.2.1">
 <h3 data-number="11.2.1" class="anchored" data-anchor-id="default-figure-size"><span class="header-section-number">11.2.1</span> Default figure size</h3>
@@ -1007,30 +1049,27 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <p>For example, the following code creates a scatterplot of seaborn’s own <code>penguins</code> data using <a href="https://seaborn.pydata.org">seaborn</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> sns.load_dataset(<span class="st">"penguins"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> sns.load_dataset(<span class="st">"penguins"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With no further adjustment, the size of the figure will reflect the default <code>fig-height</code> and <code>fig-width</code> document options.</p>
 <p>To change the size of the figure you change the matplotlib default plot size using <code>rcParams</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib <span class="im">as</span> mpl</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>mpl.rcParams[<span class="st">'figure.figsize'</span>] <span class="op">=</span> (<span class="dv">8</span>, <span class="dv">4</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>mpl.rcParams[<span class="st">"figure.figsize"</span>] <span class="op">=</span> (<span class="dv">8</span>, <span class="dv">4</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This mimics the way the <code>jupyter</code> engine sets the default plot sizes and will apply to all plots created in subsequent code cells.</p>
 <p>Alternatively, to apply a new default for a single plot, use <code>rc_context</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib <span class="im">as</span> mpl</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> mpl.rc_context({<span class="st">'figure.figsize'</span>: (<span class="dv">8</span>, <span class="dv">4</span>)}):</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    sns.scatterplot(</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> mpl.rc_context({<span class="st">"figure.figsize"</span>: (<span class="dv">8</span>, <span class="dv">4</span>)}):</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    sns.scatterplot(data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For packages that don’t use matplotlib, or don’t respect its defaults, you’ll need to refer to their documentation for changing plot size. For example, in plotnine you can resize a plot through the <code>figure_size</code> argument to the <code>theme()</code> function:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -1171,8 +1210,8 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 <p>Using <code>fig-subcap</code> is a quick way to make a multi-panel figure. But if you want to mix figures and tables, control where each item appears on the page, or caption and cross-reference items your own way, we recommend one code cell per output, using fenced div syntax to label, caption, and arrange them. You can learn more about this approach in <a href="figure-table.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>.</p>
 </section>
 </section>
-<section id="sec-figtab-tables" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="sec-figtab-tables"><span class="header-section-number">11.3</span> Tables</h2>
+<section id="sec-computational-tables" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-computational-tables"><span class="header-section-number">11.3</span> Tables</h2>
 <p>In this section you’ll learn about table-specific options, in particular choosing a <strong>table format</strong>. For column alignment and widths, see <a href="figure-table.html#sec-table-column-alignment" class="quarto-xref"><span>Section 10.5.4</span></a> and <a href="figure-table.html#sec-table-column-widths" class="quarto-xref"><span>Section 10.5.5</span></a>.</p>
 <section id="table-format" class="level3" data-number="11.3.1">
 <h3 data-number="11.3.1" class="anchored" data-anchor-id="table-format"><span class="header-section-number">11.3.1</span> Table format</h3>
@@ -1182,7 +1221,7 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 <li><p><strong>Markdown</strong>: for simple tables that don’t require any row-, cell-, or column-specific formatting.</p></li>
 <li><p><strong>HTML</strong>: for more complex tables, with a structure like merged cells or hierarchical headers, or that require row-, cell-, or column-specific styling. While HTML allows for more control over the appearance of the table, not all customization will propagate through to all target formats. The best support for HTML styling is in HTML-based formats (<code>html</code>, <code>dashboard</code>, and <code>revealjs</code>), and <code>typst</code>.</p></li>
 </ul>
-<p>Your package and function choices, along with your target format, determine which format is produced. Often the format is explicit in your code, e.g., by a call to <code>Markdown()</code> in Python. If it isn’t, and you aren’t sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (<a href="#sec-figtab-intermediate-md" class="quarto-xref"><span>Section 11.4.2</span></a>).</p>
+<p>Your package and function choices, along with your target format, determine which format is produced. Often the format is explicit in your code, e.g., by a call to <code>Markdown()</code> in Python. If it isn’t, and you aren’t sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (<a href="#sec-computational-intermediate-md" class="quarto-xref"><span>Section 11.6.3</span></a>).</p>
 <p>How Quarto handles each kind of table depends on the output format; see <a href="html.html#sec-html-table-formats" class="quarto-xref"><span>Section 12.12.2</span></a> for <code>html</code> and <a href="typst.html#sec-typst-table-formats" class="quarto-xref"><span>Section 13.8.2</span></a> for <code>typst</code>.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1399,74 +1438,477 @@ Figure&nbsp;11.14: Result of rendering the code cell with multiple tables in <a 
 <p>Using <code>tbl-subcap</code> is a quick way to make a multi-panel table. But if you want to mix figures and tables, control where each item goes on the page, or caption and cross-reference items in your own way, we recommend one code cell for each output, with the fenced div syntax to label, caption, and arrange them (<a href="figure-table.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>).</p>
 </section>
 </section>
-<section id="sec-figtab-troubleshooting" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="sec-figtab-troubleshooting"><span class="header-section-number">11.4</span> Troubleshooting</h2>
-<p>It’s useful to think about the process of getting your figures or tables into the rendered document in three steps:</p>
-<ol type="1">
-<li><p>Execution of the code in your code cell that produces your figure or table.</p></li>
-<li><p>Translation of the code cell output into markdown, including saving the image file in the case of figures.</p></li>
-<li><p>Rendering of the markdown to include the figure or table in the final output format.</p></li>
-</ol>
-<p>To troubleshoot a computational figure or table that doesn’t come out looking right, we suggest checking each step in turn. The following sections provide some tips for doing this.</p>
-<section id="execute-your-code-interactively" class="level3" data-number="11.4.1">
-<h3 data-number="11.4.1" class="anchored" data-anchor-id="execute-your-code-interactively"><span class="header-section-number">11.4.1</span> Execute your code interactively</h3>
-<p>Execute the code cell interactively in your computational environment. Be careful to ensure your local computational environment (interpreter and package versions) matches those used by Quarto. Check that the figure or table looks as you expect. If it doesn’t, you need to fix your code based on the documentation for the packages you are using.</p>
+<section id="sec-interactive-output" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-interactive-output"><span class="header-section-number">11.4</span> Interactive output</h2>
+<p>Many R and Python packages produce interactive HTML output, such as plots readers can hover over and zoom into, tables they can search and sort, and maps they can pan. Load the package and call its functions as you would in the Console or a notebook; Quarto includes the result in your document like any other output.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
+<p>Most interactive R packages are built on the <a href="https://www.htmlwidgets.org/">htmlwidgets</a> framework. For example, you can make interactive plots with <a href="https://plotly.com/r/">plotly</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  penguins,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> species)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>plotly<span class="sc">::</span><span class="fu">ggplotly</span>(p)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Interactive tables with <a href="https://rstudio.github.io/DT/">DT</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>DT<span class="sc">::</span><span class="fu">datatable</span>(penguins, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">5</span>))</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or interactive maps with <a href="https://rstudio.github.io/leaflet/">leaflet</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addMarkers</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">73.99</span>, <span class="at">lat =</span> <span class="fl">40.73</span>, <span class="at">popup =</span> <span class="st">"New York City"</span>)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
+<p>Jupyter knows how to display interactive output from many Python packages. For example, you can make interactive plots with <a href="https://plotly.com/python/">plotly</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>px.scatter(</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    penguins,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"flipper_length_mm"</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"body_mass_g"</span>,</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"species"</span>,</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Interactive tables with <a href="https://mwouts.github.io/itables/">itables</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itables <span class="im">import</span> show</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>show(penguins, pageLength<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or interactive maps with <a href="https://ipyleaflet.readthedocs.io/">ipyleaflet</a>, one of many packages built on <a href="https://ipywidgets.readthedocs.io/">Jupyter Widgets</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> ipyleaflet <span class="im">import</span> Map, Marker</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Map(center<span class="op">=</span>(<span class="fl">40.73</span>, <span class="op">-</span><span class="fl">73.99</span>), zoom<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>m.add(Marker(location<span class="op">=</span>(<span class="fl">40.73</span>, <span class="op">-</span><span class="fl">73.99</span>), title<span class="op">=</span><span class="st">"New York City"</span>))</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>m</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<section id="sec-interactive-non-html" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="sec-interactive-non-html"><span class="header-section-number">11.4.1</span> Non-HTML formats</h3>
+<p>Interactive output relies on JavaScript, so it only works in HTML output formats. What happens when you render to another format, such as <code>typst</code> or <code>docx</code>, depends on the engine.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
+<p>By default, knitr stops with an error reporting that functions producing HTML output were found in a document targeting a non-HTML format.</p>
+<p>There are two ways around this. The first is to install the <a href="https://rstudio.github.io/webshot2/">webshot2</a> package along with Google Chrome or another Chromium-based browser. When both are available, knitr automatically takes a static screenshot of each widget and includes that image in the output instead. The second is to use <code>knitr::is_html_output()</code> (<a href="r.html#sec-conditional-execution-r" class="quarto-xref"><span>Section 7.6</span></a>) to include widgets only in HTML output, falling back to a static plot or table for other formats. This gives you more control over the non-HTML version than a screenshot does, at the cost of writing the fallback yourself.</p>
+<p>The error message also suggests setting <code>prefer-html: true</code> in your document header. This lets the render finish, but the widget won’t appear in the output, so it’s rarely what you want when rendering to <code>typst</code> or <code>docx</code>.</p>
+</div>
+<div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
+<p>A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports. Most interactive packages only provide an HTML version and a plain-text description. So you won’t see an error, but you will get a line of text like <code>Map(center=[40.73, -73.99], ...)</code> or nothing at all, rather than a plot, table, or map.</p>
+<p>To provide something better, use the format information from <a href="python.html#sec-conditional-execution-python" class="quarto-xref"><span>Section 8.6</span></a> to include interactive output only in HTML, falling back to a static plot or table for other formats. For example, show an itables table in HTML and a great_tables table everywhere else, or a plotly plot in HTML and its plotnine equivalent everywhere else.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Widget dependencies and self-contained documents
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each interactive package brings its own JavaScript and CSS dependencies. In self-contained HTML documents (<code>embed-resources: true</code>), these dependencies are bundled into the file, which can increase its size. If your document uses many different interactive packages, consider using the default non-self-contained output and hosting the result as a directory.</p>
+</div>
+</div>
 </section>
-<section id="sec-figtab-intermediate-md" class="level3" data-number="11.4.2">
-<h3 data-number="11.4.2" class="anchored" data-anchor-id="sec-figtab-intermediate-md"><span class="header-section-number">11.4.2</span> Examine intermediate markdown</h3>
+</section>
+<section id="sec-raw-markdown-output" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-raw-markdown-output"><span class="header-section-number">11.5</span> Markdown output</h2>
+<p>By default, Quarto treats the text output of your code as plain text, so any markdown in it shows up literally. To generate document content from code, such as a heading, a list, or a section for each group in your data, you need to tell Quarto that the output is markdown.</p>
+<section id="sec-raw-markdown-cell" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="sec-raw-markdown-cell"><span class="header-section-number">11.5.1</span> Markdown from a code cell</h3>
+<p>Set the code cell option <code>output: asis</code>, and print the markdown. Quarto then puts everything the cell prints directly into the document, with no output container. You will usually want <code>echo: false</code> as well:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
+<p>In R, print the markdown with <code>cat()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"## A dynamic heading</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"This paragraph was generated by R.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The cell adds this markdown to the document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## A dynamic heading</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>This paragraph was generated by R.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
+<p>In Python, print the markdown with <code>print()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"## A dynamic heading</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"This paragraph was generated by Python."</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The cell adds this markdown to the document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## A dynamic heading</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>This paragraph was generated by Python.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>One common use is generating a section for each group in a dataset:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-13-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-1" role="tab" aria-controls="tabset-13-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-13-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-2" role="tab" aria-controls="tabset-13-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-13-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-13-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (sp <span class="cf">in</span> <span class="fu">levels</span>(penguins<span class="sc">$</span>species)) {</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"###"</span>, sp, <span class="st">"penguins</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  group <span class="ot">&lt;-</span> penguins[penguins<span class="sc">$</span>species <span class="sc">==</span> sp, ]</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Mean body mass:"</span>,</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="fu">mean</span>(group<span class="sc">$</span>body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grams.</span><span class="sc">\n\n</span><span class="st">"</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-13-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-13-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (species,), group <span class="kw">in</span> penguins.sort(<span class="st">"species"</span>).group_by(</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"species"</span>, maintain_order<span class="op">=</span><span class="va">True</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"### </span><span class="sc">{</span>species<span class="sc">}</span><span class="ss"> penguins</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Mean body mass: </span><span class="sc">{</span><span class="bu">round</span>(group[<span class="st">'body_mass_g'</span>].mean())<span class="sc">}</span><span class="ss"> grams.</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>The cell adds this markdown to the document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### Adelie penguins</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>Mean body mass: 3701 grams.</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### Chinstrap penguins</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>Mean body mass: 3733 grams.</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### Gentoo penguins</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>Mean body mass: 5076 grams.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Markdown needs a blank line between blocks, such as a heading and the paragraph after it. R’s <code>cat()</code> doesn’t add any newlines itself, so end each piece with <code>\n\n</code> to make a blank line. Python’s <code>print()</code> ends each line with one newline, and the extra <code>\n</code> adds the second one that makes a blank line.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Add a screenshot for at least one example in this section to show the rendered result</p>
+</div>
+</div>
+<p>To include figures or tables in the generated sections, output each plot or table inside the loop:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-14-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-1" role="tab" aria-controls="tabset-14-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-14-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-2" role="tab" aria-controls="tabset-14-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-14-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-14-1-tab">
+<p><code>print()</code> each plot or table, and <code>cat("\n\n")</code> after it to separate it from the next heading:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (sp <span class="cf">in</span> <span class="fu">levels</span>(penguins<span class="sc">$</span>species)) {</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"###"</span>, sp, <span class="st">"penguins</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  group <span class="ot">&lt;-</span> penguins[penguins<span class="sc">$</span>species <span class="sc">==</span> sp, ]</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(group, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_point</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-14-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-14-2-tab">
+<p>Use <code>display()</code> instead of <code>print()</code> for each piece. Wrap markdown in <code>Markdown()</code> from <code>IPython.display</code>, and pass plots and tables to <code>display()</code> directly. The <code>\n</code> at the start of each heading separates it from the plot before it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown, display</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (species,), group <span class="kw">in</span> penguins.sort(<span class="st">"species"</span>).group_by(</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"species"</span>, maintain_order<span class="op">=</span><span class="va">True</span></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    display(Markdown(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">### </span><span class="sc">{</span>species<span class="sc">}</span><span class="ss"> penguins"</span>))</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    display(</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>        ggplot(group, aes(x<span class="op">=</span><span class="st">"flipper_length_mm"</span>, y<span class="op">=</span><span class="st">"body_mass_g"</span>))</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> geom_point(na_rm<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cross-referencing figures from a loop
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A loop can’t give each figure its own label for cross-referencing, because <code>label</code> is a cell option that applies to the whole cell. If you use R, the R Markdown Cookbook <span class="citation" data-cites="xie2020">(<a href="references.html#ref-xie2020" role="doc-biblioref">Xie et al. 2020</a>)</span> describes knitr alternatives for situations like this: <a href="https://pkg.yihui.org/rmarkdown-cookbook/child-document">child documents</a> and <a href="https://pkg.yihui.org/rmarkdown-cookbook/knit-expand"><code>knit_expand()</code></a>.</p>
+</div>
+</div>
+<section id="sec-raw-markdown-python-result" class="level4" data-number="11.5.1.1">
+<h4 data-number="11.5.1.1" class="anchored" data-anchor-id="sec-raw-markdown-python-result"><span class="header-section-number">11.5.1.1</span> Formatted text as a cell result in Python</h4>
+<p>In Python, you can also return formatted text as the result of a cell by wrapping it in <code>Markdown()</code> from <code>IPython.display</code>, without <code>output: asis</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>species_mass <span class="op">=</span> (</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    penguins.group_by(<span class="st">"species"</span>).agg(pl.col(<span class="st">"body_mass_g"</span>).mean()).sort(<span class="st">"species"</span>)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>heaviest <span class="op">=</span> species_mass.sort(<span class="st">"body_mass_g"</span>, descending<span class="op">=</span><span class="va">True</span>)[<span class="st">"species"</span>][<span class="dv">0</span>]</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="ss">f"The heaviest species is **</span><span class="sc">{</span>heaviest<span class="sc">}</span><span class="ss">**."</span>)</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result is an ordinary cell output, like a plot or a table. It sits inside the cell’s output container, next to any code you show, and it also displays as formatted text when you run the cell interactively. This makes <code>Markdown()</code> a good fit for text that belongs to one cell, such as a formatted summary of a result. It is not a good fit for headings: they stay inside the cell’s output, so don’t rely on them becoming sections of your document or appearing in its table of contents. For document structure, use <code>output: asis</code>.</p>
+</section>
+</section>
+<section id="sec-raw-markdown-inline" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="sec-raw-markdown-inline"><span class="header-section-number">11.5.2</span> Markdown from inline code</h3>
+<p>Quarto also treats the result of inline code as plain text. To have it treated as markdown, wrap the value in <code>I()</code> in R or <code>Markdown()</code> in Python. For example, if <code>x</code> is <code>"**Gentoo**"</code> (<a href="#tbl-raw-markdown-inline" class="quarto-xref">Table&nbsp;<span>11.2</span></a>):</p>
+<div id="tbl-raw-markdown-inline" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-raw-markdown-inline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.2: Inline code results are plain text unless you mark them as markdown
+</figcaption>
+<div aria-describedby="tbl-raw-markdown-inline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Inline code</th>
+<th style="text-align: left;">Renders as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>`{r} x`</code></td>
+<td style="text-align: left;">**Gentoo**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>`{r} I(x)`</code></td>
+<td style="text-align: left;"><strong>Gentoo</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>`{python} x`</code></td>
+<td style="text-align: left;">**Gentoo**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>`{python} Markdown(x)`</code></td>
+<td style="text-align: left;"><strong>Gentoo</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Often you don’t need <code>I()</code> or <code>Markdown()</code>: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold. Inline code also works inside math and link URLs without them. They’re for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-15-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-1" role="tab" aria-controls="tabset-15-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-15-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-2" role="tab" aria-controls="tabset-15-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-15-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-15-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>species_mass <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">|&gt;</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">body_mass_g =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>heaviest <span class="ot">&lt;-</span> species_mass<span class="sc">$</span>species[<span class="fu">which.max</span>(species_mass<span class="sc">$</span>body_mass_g)]</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>species_list <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>    species_mass<span class="sc">$</span>species <span class="sc">==</span> heaviest,</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">"**"</span>, species_mass<span class="sc">$</span>species, <span class="st">"**"</span>),</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.character</span>(species_mass<span class="sc">$</span>species)</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">collapse =</span> <span class="st">", "</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>The three species are <span class="in">`{r} I(species_list)`</span>, with the heaviest in bold.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-15-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-15-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>species_mass <span class="op">=</span> (</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    penguins.group_by(<span class="st">"species"</span>).agg(pl.col(<span class="st">"body_mass_g"</span>).mean()).sort(<span class="st">"species"</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>heaviest <span class="op">=</span> species_mass.sort(<span class="st">"body_mass_g"</span>, descending<span class="op">=</span><span class="va">True</span>)[<span class="st">"species"</span>][<span class="dv">0</span>]</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>species_list <span class="op">=</span> <span class="st">", "</span>.join(</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"**</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">**"</span> <span class="cf">if</span> s <span class="op">==</span> heaviest <span class="cf">else</span> s <span class="cf">for</span> s <span class="kw">in</span> species_mass[<span class="st">"species"</span>]</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>The three species are <span class="in">`{python} Markdown(species_list)`</span>, with the heaviest in bold.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>This renders as:</p>
+<blockquote class="blockquote">
+<p>The three species are Adelie, Chinstrap, <strong>Gentoo</strong>, with the heaviest in bold.</p>
+</blockquote>
+<p>Only inline markdown, such as bold, italics, and links, works this way. Block-level markdown, such as a heading or a list, comes out as literal text, so generate it from a code cell with <code>output: asis</code> instead.</p>
+</section>
+</section>
+<section id="sec-computational-troubleshooting" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-computational-troubleshooting"><span class="header-section-number">11.6</span> Troubleshooting</h2>
+<p>It’s useful to think about the process of getting the output of a code cell into the rendered document in three steps:</p>
+<ol type="1">
+<li><p>Execution of the code in your code cell that produces your output.</p></li>
+<li><p>Translation of the code cell output into markdown, including saving the image file in the case of figures.</p></li>
+<li><p>Rendering of the markdown to include the output in the final output format.</p></li>
+</ol>
+<p>To troubleshoot output that doesn’t come out looking right, start by checking whether your problem is one of the common ones in <a href="#sec-common-problems" class="quarto-xref"><span>Section 11.6.1</span></a>. If it isn’t, we suggest checking each step in turn. The sections after it provide some tips for doing this.</p>
+<section id="sec-common-problems" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="sec-common-problems"><span class="header-section-number">11.6.1</span> Common problems</h3>
+<p><a href="#tbl-common-problems" class="quarto-xref">Table&nbsp;<span>11.3</span></a> lists some problems you’re likely to run into, their usual cause, and where to read more.</p>
+<div id="tbl-common-problems" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,35,25]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-common-problems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.3: Common problems with computational output
+</figcaption>
+<div aria-describedby="tbl-common-problems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 35%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">You see…</th>
+<th style="text-align: left;">Likely cause</th>
+<th style="text-align: left;">See</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Asterisks, <code>#</code>, or other markdown shown literally</td>
+<td style="text-align: left;">Output not marked as markdown</td>
+<td style="text-align: left;"><a href="#sec-raw-markdown-cell" class="quarto-xref"><span>Section 11.5.1</span></a>, <a href="#sec-raw-markdown-inline" class="quarto-xref"><span>Section 11.5.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Headings generated by code missing from the table of contents</td>
+<td style="text-align: left;">Markdown inside the cell’s output container</td>
+<td style="text-align: left;"><a href="#sec-raw-markdown-python-result" class="quarto-xref"><span>Section 11.5.1.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A heading run together with the paragraph or plot before it</td>
+<td style="text-align: left;">Missing blank line between blocks</td>
+<td style="text-align: left;"><a href="#sec-raw-markdown-cell" class="quarto-xref"><span>Section 11.5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A knitr error about HTML output in a non-HTML format</td>
+<td style="text-align: left;">An interactive widget in a <code>typst</code> or <code>docx</code> document</td>
+<td style="text-align: left;"><a href="#sec-interactive-non-html" class="quarto-xref"><span>Section 11.4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Text like <code>Map(...)</code>, or nothing at all, in <code>typst</code> or <code>docx</code></td>
+<td style="text-align: left;">Jupyter falling back to the plain-text version of the output</td>
+<td style="text-align: left;"><a href="#sec-interactive-non-html" class="quarto-xref"><span>Section 11.4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A figure that’s too big, too small, or blurry</td>
+<td style="text-align: left;">Figure size, format, or resolution</td>
+<td style="text-align: left;"><a href="#sec-figure-size" class="quarto-xref"><span>Section 11.2.2</span></a>, <a href="#sec-figure-format" class="quarto-xref"><span>Section 11.2.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="execute-your-code-interactively" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="execute-your-code-interactively"><span class="header-section-number">11.6.2</span> Execute your code interactively</h3>
+<p>Execute the code cell interactively in your computational environment. Be careful to ensure your local computational environment (interpreter and package versions) matches those used by Quarto. Check that the output looks as you expect. If it doesn’t, you need to fix your code based on the documentation for the packages you are using.</p>
+</section>
+<section id="sec-computational-intermediate-md" class="level3" data-number="11.6.3">
+<h3 data-number="11.6.3" class="anchored" data-anchor-id="sec-computational-intermediate-md"><span class="header-section-number">11.6.3</span> Examine intermediate markdown</h3>
 <p>The execution engine translates the output of your code cell into markdown. A good way to see what it has done is to examine the intermediate markdown after the engine has finished. Set <code>keep-md: true</code> in your document header:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>document.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-filename="document.qmd"><pre class="sourceCode yaml code-overflow-wrap code-with-copy"><code class="sourceCode yaml"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Document</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">keep-md</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-filename="document.qmd"><pre class="sourceCode yaml code-overflow-wrap code-with-copy"><code class="sourceCode yaml"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Document</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">keep-md</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Render your document, and then open the generated markdown file, <code>{filename}.{format}.md</code>. Find the relevant figure or table (e.g., by searching for its <code>label</code>) and examine it carefully. When examining the intermediate markdown, ask yourself:</p>
+<p>Render your document, and then open the generated markdown file, <code>{filename}.{format}.md</code>. Find the relevant output (e.g., by searching for its <code>label</code> or for some of the code in the cell) and examine it carefully. When examining the intermediate markdown, ask yourself:</p>
 <ul>
 <li><p>Is the format of the figure or table what you expect?</p></li>
 <li><p>Is the content of the figure or table what you expect? Compare to the result of evaluating your code cells locally. For figures, use the image path in the markdown to find the image file in the <code>{filename}_files/figure-{format}/</code> folder, and open it directly. For tables, you’ll need to rely on examining the HTML or markdown syntax.</p></li>
 <li><p>Is the surrounding markdown what you expect? For example, are the attributes present on the figure or table markdown? Are the correct classes on the surrounding fenced divs?</p></li>
 </ul>
+<p>For markdown generated by code (<a href="#sec-raw-markdown-output" class="quarto-xref"><span>Section 11.5</span></a>), also check:</p>
+<ul>
+<li><p>Is your markdown in a plain code block inside a <code>::: {.cell-output .cell-output-stdout}</code> div? Then Quarto treated it as plain text, and you need <code>output: asis</code>.</p></li>
+<li><p>In Python, is your markdown inside a <code>::: {.cell-output .cell-output-display .cell-output-markdown}</code> div? Then it came from <code>Markdown()</code>, and stays inside the cell’s output (<a href="#sec-raw-markdown-python-result" class="quarto-xref"><span>Section 11.5.1.1</span></a>).</p></li>
+<li><p>Is there a blank line between each heading, paragraph, and figure?</p></li>
+</ul>
+<p>For interactive output (<a href="#sec-interactive-output" class="quarto-xref"><span>Section 11.4</span></a>), check whether there’s a raw HTML block (<code>```{=html}</code>). If you’re rendering to a non-HTML format, that might be the problem (<a href="#sec-interactive-non-html" class="quarto-xref"><span>Section 11.4.1</span></a>).</p>
 <p>Tracking down problems here is tricky because they could be coming from the packages you are using, the engine, or the interaction between the two. Here are some strategies to help you isolate the source of the problem.</p>
-<section id="explore-package-options" class="level4" data-number="11.4.2.1">
-<h4 data-number="11.4.2.1" class="anchored" data-anchor-id="explore-package-options"><span class="header-section-number">11.4.2.1</span> Explore package options</h4>
+<section id="explore-package-options" class="level4" data-number="11.6.3.1">
+<h4 data-number="11.6.3.1" class="anchored" data-anchor-id="explore-package-options"><span class="header-section-number">11.6.3.1</span> Explore package options</h4>
 <p>Some packages are Quarto-aware (or <code>knitr</code>- or <code>jupyter</code>-aware), and will adjust their output based on the context of your document. Other packages aren’t Quarto-aware but provide options that force a format or omit extraneous markup. Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available.</p>
 </section>
-<section id="separate-code-from-markdown" class="level4" data-number="11.4.2.2">
-<h4 data-number="11.4.2.2" class="anchored" data-anchor-id="separate-code-from-markdown"><span class="header-section-number">11.4.2.2</span> Separate code from markdown</h4>
-<p>Some code cell options, like <code>column</code> and the <code>layout*</code> options, don’t affect how your code produces your figures and tables; instead, they affect the markdown that surrounds them in the document.</p>
+<section id="separate-code-from-markdown" class="level4" data-number="11.6.3.2">
+<h4 data-number="11.6.3.2" class="anchored" data-anchor-id="separate-code-from-markdown"><span class="header-section-number">11.6.3.2</span> Separate code from markdown</h4>
+<p>For figures and tables, some code cell options, like <code>column</code> and the <code>layout*</code> options, don’t affect how your code produces your figures and tables; instead, they affect the markdown that surrounds them in the document.</p>
 <p>If you are using these options, a good first step is to pull apart the layout from the code that produces the figure or table.</p>
 <p>Remove the layout options entirely, and check the tables and figures themselves look right. Then, introduce the layout back in, but use the fenced div approach (as outlined in <a href="figure-table.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>), rather than the code cell options.</p>
 </section>
-<section id="do-the-translation-yourself" class="level4" data-number="11.4.2.3">
-<h4 data-number="11.4.2.3" class="anchored" data-anchor-id="do-the-translation-yourself"><span class="header-section-number">11.4.2.3</span> Do the translation yourself</h4>
+<section id="do-the-translation-yourself" class="level4" data-number="11.6.3.3">
+<h4 data-number="11.6.3.3" class="anchored" data-anchor-id="do-the-translation-yourself"><span class="header-section-number">11.6.3.3</span> Do the translation yourself</h4>
 <p>If you can’t figure out why you aren’t getting the right markdown, you can consider doing the translation yourself. Instead of your code cell producing a figure or table, have it produce the markdown to include the figure or table.</p>
-<p>You’ll need to set the code cell option <code>output: asis</code> to tell Quarto not to further process the output of your code cell. Then write code to output text that is the markdown to include your figure or table. For figures, you need to save the image file in your code, and you are responsible for its format, size, and path.</p>
+<p>You’ll need to set the code cell option <code>output: asis</code> to tell Quarto not to further process the output of your code cell (<a href="#sec-raw-markdown-cell" class="quarto-xref"><span>Section 11.5.1</span></a>). Then write code to output text that is the markdown to include your figure or table. For figures, you need to save the image file in your code, and you are responsible for its format, size, and path.</p>
 <p>For example, if your code saves an image to a path defined in <code>image_path</code>, <a href="#fig-translate-yourself" class="quarto-xref">Figure&nbsp;<span>11.15</span></a> shows how to produce the markdown to include it.</p>
 <div id="fig-translate-yourself" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translate-yourself-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-16-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-16-1" role="tab" aria-controls="tabset-16-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-16-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-16-2" role="tab" aria-controls="tabset-16-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">paste0</span>(<span class="st">"![Caption]("</span>, image_path, <span class="st">"){#fig-plot1 fig-alt='Alt text'}</span><span class="sc">\n</span><span class="st">"</span>))</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-16-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-16-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">paste0</span>(<span class="st">"![Caption]("</span>, image_path, <span class="st">"){#fig-plot1 fig-alt='Alt text'}</span><span class="sc">\n</span><span class="st">"</span>))</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"![Caption](</span><span class="sc">{</span>image_path<span class="sc">}</span><span class="ss">)</span><span class="ch">{{</span><span class="ss">#fig-plot1 fig-alt='Alt text'</span><span class="ch">}}\n</span><span class="ss">"</span>)</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tabset-16-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-16-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"![Caption](</span><span class="sc">{</span>image_path<span class="sc">}</span><span class="ss">)</span><span class="ch">{{</span><span class="ss">#fig-plot1 fig-alt='Alt text'</span><span class="ch">}}\n</span><span class="ss">"</span>)</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1478,8 +1920,8 @@ Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in
 </div>
 </section>
 </section>
-<section id="check-rendering-with-a-non-computational-output" class="level3" data-number="11.4.3">
-<h3 data-number="11.4.3" class="anchored" data-anchor-id="check-rendering-with-a-non-computational-output"><span class="header-section-number">11.4.3</span> Check rendering with a non-computational output</h3>
+<section id="check-rendering-with-a-non-computational-output" class="level3" data-number="11.6.4">
+<h3 data-number="11.6.4" class="anchored" data-anchor-id="check-rendering-with-a-non-computational-output"><span class="header-section-number">11.6.4</span> Check rendering with a non-computational output</h3>
 <p>If you see no problems with your intermediate markdown, you should be able to reproduce your problem with a non-computational example. Replace your executable code cells with markdown equivalents. For example, save your figure as an image file, and include it with standard markdown image syntax.</p>
 <p>You can use your intermediate markdown as a guide, but simplify as much as you can while still reproducing your problem. You have now eliminated the computational environment as a source of the problem, so it’s possibly a Quarto problem. It’s time to ask for help (<a href="troubleshooting.html#sec-ask-for-help" class="quarto-xref"><span>Section 18.7.4</span></a>).</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
@@ -1497,6 +1939,11 @@ Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-xie2020" class="csl-entry" role="listitem">
+Xie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. <em>R Markdown Cookbook</em>. Chapman &amp; Hall/CRC. <a href="https://pkg.yihui.org/rmarkdown-cookbook/">https://pkg.yihui.org/rmarkdown-cookbook/</a>.
+</div>
+</div>
 </section>
 </section>
 
