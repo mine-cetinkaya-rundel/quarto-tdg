@@ -2,7 +2,7 @@
 engine: markdown
 ---
 
-# Computational figures and tables {#sec-figure-table-computational}
+# Computational output {#sec-computational-output}
 
 <!--
 This chapter runs no code (engine: markdown), so quoted cells can use
@@ -16,16 +16,22 @@ Setup for running the code snippets interactively:
 _examples/figure-table/_code-snippets/setup.R
 -->
 
-This chapter covers topics specific to figures and tables that are the output of executable code cells.
-Producing figures and tables with code has many advantages:
+This chapter covers the output of executable code cells: figures, tables, interactive output, and markdown.
+Producing output with code has many advantages:
 
-- Your figures and tables are always up to date.
+- Your figures, tables, and text are always up to date.
 - You can change labeling, styling, colors, etc., right in the document source.
 - Quarto handles file formats and paths, so you don't have to.
 
 You'll start by reviewing the most common code cell options for figures and tables---those that add captions, identifiers, and alternative text.
 
-We've split the rest of the chapter into three sections: one for figures (covering size, format, resolution, and multiple figures), one for tables (covering table formats and multiple tables), and one for troubleshooting figures and tables that don't come out as you expect.
+We've split the rest of the chapter into five sections:
+
+- @sec-figtab-figures covers figure size, format, resolution, and multiple figures.
+- @sec-figtab-tables covers table formats and multiple tables.
+- @sec-interactive-output covers interactive plots, tables, and maps, and what happens when you render them to a non-HTML format.
+- @sec-raw-markdown-output covers generating markdown, such as headings, sections, and formatted text, from code.
+- @sec-figtab-troubleshooting covers what to do when figures and tables don't come out as you expect.
 
 Much of the control of computational figures and tables comes from code cell options.
 To help you navigate this, and other chapters, we list the most common code cell options in @tbl-figtab-ref.
@@ -64,6 +70,7 @@ However, the focus of this chapter isn't on the code, and we don't want it to di
 To balance those objectives we've selected a small number of examples that we'll repeat throughout the chapter.
 These examples are designed to be almost identical between R and Python, 
 so we've limited ourselves to a few packages (ggplot2 and gt in R, and plotnine and great_tables in Python).
+The exception is @sec-interactive-output, which needs packages that produce interactive output.
 
 We've provided examples in both R and Python so you can reproduce them in your favorite language.
 The concepts you are learning are independent of language and package, so while the executable code is different, the code cell options and Markdown syntax are identical.
@@ -409,10 +416,9 @@ For example, the following code creates a scatterplot of seaborn's own `penguins
 ````{.markdown .code-overflow-wrap}
 ```{python}
 import seaborn as sns
+
 penguins = sns.load_dataset("penguins")
-sns.scatterplot(
-    data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species"
-)
+sns.scatterplot(data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species")
 ```
 ````
 
@@ -423,11 +429,10 @@ To change the size of the figure you change the matplotlib default plot size usi
 ````{.markdown .code-overflow-wrap}
 ```{python}
 import matplotlib as mpl
-mpl.rcParams['figure.figsize'] = (8, 4)
 
-sns.scatterplot(
-    data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species"
-)
+mpl.rcParams["figure.figsize"] = (8, 4)
+
+sns.scatterplot(data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species")
 ```
 ````    
 
@@ -438,10 +443,9 @@ Alternatively, to apply a new default for a single plot, use `rc_context`:
 ````{.markdown .code-overflow-wrap}
 ```{python}
 import matplotlib as mpl
-with mpl.rc_context({'figure.figsize': (8, 4)}):
-    sns.scatterplot(
-        data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species"
-    )
+
+with mpl.rc_context({"figure.figsize": (8, 4)}):
+    sns.scatterplot(data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="species")
 ```
 ````
 
@@ -791,6 +795,394 @@ Adding the code cell option `layout-ncol: 2` to @fig-multiple-tables would resul
 Using `tbl-subcap` is a quick way to make a multi-panel table.
 But if you want to mix figures and tables, control where each item goes on the page, or caption and cross-reference items in your own way, we recommend one code cell for each output, with the fenced div syntax to label, caption, and arrange them (@sec-figtab-layout).
 
+## Interactive output {#sec-interactive-output}
+
+Many R and Python packages produce interactive HTML output, such as plots readers can hover over and zoom into, tables they can search and sort, and maps they can pan.
+Load the package and call its functions as you would interactively; Quarto includes the result in your document like any other output.
+
+::: {.panel-tabset group="language"}
+
+## R
+
+Most interactive R packages are built on the [htmlwidgets](https://www.htmlwidgets.org/) framework.
+For example, you can make interactive plots with [plotly](https://plotly.com/r/):
+
+````{.markdown .code-overflow-wrap}
+```{r}
+p <- ggplot(
+  penguins,
+  aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point()
+
+plotly::ggplotly(p)
+```
+````
+
+Interactive tables with [DT](https://rstudio.github.io/DT/):
+
+````{.markdown .code-overflow-wrap}
+```{r}
+DT::datatable(penguins, options = list(pageLength = 5))
+```
+````
+
+Or interactive maps with [leaflet](https://rstudio.github.io/leaflet/):
+
+````{.markdown .code-overflow-wrap}
+```{r}
+library(leaflet)
+
+leaflet() |>
+  addTiles() |>
+  addMarkers(lng = -73.99, lat = 40.73, popup = "New York City")
+```
+````
+
+## Python
+
+Jupyter knows how to display interactive output from many Python packages.
+For example, you can make interactive plots with [plotly](https://plotly.com/python/):
+
+````{.markdown .code-overflow-wrap}
+```{python}
+import plotly.express as px
+
+px.scatter(
+    penguins,
+    x="flipper_length_mm",
+    y="body_mass_g",
+    color="species",
+)
+```
+````
+
+Interactive tables with [itables](https://mwouts.github.io/itables/):
+
+````{.markdown .code-overflow-wrap}
+```{python}
+from itables import show
+
+show(penguins, pageLength=5)
+```
+````
+
+Or interactive maps with [ipyleaflet](https://ipyleaflet.readthedocs.io/), one of many packages built on [Jupyter Widgets](https://ipywidgets.readthedocs.io/):
+
+````{.markdown .code-overflow-wrap}
+```{python}
+from ipyleaflet import Map, Marker
+
+m = Map(center=(40.73, -73.99), zoom=12)
+m.add(Marker(location=(40.73, -73.99), title="New York City"))
+m
+```
+````
+
+:::
+
+### Non-HTML formats
+
+Interactive output relies on JavaScript, so it only works in HTML output formats.
+What happens when you render to another format, such as `typst` or `docx`, depends on the engine.
+
+::: {.panel-tabset group="language"}
+
+## R
+
+By default, knitr stops with an error reporting that functions producing HTML output were found in a document targeting a non-HTML format.
+
+There are two ways around this.
+The first is to install the [webshot2](https://rstudio.github.io/webshot2/) package along with Google Chrome or another Chromium-based browser.
+When both are available, knitr automatically takes a static screenshot of each widget and includes that image in the output instead.
+The second is to use `knitr::is_html_output()` (@sec-conditional-execution-r) to include widgets only in HTML output, falling back to a static plot or table for other formats.
+This gives you more control over the non-HTML version than a screenshot does, at the cost of writing the fallback yourself.
+
+## Python
+
+A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports.
+Most interactive packages only provide an HTML version and a plain-text description.
+So you won't see an error, but you will get a line of text like `Map(center=[40.73, -73.99], ...)` or nothing at all, rather than a plot, table, or map.
+
+To provide something better, use the format information from @sec-conditional-execution-python to include interactive output only in HTML, falling back to a static plot or table for other formats.
+For example, show an itables table in HTML and a great_tables table everywhere else, or a plotly plot in HTML and its plotnine equivalent everywhere else.
+
+:::
+
+::: callout-note
+
+## Widget dependencies and self-contained documents
+
+Each interactive package brings its own JavaScript and CSS dependencies.
+In self-contained HTML documents (`embed-resources: true`), these dependencies are bundled into the file, which can increase its size.
+If your document uses many different interactive packages, consider using the default non-self-contained output and hosting the result as a directory.
+
+:::
+
+## Markdown output {#sec-raw-markdown-output}
+
+By default, Quarto treats the text output of your code as plain text, so any markdown in it shows up literally.
+To generate document content from code, such as a heading, a list, or a section for each group in your data, you need to tell Quarto that the output is markdown.
+
+### Markdown from a code cell {#sec-raw-markdown-cell}
+
+Set the code cell option `output: asis`, and print the markdown.
+Quarto then puts everything the cell prints directly into the document, with no output container.
+You will usually want `echo: false` as well:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+In R, print the markdown with `cat()`:
+
+````{.markdown .code-overflow-wrap}
+```{r}
+#| output: asis
+#| echo: false
+cat("## A Dynamic Heading\n\n")
+cat("This paragraph was generated by R.\n")
+```
+````
+
+The cell adds this markdown to the document:
+
+```{.markdown}
+## A Dynamic Heading
+
+This paragraph was generated by R.
+```
+
+## Python
+
+In Python, print the markdown with `print()`:
+
+````{.markdown .code-overflow-wrap}
+```{python}
+#| output: asis
+#| echo: false
+print("## A Dynamic Heading\n")
+print("This paragraph was generated by Python.")
+```
+````
+
+The cell adds this markdown to the document:
+
+```{.markdown}
+## A Dynamic Heading
+
+This paragraph was generated by Python.
+```
+
+:::
+
+One common use is generating a section for each group in a dataset:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+````{.markdown .code-overflow-wrap}
+```{r}
+#| output: asis
+#| echo: false
+for (sp in levels(penguins$species)) {
+  cat("###", sp, "penguins\n\n")
+
+  group <- penguins[penguins$species == sp, ]
+  cat(
+    "Mean body mass:",
+    round(mean(group$body_mass_g, na.rm = TRUE)),
+    "grams.\n\n"
+  )
+}
+```
+````
+
+## Python
+
+````{.markdown .code-overflow-wrap}
+```{python}
+#| output: asis
+#| echo: false
+for (species,), group in penguins.group_by("species", maintain_order=True):
+    print(f"### {species} penguins\n")
+    print(f"Mean body mass: {round(group['body_mass_g'].mean())} grams.\n")
+```
+````
+
+:::
+
+The cell adds this markdown to the document:
+
+```{.markdown}
+### Adelie penguins
+
+Mean body mass: 3701 grams.
+
+### Chinstrap penguins
+
+Mean body mass: 3733 grams.
+
+### Gentoo penguins
+
+Mean body mass: 5076 grams.
+```
+
+Markdown needs a blank line between blocks, such as a heading and the paragraph after it.
+R's `cat()` doesn't add any newlines itself, so end each piece with `\n\n` to make a blank line.
+Python's `print()` ends each line with one newline, and the extra `\n` adds the second one that makes a blank line.
+
+::: todo
+[MCR] Add a screenshot for at least one example in this section to show the rendered result
+:::
+
+To include figures or tables in the generated sections, output each plot or table inside the loop:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+`print()` each plot or table, and `cat("\n\n")` after it to separate it from the next heading:
+
+````{.markdown .code-overflow-wrap}
+```{r}
+#| output: asis
+#| echo: false
+for (sp in levels(penguins$species)) {
+  cat("###", sp, "penguins\n\n")
+
+  group <- penguins[penguins$species == sp, ]
+  print(
+    ggplot(group, aes(x = flipper_length_mm, y = body_mass_g)) +
+      geom_point(na.rm = TRUE)
+  )
+  cat("\n\n")
+}
+```
+````
+
+## Python
+
+Use `display()` instead of `print()` for each piece.
+Wrap markdown in `Markdown()` from `IPython.display`, and pass plots and tables to `display()` directly.
+The `\n` at the start of each heading separates it from the plot before it:
+
+````{.markdown .code-overflow-wrap}
+```{python}
+#| output: asis
+#| echo: false
+from IPython.display import Markdown, display
+
+for (species,), group in penguins.group_by("species", maintain_order=True):
+    display(Markdown(f"\n### {species} penguins"))
+    display(
+        ggplot(group, aes(x="flipper_length_mm", y="body_mass_g"))
+        + geom_point(na_rm=True)
+    )
+```
+````
+
+:::
+
+::: callout-note
+
+## Cross-referencing figures from a loop
+
+A loop can't give each figure its own label for cross-referencing, because `label` is a cell option that applies to the whole cell.
+If you use R, the R Markdown Cookbook [@xie2020] describes knitr alternatives for situations like this: [child documents](https://pkg.yihui.org/rmarkdown-cookbook/child-document) and [`knit_expand()`](https://pkg.yihui.org/rmarkdown-cookbook/knit-expand).
+
+:::
+
+#### Formatted text as a cell result in Python
+
+In Python, you can also return formatted text as the result of a cell by wrapping it in `Markdown()` from `IPython.display`, without `output: asis`:
+
+````{.markdown .code-overflow-wrap}
+```{python}
+from IPython.display import Markdown
+
+species_mass = (
+    penguins.group_by("species").agg(pl.col("body_mass_g").mean()).sort("species")
+)
+heaviest = species_mass.sort("body_mass_g", descending=True)["species"][0]
+Markdown(f"The heaviest species is **{heaviest}**.")
+```
+````
+
+The result is an ordinary cell output, like a plot or a table.
+It sits inside the cell's output container, next to any code you show, and it also displays as formatted text when you run the cell interactively.
+This makes `Markdown()` a good fit for text that belongs to one cell, such as a formatted summary of a result.
+It is not a good fit for headings: they stay inside the cell's output, so don't rely on them becoming sections of your document or appearing in its table of contents.
+For document structure, use `output: asis`.
+
+### Markdown from inline code {#sec-raw-markdown-inline}
+
+Quarto also treats the result of inline code as plain text.
+To have it treated as markdown, wrap the value in `I()` in R or `Markdown()` in Python.
+For example, if `x` is `"**Gentoo**"`:
+
+| Inline code               | Renders as   |
+|:--------------------------|:-------------|
+| `` `{r} x` ``             | \*\*Gentoo\*\* |
+| `` `{r} I(x)` ``          | **Gentoo**   |
+| `` `{python} x` ``        | \*\*Gentoo\*\* |
+| `` `{python} Markdown(x)` `` | **Gentoo** |
+
+: Inline code results are plain text unless you mark them as markdown {#tbl-raw-markdown-inline}
+
+Often you don't need `I()` or `Markdown()`: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold.
+Inline code also works inside math and link URLs without them.
+They're for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
+
+::: {.panel-tabset group="language"}
+
+## R
+
+````{.markdown .code-overflow-wrap}
+```{r}
+species_mass <- penguins |>
+  group_by(species) |>
+  summarize(body_mass_g = mean(body_mass_g, na.rm = TRUE))
+heaviest <- species_mass$species[which.max(species_mass$body_mass_g)]
+species_list <- paste(
+  ifelse(
+    species_mass$species == heaviest,
+    paste0("**", species_mass$species, "**"),
+    as.character(species_mass$species)
+  ),
+  collapse = ", "
+)
+```
+
+The three species are `{r} I(species_list)`, with the heaviest in bold.
+````
+
+## Python
+
+````{.markdown .code-overflow-wrap}
+```{python}
+species_mass = (
+    penguins.group_by("species").agg(pl.col("body_mass_g").mean()).sort("species")
+)
+heaviest = species_mass.sort("body_mass_g", descending=True)["species"][0]
+species_list = ", ".join(
+    f"**{s}**" if s == heaviest else s for s in species_mass["species"]
+)
+```
+
+The three species are `{python} Markdown(species_list)`, with the heaviest in bold.
+````
+
+:::
+
+This renders as:
+
+> The three species are Adelie, Chinstrap, **Gentoo**, with the heaviest in bold.
+
+Only inline markdown, such as bold, italics, and links, works this way.
+Block-level markdown, such as a heading or a list, comes out as literal text, so generate it from a code cell with `output: asis` instead.
+
 ## Troubleshooting {#sec-figtab-troubleshooting}
 
 It's useful to think about the process of getting your figures or tables into the rendered document in three steps:
@@ -865,7 +1257,7 @@ Then, introduce the layout back in, but use the fenced div approach (as outlined
 If you can't figure out why you aren't getting the right markdown, you can consider doing the translation yourself.
 Instead of your code cell producing a figure or table, have it produce the markdown to include the figure or table.
 
-You'll need to set the code cell option `output: asis` to tell Quarto not to further process the output of your code cell.
+You'll need to set the code cell option `output: asis` to tell Quarto not to further process the output of your code cell (@sec-raw-markdown-cell).
 Then write code to output text that is the markdown to include your figure or table.
 For figures, you need to save the image file in your code, and you are responsible for its format, size, and path.
 
@@ -913,5 +1305,4 @@ You have now eliminated the computational environment as a source of the problem
 It's time to ask for help (@sec-ask-for-help).
 
 ::: todo
-[CVW] Write a Wrap up section once the chapter is reworked into a broader "Computational Outputs" chapter.
 :::
