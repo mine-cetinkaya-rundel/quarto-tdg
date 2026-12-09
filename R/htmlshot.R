@@ -12,6 +12,8 @@ library(chromote)
 # requires a document with both a light and a dark theme.
 # `click` and `hover` are CSS selectors for an element to click (e.g. to open a
 # menu) or to put the mouse over (e.g. to show a copy button) before capture.
+# `root` is the directory to serve; it must contain `html`. Use a parent
+# directory when the page links to files outside its own (e.g. ../images/).
 htmlshot <- function(
   html,
   filename,
@@ -23,7 +25,8 @@ htmlshot <- function(
   expand = 0,
   color_scheme = "light",
   click = NULL,
-  hover = NULL
+  hover = NULL,
+  root = dirname(html)
 ) {
   color_scheme <- match.arg(color_scheme, c("light", "dark"))
   b <- ChromoteSession$new(width = width, height = height)
@@ -34,11 +37,15 @@ htmlshot <- function(
 
   # Serve over HTTP: Quarto loads quarto.js as an ES module, which Chrome
   # blocks on file://, so page behaviour (e.g. TOC collapse) would be missing.
-  url <- serve_dir(dirname(normalizePath(html)))
+  root <- normalizePath(root)
+  html <- normalizePath(html)
+  if (!startsWith(html, paste0(root, "/"))) stop("`html` must be inside `root`")
+  url <- serve_dir(root)
   on.exit(attr(url, "server")$kill(), add = TRUE)
 
+  page <- substring(html, nchar(root) + 2)
   loaded <- b$Page$loadEventFired(wait_ = FALSE)
-  b$Page$navigate(paste0(url, "/", utils::URLencode(basename(html))), wait_ = FALSE)
+  b$Page$navigate(paste0(url, "/", utils::URLencode(page)), wait_ = FALSE)
   b$wait_for(loaded)
   # Let Quarto's scroll/layout scripts (and their CSS transitions) settle
   Sys.sleep(0.5)
