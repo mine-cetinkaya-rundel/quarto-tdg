@@ -420,7 +420,8 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <li><a href="#sec-table-column-alignment" id="toc-sec-table-column-alignment" class="nav-link" data-scroll-target="#sec-table-column-alignment"><span class="header-section-number">10.5.4</span> Table column alignment</a></li>
   <li><a href="#sec-table-column-widths" id="toc-sec-table-column-widths" class="nav-link" data-scroll-target="#sec-table-column-widths"><span class="header-section-number">10.5.5</span> Table column widths</a></li>
   </ul></li>
-  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up"><span class="header-section-number">10.6</span> Wrapping Up</a></li>
+  <li><a href="#sec-figtab-light-dark" id="toc-sec-figtab-light-dark" class="nav-link" data-scroll-target="#sec-figtab-light-dark"><span class="header-section-number">10.6</span> Light and dark figures and tables</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up"><span class="header-section-number">10.7</span> Wrapping Up</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/edit/main/figure-table.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -505,6 +506,10 @@ Table&nbsp;10.1: Common figure and table tasks.
 <td style="text-align: left;"><a href="figure-table-computational.html#sec-computational-tables" class="quarto-xref"><span>Section 11.3</span></a></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Provide light and dark versions of a figure or table</td>
+<td style="text-align: left;"><a href="#sec-figtab-light-dark" class="quarto-xref"><span>Section 10.6</span></a></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Troubleshoot figure or table output from a package</td>
 <td style="text-align: left;"><a href="figure-table-computational.html#sec-computational-troubleshooting" class="quarto-xref"><span>Section 11.6</span></a></td>
 </tr>
@@ -1960,8 +1965,140 @@ Figure&nbsp;10.24: Use the gt or great_tables functions <code>tab_options()</cod
 <p>A <code>tbl-colwidths</code> attribute on a table, or a <code>tbl-colwidths</code> code cell option, overrides the document option. A list table <code>widths</code> attribute does not.</p>
 </section>
 </section>
-<section id="wrapping-up" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="wrapping-up"><span class="header-section-number">10.6</span> Wrapping Up</h2>
+<section id="sec-figtab-light-dark" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-figtab-light-dark"><span class="header-section-number">10.6</span> Light and dark figures and tables</h2>
+<p>In <code>html</code> output, you can give your document both a light and a dark theme, and readers switch between them with a toggle:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>report.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57" data-filename="report.qmd"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> flatly</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You’ll learn more about light and dark themes, including light and dark brands, in <a href="websites.html#sec-websites-theme" class="quarto-xref"><span>Section 16.5</span></a>.</p>
+<p>Text and backgrounds change with the theme, but figures don’t. A plot with a white background looks good in the light theme, but stands out in the dark theme. To fix this, provide a light and a dark version of the figure. Quarto puts both in the page and shows the one that matches the theme.</p>
+<p>For a markdown image, add the <code>.light-content</code> class to the light version and the <code>.dark-content</code> class to the dark version. To make the figure cross-referenceable, put both images in one fenced div (<a href="#sec-syntax-variations" class="quarto-xref"><span>Section 10.1</span></a>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-id}</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](path/to/image-light.png)</span>{.light-content fig-alt="Alternative text"}</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a><span class="al">![](path/to/image-dark.png)</span>{.dark-content fig-alt="Alternative text"}</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>Caption</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Give both versions the same alternative text, because a reader gets only one of them.</p>
+<p>For a code cell, use the <code>renderings</code> code cell option instead of the classes. List the renderings in the order your code produces them, and Quarto adds <code>.light-content</code> to the light one and <code>.dark-content</code> to the dark one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-id}</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{LANGUAGE}</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="in">#| renderings: [light, dark]</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Alternative text"</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Code to generate the light figure</span></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="in"># Code to generate the dark figure</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>Caption</span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The order matters: with <code>renderings: [dark, light]</code>, the first figure your code makes is the dark version. The <code>fig-alt</code> option applies to both renderings. Use the fenced div syntax for the identifier and caption. If you set <code>label</code> and <code>fig-cap</code> in the code cell instead, Quarto ignores <code>renderings</code> and makes two separate figures.</p>
+<p>For example, this code cell makes the scatterplot from earlier in this chapter twice, the second time with white ink on a dark background to match the <code>darkly</code> theme:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-bill-scatter}</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| renderings: [light, dark]</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."</span></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm)) <span class="sc">+</span></span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> penguin_colors) <span class="sc">+</span></span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bill Length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill Depth (mm)"</span>)</span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a>p</span>
+<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">theme_classic</span>(<span class="at">ink =</span> <span class="st">"white"</span>, <span class="at">paper =</span> <span class="st">"#222222"</span>)</span>
+<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-14"><a href="#cb60-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb60-15"><a href="#cb60-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-16"><a href="#cb60-16" aria-hidden="true" tabindex="-1"></a>Bill length and depth of penguins</span>
+<span id="cb60-17"><a href="#cb60-17" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-bill-scatter}</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| renderings: [light, dark]</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A scatterplot of penguin bill depth versus bill length, colored by species."</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> (</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>    ggplot(penguins, aes(x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>))</span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point(aes(color<span class="op">=</span><span class="st">"species"</span>))</span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_color_manual(values<span class="op">=</span>penguin_colors)</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> labs(x<span class="op">=</span><span class="st">"Bill Length (mm)"</span>, y<span class="op">=</span><span class="st">"Bill Depth (mm)"</span>)</span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>dark <span class="op">=</span> theme(</span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>    plot_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">"#222222"</span>),</span>
+<span id="cb61-13"><a href="#cb61-13" aria-hidden="true" tabindex="-1"></a>    panel_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">"#222222"</span>),</span>
+<span id="cb61-14"><a href="#cb61-14" aria-hidden="true" tabindex="-1"></a>    legend_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">"#222222"</span>),</span>
+<span id="cb61-15"><a href="#cb61-15" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span>element_text(color<span class="op">=</span><span class="st">"white"</span>),</span>
+<span id="cb61-16"><a href="#cb61-16" aria-hidden="true" tabindex="-1"></a>    axis_line<span class="op">=</span>element_line(color<span class="op">=</span><span class="st">"white"</span>),</span>
+<span id="cb61-17"><a href="#cb61-17" aria-hidden="true" tabindex="-1"></a>    axis_ticks<span class="op">=</span>element_line(color<span class="op">=</span><span class="st">"white"</span>),</span>
+<span id="cb61-18"><a href="#cb61-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb61-19"><a href="#cb61-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-20"><a href="#cb61-20" aria-hidden="true" tabindex="-1"></a>p.show()</span>
+<span id="cb61-21"><a href="#cb61-21" aria-hidden="true" tabindex="-1"></a>(p <span class="op">+</span> dark).show()</span>
+<span id="cb61-22"><a href="#cb61-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-23"><a href="#cb61-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb61-24"><a href="#cb61-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-25"><a href="#cb61-25" aria-hidden="true" tabindex="-1"></a>Bill length and depth of penguins</span>
+<span id="cb61-26"><a href="#cb61-26" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><a href="#fig-light-dark" class="quarto-xref">Figure&nbsp;<span>10.25</span></a> shows the result in each theme.</p>
+<div id="fig-light-dark" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-light-dark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-light-dark" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-light-dark-light" class="p-3 quarto-float quarto-figure quarto-figure-center anchored" alt="A sentence that links to Figure 1, followed by a scatterplot of penguin bill depth versus bill length colored by species, with black axes and text on a white page.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-light-dark-light-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/figure-table-light-dark.png" class="border p-3 img-fluid figure-img" data-ref-parent="fig-light-dark" alt="A sentence that links to Figure 1, followed by a scatterplot of penguin bill depth versus bill length colored by species, with black axes and text on a white page.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-light-dark-light-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Light theme
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-light-dark" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-light-dark-dark" class="p-3 quarto-float quarto-figure quarto-figure-center anchored" alt="The same sentence and scatterplot, with white axes and text on a dark gray page.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-light-dark-dark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/figure-table-light-dark-dark.png" class="border p-3 img-fluid figure-img" data-ref-parent="fig-light-dark" alt="The same sentence and scatterplot, with white axes and text on a dark gray page.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-light-dark-dark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Dark theme
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-light-dark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.25: A figure with light and dark renderings: (a) the page in the light theme and (b) the page in the dark theme. Light and dark versions switch only in formats with a light and dark toggle, like <code>html</code>.
+</figcaption>
+</figure>
+</div>
+<p>You can do the same thing with tables. Markdown tables use the theme’s colors, so they switch with the theme on their own. But an HTML table with its own colors, like a raw HTML table or one from gt or great_tables, can keep a white background in the dark theme. To switch it with the theme, make a light and a dark version of the table. Use <code>renderings</code> for a table from a code cell, or the <code>.light-content</code> and <code>.dark-content</code> classes on fenced divs around each version of any other table. As with figures, put both versions inside one <code>tbl-</code> fenced div to give them a single caption and cross-reference.</p>
+<p>Formats without a toggle show one version, the light one by default. In <code>typst</code> and <code>revealjs</code>, set <code>brand-mode: dark</code> to show the dark one instead (<a href="typst.html#sec-typst-fonts-colors" class="quarto-xref"><span>Section 13.12.2</span></a>). For a code cell with <code>renderings</code>, Quarto keeps only that version. For markdown images and tables, <code>revealjs</code> also shows only that version, but formats that aren’t HTML, like <code>typst</code>, <code>docx</code>, and <code>pdf</code>, show both. To hide one of them in those formats, wrap it in a <code>::: {.content-visible when-format="html"}</code> fenced div (see <a href="https://quarto.org/docs/authoring/conditional.html" class="quarto-docs"><span class="docs-lead">Conditional</span> Content</a> in the Quarto documentation).</p>
+<p>The <code>.light-content</code> and <code>.dark-content</code> classes work on any element, not only images.</p>
+</section>
+<section id="wrapping-up" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="wrapping-up"><span class="header-section-number">10.7</span> Wrapping Up</h2>
 <p>You now know how to cross-reference, caption, lay out, and position any figure or table, whether it comes from markdown or code. But when code produces the output, some things are decided before Quarto ever sees it, like the size of a plot, the format of a table, or the styling a package adds. <a href="figure-table-computational.html" class="quarto-xref"><span>Chapter 11</span></a> covers the code cell options that control these, and how to troubleshoot output that isn’t what you expect.</p>
 
 
