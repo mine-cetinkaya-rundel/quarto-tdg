@@ -83,7 +83,7 @@ penguins["body_mass_g"].median()
 :::
 
 Output like this is fine for showing your work, but if a number belongs in a sentence, you don't want to copy it out of the output by hand.
-Instead, you can save the result in a code cell and insert it into your text with inline code (@sec-inline-code):
+Instead, as you saw in @sec-inline-code, you can save the result in a code cell and insert it into your text with inline code:
 
 ```{python}
 avg_mass = penguins["body_mass_g"].mean()
@@ -97,8 +97,7 @@ This renders as:
 
 > The average penguin weighs `{python} round(avg_mass)` grams.
 
-Because the value is computed every time you render, the sentence stays correct when the data change.
-If the value itself contains markdown, such as bold text, see @sec-raw-markdown-inline-python.
+If the value itself contains markdown, such as bold text, see @sec-raw-markdown-inline.
 
 Sometimes you want Python to write more than a single value into your text, such as a bulleted list with one item per species.
 Print the markdown with `print()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
@@ -115,7 +114,7 @@ for species, n in counts.iter_rows():
 
 :::
 
-@sec-raw-markdown-output-python covers this technique in more detail, including generating whole sections in a loop.
+@sec-raw-markdown-output covers this technique in more detail, including generating whole sections in a loop.
 
 ### A data frame
 
@@ -153,7 +152,7 @@ The **great_tables** package also has functions for titles, column labels, color
 The code cell returns a table, and Quarto includes it in your document.
 
 If you want readers to be able to search and sort the data themselves, you can use an interactive table such as `itables.show(penguins)`.
-Interactive tables only work in HTML output; @sec-interactive-output-python covers them, along with what to do when you also render to PDF or Word.
+Interactive tables only work in HTML output; @sec-interactive-output covers them, along with what to do when you also render to PDF or Word.
 
 ### A plot
 
@@ -203,7 +202,7 @@ You can set `fig-width`, `fig-height`, and `warning` for every cell in the docum
 
 How a plot looks also depends on the *figure format*: the kind of image file Quarto requests when saving your plots.
 The defaults work well, but if you want vector output or a different resolution, see @sec-figure-formats-python.
-Plots made with plotnine are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output-python).
+Plots made with plotnine are static; for plots readers can hover over and zoom into, you need a different plotting library (@sec-interactive-output).
 
 ## Parameters {#sec-parameters-python}
 
@@ -452,208 +451,6 @@ If you want the cell to work in your editor too, check for the variable first wi
 <!-- No python counterpart. -->
 <!-- The R chapter shows `knitr::pandoc_to()` here. -->
 
-## Interactive output {#sec-interactive-output-python}
-
-Many Python packages produce interactive HTML output---plots, tables, maps---that Jupyter knows how to display.
-Import the package and call the function as you would in a Jupyter notebook.
-For example, you can use code cells that produce interactive plots with [plotly](https://plotly.com/python/):
-
-```{python}
-#| eval: false
-import plotly.express as px
-
-px.scatter(
-    penguins,
-    x="flipper_length_mm",
-    y="body_mass_g",
-    color="species",
-)
-```
-
-Or interactive tables with [itables](https://mwouts.github.io/itables/):
-
-```{python}
-#| eval: false
-from itables import show
-
-show(penguins, pageLength=5)
-```
-
-Or interactive maps with [ipyleaflet](https://ipyleaflet.readthedocs.io/), one of many packages built on [Jupyter Widgets](https://ipywidgets.readthedocs.io/):
-
-```{python}
-#| eval: false
-from ipyleaflet import Map, Marker
-
-m = Map(center=(40.73, -73.99), zoom=12)
-m.add(Marker(location=(40.73, -73.99), title="New York City"))
-m
-```
-
-Interactive output only works in HTML output formats.
-A Jupyter output can come in several versions, such as HTML, an image, and plain text, and Quarto picks the best one the output format supports.
-Most interactive packages only provide an HTML version and a plain-text description.
-When you render to PDF or Word, you won't see an error, but you will get a line of text like `Map(center=[40.73, -73.99], ...)` or nothing at all, rather than a plot, table, or map.
-
-To provide something better, use the format information from @sec-conditional-execution-python to include interactive output only in HTML, falling back to a static plot or table for other formats.
-For example, show an itables table in HTML and a great_tables table everywhere else, or a plotly plot in HTML and its plotnine equivalent everywhere else.
-
-::: callout-note
-
-## Widget dependencies and self-contained documents
-
-Each interactive package brings its own JavaScript and CSS dependencies.
-In self-contained HTML documents (`embed-resources: true`), these dependencies are bundled into the file, which can increase its size.
-If your document uses many different interactive packages, consider using the default non-self-contained output and hosting the result as a directory.
-
-:::
-
-## Raw markdown output {#sec-raw-markdown-output-python}
-
-By default, Quarto treats the output of Python code as plain text, so any markdown in it shows up literally.
-You can tell Quarto that output is markdown in two ways.
-Wrap a single value in `Markdown()` from `IPython.display`, or set `output: asis` on a cell so that Quarto treats everything the cell prints as markdown.
-Which one you need depends on where the markdown goes (@tbl-raw-markdown-python):
-
-| You want to...                                                    | Use                            |
-|:------------------------------------------------------------------|:-------------------------------|
-| Show formatted text as the result of a cell                       | Return a `Markdown()` object   |
-| Generate document structure, such as headings, sections, or lists | `print()` with `output: asis`  |
-| Generate document structure mixed with figures or tables          | `display()` with `output: asis` |
-| Format a value inside a sentence, such as making it bold          | `Markdown()` in inline code    |
-
-: Ways to produce markdown from Python {#tbl-raw-markdown-python}
-
-### Markdown from a code cell {#sec-raw-markdown-cell-python}
-
-If a cell's result is a piece of formatted text, return it as a `Markdown` object:
-
-::: {.rendered}
-
-```{python}
-#| echo: fenced
-from IPython.display import Markdown
-
-heaviest = species_mass.sort("body_mass_g", descending=True)["species"][0]
-Markdown(f"The heaviest species is **{heaviest}**.")
-```
-
-:::
-
-The result is an ordinary cell output, like a plot or a table.
-It sits inside the cell's output container, next to any code you show, and it also displays as formatted text when you run the cell interactively.
-This makes `Markdown()` a good fit for text that belongs to one cell, such as a formatted summary of a result.
-It is not a good fit for headings: they stay inside the cell's output, so don't rely on them becoming sections of your document or appearing in its table of contents.
-
-To generate document structure, set `output: asis` and print the markdown.
-Quarto then puts everything the cell prints directly into the document, with no output container.
-You will usually want `echo: false` as well:
-
-::: {.rendered}
-
-```{{python}}
-#| output: asis
-#| echo: false
-print("## A Dynamic Heading\n")
-print("This paragraph was generated by Python.")
-```
-
-```
-## A Dynamic Heading
-
-This paragraph was generated by Python.
-```
-
-:::
-
-One common use is generating a section for each group in a dataset:
-
-::: {.rendered}
-
-```{{python}}
-#| output: asis
-#| echo: false
-for (species,), group in penguins.group_by("species", maintain_order=True):
-    print(f"### {species} penguins\n")
-    print(f"Mean body mass: {round(group['body_mass_g'].mean())} grams.\n")
-```
-
-```
-### Adelie penguins
-
-Mean body mass: 3701 grams.
-
-### Chinstrap penguins
-
-Mean body mass: 3733 grams.
-
-### Gentoo penguins
-
-Mean body mass: 5076 grams.
-```
-
-:::
-
-Markdown needs a blank line between blocks, such as a heading and the paragraph after it.
-`print()` ends each line with one newline, and the extra `\n` adds the second one that makes a blank line.
-
-::: todo
-[MCR] Add a screenshot for at least one example in this section to show the rendered result
-:::
-
-To include figures or tables in the generated sections, use `display()` instead of `print()` for each piece.
-Wrap markdown in `Markdown()`, and pass plots and tables to `display()` directly:
-
-```{{python}}
-#| output: asis
-#| echo: false
-from IPython.display import Markdown, display
-
-for (species,), group in penguins.group_by("species", maintain_order=True):
-    display(Markdown(f"\n### {species} penguins"))
-    display(
-        ggplot(group, aes(x="flipper_length_mm", y="body_mass_g"))
-        + geom_point(na_rm=True)
-    )
-```
-
-The same blank-line rule applies here: the `\n` at the start of each heading separates it from the plot before it.
-Keep `output: asis`, for the same reason as above: without it, the headings stay inside the cell's output.
-
-::: callout-note
-
-## Cross-referencing figures from a loop
-
-A loop can't give each figure its own label for cross-referencing, because `label` is a cell option that applies to the whole cell.
-
-:::
-
-### Markdown from inline code {#sec-raw-markdown-inline-python}
-
-Quarto also treats the result of inline code as plain text.
-If `x` is `"**Gentoo**"`, then `` `{{python}} x` `` shows the asterisks rather than bold text, while `` `{{python}} Markdown(x)` `` shows **Gentoo**.
-
-Often you don't need `Markdown()`: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold.
-Inline code also works inside math and link URLs without `Markdown()`.
-Use `Markdown()` when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
-
-```{python}
-species_list = ", ".join(
-    f"**{s}**" if s == heaviest else s for s in species_mass["species"]
-)
-```
-
-```markdown
-The three species are `{{python}} Markdown(species_list)`, with the heaviest in bold.
-```
-
-This renders as:
-
-> The three species are `{python} Markdown(species_list)`, with the heaviest in bold.
-
-Only inline markdown, such as bold, italics, and links, works this way.
-Block-level markdown, such as a heading or a list, comes out as literal text, so generate it from a code cell with `output: asis` instead.
-
 ## Rendering {#sec-rendering-python}
 
 ### Rendering from Python {#sec-render-from-python}
@@ -815,7 +612,7 @@ The output will include the detected Python version and path, along with the Jup
 Quarto 1.11.9
 [✓] Checking Python 3 installation....OK
       Version: 3.14.3
-      Path: /Users/mine/Desktop/posit/quarto-tdg/.venv/bin/python3
+      Path: /Users/mine/Desktop/posit/quarto-tpg/.venv/bin/python3
       Jupyter: 5.9.1
       Kernels: python3
 
@@ -870,9 +667,9 @@ Looking for Jupyter capabilities from conda 'python' binary
 [execProcess] Success: true, code: 0
 [execProcess] python3 /Applications/quarto/share/capabilities/jupyter.py
 [execProcess] Success: true, code: 0
-Python found at '/Users/mine/Desktop/posit/quarto-tdg/.venv/bin/python3'
+Python found at '/Users/mine/Desktop/posit/quarto-tpg/.venv/bin/python3'
 ...
-Preferring a venv-based python kernel at /Users/mine/Desktop/posit/quarto-tdg/.venv/share/jupyter/kernels/python3
+Preferring a venv-based python kernel at /Users/mine/Desktop/posit/quarto-tpg/.venv/share/jupyter/kernels/python3
 ```
 
 This is the quickest way to tell whether a stale `QUARTO_PYTHON` or an unexpected `PATH` is redirecting Quarto to a Python installation you didn't intend.

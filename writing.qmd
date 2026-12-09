@@ -12,10 +12,17 @@ We'll tease you with some of the rich content you can create with Quarto markdow
 ## Basics
 
 Markdown is a plaintext syntax for describing document structure.
-Here's some example markdown in a Quarto document:
+Here's the first section of `mochi.qmd`, the document from @sec-tools:
 
-````{.markdown filename="document.qmd"}
-{{< include _examples/writing/basics/document.qmd >}}
+````{.markdown .code-overflow-wrap filename="mochi.qmd"}
+## Why I counted
+
+Our cat, **Mochi**, wakes us up before the alarm most mornings.
+It _feels_ like it gets earlier every week, so in February I wrote down the time of the first meow.
+In the analysis, I call the minutes between the first meow and the alarm `early`.
+
+Cats are [crepuscular](https://en.wikipedia.org/wiki/Crepuscular_animal): they are most active at dawn and dusk.
+Mochi's dawn starts well before ours.
 ````
 
 Markdown is a popular format, so the syntax above may be familiar.
@@ -38,7 +45,11 @@ The example above illustrates components of markdown syntax that are common acro
 
 When rendered the structure described by markdown is translated to the relevant components in the target format, e.g. HTML tags for `format: html`, or Typst functions for `format: typst`.
 
-@fig-writing-basics-document shows `document.qmd` rendered with `format: html` and with `format: typst`.
+@fig-writing-basics-document shows this section of `mochi.qmd` rendered with `format: html` and with `format: typst`.
+
+::: todo
+[CVW] Retake both screenshots from `_examples/mochi/markdown/mochi.qmd`, cropped to the `#why-i-counted` section (`screenshots.yml` for html, `screenshots-typst.yml` for typst). Update the alt text. Then `_examples/writing/basics/` is no longer used.
+:::
 
 ::: {#fig-writing-basics-document}
 ::: {layout-ncol=2}
@@ -47,7 +58,7 @@ When rendered the structure described by markdown is translated to the relevant 
 ![`format: typst`](images/writing-basics-document-typst.png){#fig-writing-basics-document-typst .border fig-alt="A rendered PDF page with the heading My First Section in a serif font, followed by two paragraphs. The paragraphs show bold text, italic text, and the word code in a monospace font. The link text, link to Quarto, looks the same as the text around it."}
 :::
 
-`document.qmd` rendered to two formats.
+The first section of `mochi.qmd` rendered to two formats.
 :::
 
 ## Features of Quarto markdown
@@ -55,22 +66,31 @@ When rendered the structure described by markdown is translated to the relevant 
 Describing basic document structure, like headings and paragraphs, and simple text formatting is enough to get started with Quarto. 
 But you may soon be looking for richer content like tables, figures, code blocks, citations, and cross-references.
 Adding these components is a matter of adding the appropriate Quarto markdown.
-As a teaser, here's an example contains a callout and a cross-reference:
+As a teaser, here's another excerpt from `mochi.qmd` that contains a callout and a cross-reference:
 
-````{.markdown .code-overflow-wrap filename="document.qmd"}
-{{< include _examples/writing/features/document.qmd >}}
+````{.markdown .code-overflow-wrap filename="mochi.qmd"}
+::: {.callout-note}
+## Mochi and the sunrise
+
+In Corvallis, sunrise moved about 38 minutes earlier over February.
+Mochi moved about 30 minutes earlier.
+:::
+
+Don't be fooled by @fig-mochi. By 6:00, Mochi is wide awake.
+
+![Mochi, resting after a hard morning's work.](https://quarto-tpg.com/mochi.jpg){#fig-mochi width="60%"}
 ````
 
 It is important to remember that Quarto markdown is a specific flavor of markdown---although it shares much of its syntax with other variants you shouldn't expect a component of any arbitrary markdown variant to work with Quarto.
 
 The above example illustrates two pieces of syntax you'll see often in Quarto markdown that you might not have seen in other variants:
 
-* Attributes: additional metadata for a component specified inside curly braces, e.g the `{#fig-repsonse}` on the image. You'll see lots of examples in @sec-authoring, and can specifically learn more in @tip-attributes.
+* Attributes: additional metadata for a component specified inside curly braces, e.g the `{#fig-mochi width="60%"}` on the image. You'll see lots of examples in @sec-authoring, and can specifically learn more in @tip-attributes.
 
 * Fenced divs: blocks of content inside colon delimited sections, often with attributes attached, e.g. the callout:
   
   ```markdown
-  ::: {.callout-caution}
+  ::: {.callout-note}
   Content
   :::
   ``` 
@@ -191,6 +211,3 @@ There is a distinction between **code cells** and **code blocks**:
 The syntax difference, as little as a `.`, means it is easy to mistake one for the other in your document.
 However, the differences in behavior are huge---code cells are handled by the computational engine, code blocks are not. 
 When you are reading examples, or trouble-shooting your own documents, keep that distinction in mind and be wary of trying to apply solutions for code blocks to code cells and vice versa.
-
-## Wrap Up
-

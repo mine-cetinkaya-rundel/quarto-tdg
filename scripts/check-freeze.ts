@@ -68,13 +68,18 @@ if (!out.success) {
 }
 const inspect = JSON.parse(new TextDecoder().decode(out.stdout));
 
+// Quarto handles these cells itself, not an engine, so they make no freeze.
+const noFreezeLanguages = new Set(["mermaid", "dot", "ojs"]);
+
 for (const input of inspect.files?.input ?? []) {
   // files.input paths are absolute; fileInformation keys are relative.
   const source = toPosix(relative(projectDir, input));
   const info = inspect.fileInformation?.[source] ??
     inspect.fileInformation?.[input];
   if (!info) continue;
-  const hasCode = (info.codeCells ?? []).length > 0;
+  const hasCode = (info.codeCells ?? []).some(
+    (cell: { language?: string }) => !noFreezeLanguages.has(cell.language ?? ""),
+  );
   if (!hasCode || info.metadata?.engine === "markdown") continue;
 
   const stem = source.replace(/\.qmd$/, "");

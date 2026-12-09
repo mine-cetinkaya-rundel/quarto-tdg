@@ -1,0 +1,74 @@
+---
+title: Mochi the alarm clock
+author: Sam Okafor
+date: 2026-03-01
+format:
+  html:
+    toc: true
+    code-fold: true
+  typst: default
+---
+
+```{python}
+#| label: setup
+#| include: false
+from statistics import mean
+import matplotlib.pyplot as plt
+```
+
+## Why I counted
+
+Our cat, **Mochi**, wakes us up before the alarm most mornings.
+It _feels_ like it gets earlier every week, so in February I wrote down the time of the first meow.
+In the analysis, I call the minutes between the first meow and the alarm `early`.
+
+Cats are [crepuscular](https://en.wikipedia.org/wiki/Crepuscular_animal): they are most active at dawn and dusk.
+Mochi's dawn starts well before ours.
+
+Don't be fooled by @fig-mochi. By 6:00, Mochi is wide awake.
+
+![Mochi, resting after a hard morning's work.](https://quarto-tpg.com/mochi.jpg){#fig-mochi width="60%"}
+
+## Results
+
+```{python}
+early = [16, 22, 14, 28, 19, 21, 20,
+         29, 32, 23, 35, 27, 33, 38,
+         36, 41, 32, 44, 39, 40, 46,
+         49, 43, 52, 47, 54, 50, 57]
+```
+
+```{python}
+#| label: fig-early
+#| fig-cap: "Minutes Mochi woke us before the alarm, by day."
+#| echo: false
+plt.plot(range(1, 29), early, marker="o")
+plt.xlabel("Day in February")
+plt.ylabel("Minutes before alarm")
+plt.show()
+```
+
+On the first day, Mochi woke us `{python} early[0]` minutes before the alarm.
+
+```{python}
+avg_early = round(mean(early))
+```
+
+On average, Mochi woke us `{python} avg_early` minutes before the alarm.
+
+Over February, sunrise gets about 1.4 minutes earlier each day:
+
+$$
+t_d \approx t_1 - 1.4\,(d - 1)
+$$
+
+Here $t_d$ is the time of sunrise on day $d$, in minutes.
+
+::: {.callout-note}
+## Mochi and the sunrise
+
+In Corvallis, sunrise moved about 38 minutes earlier over February.
+Mochi moved about 30 minutes earlier.
+:::
+
+Is Mochi's early waking explained by the earlier sunrise?

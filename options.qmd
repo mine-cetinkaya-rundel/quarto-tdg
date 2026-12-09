@@ -9,30 +9,32 @@ For the full details of YAML syntax and troubleshooting tips, see @sec-yaml.
 
 ## Three places to set options
 
-There are three places you'll commonly set options: in the document header, under a format key, and in code cells.
+There are three places you'll commonly set options: in the document header, in the document header under the `format` key, and in code cells.
 
 ### Document header
 
 The document header is the YAML block at the top of your `.qmd` file, enclosed by `---`.
-Options set here apply to the entire document:
-```yaml
+Options set here apply to the entire document.
+Here's the start of the header of `mochi.qmd`:
+
+```{.yaml filename="mochi.qmd"}
 ---
-title: My Document
-author: Jane Doe
-date: 2024-01-15
+title: Mochi the alarm clock
+author: Sam Okafor
+date: 2026-03-01
 ---
 ```
 
 Options like `title`, `author`, and `date` apply regardless of the output format.
 
-### Under a format key
+### Under the `format` key
 
 Some options are specific to a particular output format.
-To set these, nest them under the format name:
+To set these, nest them under the format name, under the `format` key in the document header:
 
-```yaml
+```{.yaml filename="mochi.qmd"}
 ---
-title: My Document
+title: Mochi the alarm clock
 format:
   html:
     toc: true
@@ -46,17 +48,54 @@ The indentation shows that these options belong under `html`, which belongs unde
 ### Code cell options
 
 Code cell options control the behavior of individual code cells.
-They appear at the top of the cell, each on its own line starting with `#|`:
+They appear at the top of the cell, each on its own line starting with `#|`.
+This is the cell in `mochi.qmd` that draws the plot:
 
+::: {.panel-tabset group="language"}
+
+## R
+
+````{.markdown filename="mochi.qmd"}
 ```{{r}}
+#| label: fig-early
+#| fig-cap: "Minutes Mochi woke us before the alarm, by day."
 #| echo: false
-#| warning: false
-
-# Your code here
+plot(early, type = "b",
+     xlab = "Day in February",
+     ylab = "Minutes before alarm")
 ```
+````
+
+## Python
+
+````{.markdown filename="mochi.qmd"}
+```{{python}}
+#| label: fig-early
+#| fig-cap: "Minutes Mochi woke us before the alarm, by day."
+#| echo: false
+plt.plot(range(1, 29), early, marker="o")
+plt.xlabel("Day in February")
+plt.ylabel("Minutes before alarm")
+plt.show()
+```
+````
+
+:::
 
 These options affect only the cell they appear in.
 Common options include `echo` (whether to show the code), `eval` (whether to run the code), and `warning` (whether to display warnings).
+
+::: {.callout-note}
+## A fourth place: `_quarto.yml`
+
+When you work with a project that contains multiple documents, such as a website or a book, there's a fourth place to set options: the project file, `_quarto.yml`.
+Options set there apply to every document in the project, so you don't have to repeat them in each document header.
+You'll learn about projects in @sec-projects.
+:::
+
+You'll see lots of options throughout this book, but we won't cover every option, or every value an option can take.
+The definitive list of available options is the [Reference](https://quarto.org/docs/reference/) section of the Quarto documentation.
+In @sec-yaml-reference, you'll learn how to navigate the Reference to find the option you need and where to set it.
 
 ## YAML syntax essentials
 
@@ -68,10 +107,10 @@ Here are the essential rules you need to know.
 Options are written as key-value pairs separated by a colon and a space:
 
 ```yaml
-title: My Document
+author: Sam Okafor
 ```
 
-The space after the colon is required---`title:My Document` won't work.
+The space after the colon is required---`author:Sam Okafor` won't work.
 
 ### Indentation matters
 
@@ -95,15 +134,15 @@ There are two ways to write arrays in YAML.
 **Bracket syntax** puts all values on one line, separated by commas:
 
 ```yaml
-theme: [cosmo, custom.scss]
+author: [Sam Okafor, Mochi]
 ```
 
 **Dash syntax** puts each value on its own line, prefixed with a dash:
 
 ```yaml
-theme:
-  - cosmo
-  - custom.scss
+author:
+  - Sam Okafor
+  - Mochi
 ```
 
 Both are equivalent---use whichever you find more readable.
@@ -113,8 +152,11 @@ Both are equivalent---use whichever you find more readable.
 Most values don't need quotes, but you'll need them when your value contains special characters like `:` or `#`:
 
 ```yaml
-title: "My Report: 2024 Edition"
-subtitle: "#QuartoTips"
+subtitle: "Verdict: guilty"
+```
+
+```yaml
+subtitle: "#1 fan of breakfast"
 ```
 
 You'll also need quotes if your value looks like a number or boolean but should be treated as text:
@@ -135,5 +177,9 @@ This helps you discover what options are available and avoid typos.
 
 **Validation** highlights errors in your YAML, such as incorrect indentation or invalid values.
 Look for squiggly underlines or error markers in the gutter.
+
+::: todo
+[CVW] Add a screenshot: the same as the completion screenshot in @sec-yaml-intelligence-positron (`_examples/mochi/r/mochi.qmd`, completion list after typing `to` under `html:`). Optionally a second one of validation, with `toc: yes please`.
+:::
 
 When things go wrong and you're not sure why, see @sec-yaml for troubleshooting tips and a deeper understanding of YAML syntax.

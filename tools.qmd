@@ -7,16 +7,35 @@ We spend more time on Positron than on RStudio because RStudio's Quarto support 
 [MCR] Decide if the last sentence above should be taken out.
 :::
 
-In @sec-document-structure, we introduced the three main components of a Quarto document: a YAML header for metadata, Markdown text for content, and code cells for executable code.
-In this chapter, we will focus on the first two components, the YAML header and Markdown text, before diving into code cells and execution in @sec-code.
+In @sec-document-structure, we introduced the three main components of a Quarto document: a document header for metadata, Markdown text for content, and code cells for executable code.
+In this chapter, we will focus on the first two components, the document header and Markdown text, before diving into code cells and execution in @sec-code.
 
-The following example shows the basic structure of a Quarto document with a YAML header and Markdown text.
+The following example shows the basic structure of a Quarto document with a document header and Markdown text.
 
-````{.markdown filename="document.qmd"}
-{{< include _examples/tools/document.qmd >}}
+````{.markdown filename="mochi.qmd"}
+---
+title: Mochi the alarm clock
+author: Sam Okafor
+date: 2026-03-01
+format: html
+---
+
+## Why I counted
+
+Our cat, **Mochi**, wakes us up before the alarm most mornings.
+It _feels_ like it gets earlier every week, so in February I wrote down the time of the first meow.
+In the analysis, I call the minutes between the first meow and the alarm `early`.
+
+Cats are [crepuscular](https://en.wikipedia.org/wiki/Crepuscular_animal): they are most active at dawn and dusk.
+Mochi's dawn starts well before ours.
+
+## Results
+
+In the first week, Mochi woke us about 20 minutes early.
+In the last week, it was about 50 minutes.
 ````
 
-If you would like to follow along as you read, you can create a new Quarto document with the same structure, save it as `document.qmd`, and experiment with the features of the Quarto CLI and various IDEs in the remainder of this chapter.
+If you would like to follow along as you read, you can create a new Quarto document with the same structure, save it as `mochi.qmd`, and experiment with the features of the Quarto CLI and various IDEs in the remainder of this chapter.
 
 ## Quarto CLI {#sec-quarto-cli}
 
@@ -29,21 +48,20 @@ The most fundamental Quarto command is `quarto render`, which renders your docum
 You can render a specific Quarto document in the current directory in the Terminal with:
 
 ```bash
-quarto render document.qmd
+quarto render mochi.qmd
 ```
 
-By default, Quarto will render your document in the format specified in the YAML header, falling back to HTML if none is specified.
+By default, Quarto will render your document in the format specified in the document header, falling back to HTML if none is specified.
 You can override the output format using the `--to` option:
 
 ```bash
-quarto render document.qmd --to pdf
-quarto render document.qmd --to docx
+quarto render mochi.qmd --to typst
 ```
 
 While `quarto render` creates the output file and stops, `quarto preview` renders your document, opens it, and automatically re-renders it when you save changes to the source file:
 
 ```bash
-quarto preview document.qmd
+quarto preview mochi.qmd
 ```
 
 This command is particularly useful during active authoring, as it lets you see your changes immediately without having to manually rerun the render command.
@@ -71,7 +89,7 @@ quarto check
 When your document is ready to share, `quarto publish` can render and push it to a variety of destinations:
 
 ```bash
-quarto publish document.qmd
+quarto publish mochi.qmd
 ```
 
 This command starts an interactive session that guides you through the process of publishing your document to the selected destination, including GitHub Pages, Posit Connect, and Posit Connect Cloud.
@@ -93,6 +111,13 @@ The same basic workflow applies whether you work from the Terminal or from an ID
 IDEs such as Positron, RStudio, and VS Code add buttons, keyboard shortcuts, and preview panes for these tasks, but they run the same Quarto CLI commands behind the scenes.
 
 Now that we have introduced the basic document structure and foundational CLI commands, let's explore how different IDEs integrate these capabilities into their interfaces to support your authoring experience.
+
+The screenshots in the rest of this chapter show a more complete version of `mochi.qmd`, with a figure, a table, and code cells.
+It's the document you'll have by the end of @sec-options, so don't worry if some parts are new.
+
+::: todo
+[CVW] Link to the complete `mochi.qmd` (R and Python) so readers can follow along with it, for example on GitHub or as a download from the book site.
+:::
 
 ## Positron {#sec-positron}
 
@@ -136,7 +161,7 @@ After changing your Quarto version, restart Positron so the status bar updates.
 ### Creating documents {#creating-documents-positron}
 
 To create a new Quarto document in Positron, use the **Quarto: New Quarto Document** command from the Command Palette, the **File > New File...** menu (@fig-positron-new-file-quarto-document), or the **New** button in the toolbar.
-This will open a new untitled `.qmd` file in the Editor, with a placeholder YAML header.
+This will open a new untitled `.qmd` file in the Editor, with a placeholder document header.
 Save the file with a `.qmd` extension to enable Quarto features such as preview and completion.
 
 ![The **File > New File...** picker in Positron, which includes the Quarto Document option.](images/tools-positron-new-file-quarto-document.png){#fig-positron-new-file-quarto-document fig-alt="Positron's New File picker with a search box reading 'Select File Type or Enter File Name...' above a list of file types: Text File, R File, Python File, Jupyter Notebook, Quarto Document, and Quarto Project. The Text File row is selected."}
@@ -158,6 +183,7 @@ Here's an overview; the subsections that follow cover each in more depth:
 
   ::: todo
   [MCR] A screenshot of Quarto help that appears as you type?
+  [CVW] Source: `_examples/mochi/r/mochi.qmd`, cursor in the header under `html:`, completion list open after typing `to` (shows `toc`). The same picture works for @sec-options.
   :::
 
 ### Basic workflow {#basic-workflow-positron}
@@ -171,6 +197,10 @@ The typical workflow for authoring Quarto documents in Positron follows these st
 
 ![A Quarto document open in Positron's Editor, with its rendered preview alongside.](images/tools-positron-hello-python.png){#fig-positron-preview fig-alt="Positron with a Quarto document titled 'Penguins, meet Quarto!' open on the left side and the rendered version of the document on the right side."}
 
+::: todo
+[CVW] Retake from `_examples/mochi/python/mochi.qmd`, with the HTML preview showing the `fig-early` plot. Update the alt text (it says "Penguins, meet Quarto!", but the current screenshot says "Hello, Quarto").
+:::
+
 ### Visual editor {#visual-editor-positron}
 
 Positron's visual editor is a WYSIWYM ("what you see is what you mean") interface for editing Quarto Markdown without working directly in the source.
@@ -181,6 +211,7 @@ We keep the coverage brief here and highlight visual-editor features throughout 
 
 ::: todo
 [MCR] Screenshot of the Positron visual editor if we decide to keep this.
+[CVW] Source: `_examples/mochi/r/mochi.qmd` in the visual editor, scrolled to show the cat photo, the equation, and the callout.
 :::
 
 ### Editing notebooks {#editing-notebooks-positron}
@@ -191,7 +222,7 @@ This is a natural fit if you already work in notebooks or prefer a cell-based in
 
 Editing an `.ipynb` for Quarto differs from a `.qmd` file in a few ways:
 
-- YAML front matter goes in the first cell, which should be a Raw cell containing the title, author, and any other document options. Use the cell type menu at the bottom right of a cell to switch it to Raw.
+- The document header goes in the first cell, which should be a Raw cell containing the title, author, and any other document options. Use the cell type menu at the bottom right of a cell to switch it to Raw.
 
 - Markdown cells accept any valid Quarto Markdown, including features such as cross-references.
 
@@ -202,10 +233,10 @@ Another key difference is execution: `.qmd` files are executed by default when r
 To execute cells during rendering, pass the `--execute` flag:
 
 ```bash
-quarto render notebook.ipynb --execute
+quarto render mochi.ipynb --execute
 ```
 
-or enable it in the notebook's YAML front matter:
+or enable it in the notebook's document header:
 
 ```yaml
 execute:
@@ -215,12 +246,13 @@ execute:
 You can convert between `.qmd` and `.ipynb` representations at any time with `quarto convert`:
 
 ```bash
-quarto convert notebook.ipynb
-quarto convert notebook.qmd
+quarto convert mochi.ipynb
+quarto convert mochi.qmd
 ```
 
 ::: todo
 [MCR] Screenshot of the Notebook Editor with a Raw front-matter cell?
+[CVW] Source: `quarto convert _examples/mochi/python/mochi.qmd`, then open `mochi.ipynb`. The first cell is the Raw header.
 :::
 
 ### Inserting code cells {#inserting-code-cells-positron}
@@ -264,7 +296,11 @@ To use this feature, you must first turn on the {{< fa cog >}} [**Quarto > Inlin
 Turning on inline output also changes the execution model.
 Rather than sharing a single Console across every document, Positron gives each `.qmd` file its own isolated R or Python session, so objects you create in the Console or in another document aren't available to it.
 
-![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/tools-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a YAML header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
+![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/tools-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a document header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
+
+::: todo
+[CVW] Retake from `_examples/mochi/r/mochi.qmd`, showing the inline output of the `fig-early` cell. Update the caption and alt text.
+:::
 
 ### Contextual assistance {#contextual-assistance-positron}
 
@@ -275,6 +311,10 @@ It shows a preview of LaTeX math as you edit an equation (@fig-positron-assist-p
 
 ![The Assist Panel in Positron's sidebar previewing the equation under the cursor, alongside the equation's source in the Editor.](images/tools-positron-assist-panel-equation.png){#fig-positron-assist-panel-equation fig-alt="On the left, Positron's sidebar shows a panel titled 'QUARTO: EQUATION' containing the rendered formula x-bar equals the sum of x sub i from i equals 1 to n, divided by n. On the right, the Editor shows the LaTeX source of the same equation between double dollar signs, with a 'Preview' link above it and the rendered equation displayed beneath it."}
 
+::: todo
+[CVW] Retake from `_examples/mochi/r/mochi.qmd`, cursor in the sunrise equation, just before the "Mochi and the sunrise" callout. Update the alt text.
+:::
+
 ### Live preview {#live-preview-positron}
 
 When you're writing LaTeX math or a Mermaid or Graphviz diagram, you can open a live preview that re-renders automatically as you type.
@@ -284,11 +324,19 @@ You can see the live preview of an equation, beneath its source, in @fig-positro
 
 ![A live preview of a Mermaid diagram in Positron: the diagram's source is in the Editor on the left and the rendered flowchart is in the Viewer on the right.](images/tools-positron-live-preview-diagram.png){#fig-positron-live-preview-diagram fig-alt="On the left, Positron's Editor shows a Quarto document with the line 'How Quarto renders a document:' and a mermaid code cell defining a left-to-right flowchart. On the right, the rendered flowchart shows document.qmd leading to a 'Code cells?' decision, which branches to knitr for R and Jupyter for Python; both lead to document.md, then to Pandoc, then to 'HTML, PDF, Word'."}
 
+::: todo
+[CVW] Keep the "how Quarto renders" diagram, or retake with a Mochi diagram (Sunrise → Mochi wakes → First meow → I write down the time → Alarm at 6:30)? The Mochi diagram is not in `mochi.qmd`, so it would be a separate scratch file.
+:::
+
 ### Previewing and rendering other formats {#previewing-and-rendering-other-formats-positron}
 
 The **Quarto: Preview** command renders and previews your document's *default* format.
 To preview a different format, use the **Quarto: Preview Format** command (@fig-positron-preview-format), which offers a list of formats to choose from—those declared in the document plus standard options like PDF and MS Word.
 After you preview a different format, the **Quarto: Preview** command and its keyboard shortcut rebind to that format for the duration of the preview; run the **Quarto: Preview Format** command again to switch back.
+
+::: todo
+[CVW] Retake from `_examples/mochi/r/mochi.qmd`, so `html` and `typst` both show under Declared Formats. Update the caption and alt text.
+:::
 
 ![The list of formats offered by the **Quarto: Preview Format** command for a document that declares `format: html`.](images/tools-positron-preview-format.png){#fig-positron-preview-format fig-alt="Positron's quick pick for the Quarto: Preview Format command, with an empty search box above four options. Preview HTML (format: html) is listed under Declared Formats and is highlighted. Preview PDF (Typst) (format: typst), Preview PDF (LaTeX) (format: pdf), and Preview MS Word (format: docx) are listed under Other Formats."}
 
@@ -306,7 +354,7 @@ When you do want automatic rendering, you have three ways to enable **Render on 
 
 1. Check the **Render on Save** checkbox in the Editor toolbar for the current document.
 2. Search for `quarto.render` in settings and enable the {{< fa cog >}} [**Quarto > Render: Render on Save**](https://quarto.org/docs/tools/positron/index.html#render-on-save) setting (`quarto.render.renderOnSave`) to make it the default for all documents.
-3. Set the `editor` option in your front matter (or project `_quarto.yml`), which overrides the Positron setting:
+3. Set the `editor` option in your document header (or project `_quarto.yml`), which overrides the Positron setting:
 
     ```yaml
     editor:
@@ -335,9 +383,9 @@ Positron asks you to pick a project type (**Default**, **Website**, **Blog**, **
 
 ### YAML intelligence {#sec-yaml-intelligence-positron}
 
-Positron provides code completion for the YAML you write in Quarto documents, covering project files, the document's YAML front matter, and executable cell options.
+Positron provides code completion for the YAML you write in Quarto documents, covering project files, the document header, and executable cell options.
 As you type, it suggests valid keys and values, which helps you discover options and avoid typos.
-To see suggestions without typing anything, for example to browse the options available at the top level of your front matter, press {{< kbd mac=Ctrl-Space win=Ctrl-Space linux=Ctrl-Space >}}.
+To see suggestions without typing anything, for example to browse the options available at the top level of your document header, press {{< kbd mac=Ctrl-Space win=Ctrl-Space linux=Ctrl-Space >}}.
 If your YAML is invalid, Positron also flags it when you save the document, so you can fix it before rendering.
 
 ### Additional Positron features {#additional-features-positron}
@@ -402,6 +450,7 @@ Switch between source and visual modes with the buttons in the Editor toolbar or
 
 ::: todo
 [MCR] Screenshot of the RStudio visual editor.
+[CVW] Source: `_examples/mochi/r/mochi.qmd`, the same view as the Positron visual editor screenshot.
 :::
 
 ### Inserting code cells {#inserting-code-cells-rstudio}
@@ -437,8 +486,8 @@ While you edit cells, RStudio offers the same kinds of assistance as Positron: c
 
 ### Previewing and rendering other formats {#previewing-and-rendering-other-formats-rstudio}
 
-RStudio's **Render** button renders the format declared in your document's YAML header.
-To produce a different format, change the `format` in the YAML header—or pick one from the dropdown next to the **Render** button—and render again.
+RStudio's **Render** button renders the format declared in your document header.
+To produce a different format, change the `format` in the document header—or pick one from the dropdown next to the **Render** button—and render again.
 
 ::: todo
 [MCR] Confirm the **Render** button's format dropdown behavior in the current RStudio release.
@@ -448,7 +497,7 @@ To produce a different format, change the `format` in the YAML header—or pick 
 
 Like Positron, RStudio can re-render your document automatically each time you save.
 Enable the **Render on Save** checkbox in the Editor toolbar; RStudio then refreshes the preview whenever you save the file.
-RStudio doesn't support the `editor: render-on-save` front matter option (see [Render on Save](#render-on-save-positron)), so use the checkbox instead.
+RStudio doesn't support the `editor: render-on-save` document header option (see [Render on Save](#render-on-save-positron)), so use the checkbox instead.
 
 ### External preview {#external-preview-rstudio}
 
@@ -471,13 +520,14 @@ The New Project wizard also provides options to initialize a [git](https://git-s
 
 ### YAML intelligence {#sec-yaml-intelligence-rstudio}
 
-RStudio provides code completion for the YAML you write in Quarto documents, covering project files, the document's YAML front matter, and executable cell options.
+RStudio provides code completion for the YAML you write in Quarto documents, covering project files, the document header, and executable cell options.
 As you type, it suggests valid keys and values, which helps you discover options and avoid typos.
 To see suggestions without typing anything, press {{< kbd Tab >}} or {{< kbd Ctrl-Space >}}.
 If your YAML is invalid, RStudio also flags it when you save the document, underlining the problem so you can fix it before rendering.
 
 ::: todo
 [MCR] Screenshots of YAML completion and diagnostics?
+[CVW] Source: `_examples/mochi/r/mochi.qmd`. Completion: the same as the Positron one. Diagnostics: change `toc: true` to `toc: yes please`.
 :::
 
 ::: todo
@@ -492,6 +542,7 @@ The document outline looks a bit different in RStudio, where it is located in th
 
 ::: todo
 [MCR] Screenshot of outline panel in RStudio?
+[CVW] Source: `_examples/mochi/r/mochi.qmd`. The outline shows Why I counted and Results.
 :::
 
 ::: todo
@@ -519,7 +570,7 @@ Similar to Positron and RStudio, you can preview documents with the keyboard sho
 If you're already working with Jupyter notebooks (`.ipynb` files), you can use Quarto to render them to various output formats.
 JupyterLab provides an interactive environment for working with notebooks, and the Quarto CLI can render these notebooks just as it renders `.qmd` files.
 
-You can also install the Quarto JupyterLab extension, which displays Quarto-specific Markdown—such as callouts, divs, and Mermaid diagrams—correctly in your notebook's Markdown cells, and shows the document's front matter as a title block.
+You can also install the Quarto JupyterLab extension, which displays Quarto-specific Markdown—such as callouts, divs, and Mermaid diagrams—correctly in your notebook's Markdown cells, and shows the document header as a title block.
 Rendering happens through the Quarto CLI, for example by running `quarto preview notebook.ipynb` in JupyterLab's Terminal.
 The preview updates automatically each time you save the notebook, so you can keep a browser window with the preview open alongside JupyterLab.
 

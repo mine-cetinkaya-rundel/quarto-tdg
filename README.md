@@ -1,4 +1,4 @@
-# quarto-tdg
+# quarto-tpg
 
 Quarto: The Definitive Guide
 
@@ -8,7 +8,7 @@ The book is rendered and deployed to Netlify via a [GitHub action](.github/workf
 
 Substantive changes are proposed using pull requests. 
 
-The book project sets [`freeze` to `auto`](https://github.com/mine-cetinkaya-rundel/quarto-tdg/blob/c7f98329338d86c86580ccc81dd424283850cb7c/_quarto.yml#L69-L70), so when you propose changes you should:
+The book project sets [`freeze` to `auto`](https://github.com/mine-cetinkaya-rundel/quarto-tpg/blob/c7f98329338d86c86580ccc81dd424283850cb7c/_quarto.yml#L69-L70), so when you propose changes you should:
 
 1. Locally render the book
 2. Examine the git diff for changes to `_freeze/`, and commit changes to relevant files.

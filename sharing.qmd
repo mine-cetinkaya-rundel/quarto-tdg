@@ -9,7 +9,7 @@ In this chapter, you'll learn the basics of Quarto's built-in tools for publishi
 The quickest way to publish a single document is via the `quarto publish` command, providing the document filename as an argument:
 
 ``` {.bash filename="Terminal"}
-quarto publish document.qmd
+quarto publish mochi.qmd
 ```
 
 The command will prompt you to select a **Provider**:
@@ -47,13 +47,17 @@ Once done, Quarto will give you a URL to view your published content, as shown i
 
 ![After publishing, Quarto opens a browser to the content view on Posit Connect Cloud.](images/publishing-posit-connect-cloud.png){#fig-posit-connect-cloud fig-alt="Screenshot of the admin view of a published document on Posit Connect Cloud."}
 
+::: todo
+[CVW] Retake this screenshot and the next one after publishing `_examples/mochi/r/mochi.qmd`. The title shows as "Mochi the alarm clock". Then update `_publish.yml` below with the real `id` and `url`.
+:::
+
 For Posit Connect Cloud, the URL Quarto returns is for managing your content, not for sharing.
 To find your shareable URL, navigate to **Settings** > **URL**, as shown in @fig-posit-connect-cloud-settings.
 
 ![The Settings > URL page shows the Default URL for sharing your content.](images/publishing-posit-connect-cloud-settings.png){#fig-posit-connect-cloud-settings fig-alt="Screenshot of the Settings URL page on Posit Connect Cloud showing the Default URL."}
 
 Shareable URLs end in `.share.connect.posit.cloud`.
-By default, URLs use an auto-generated identifier, but you can customize them to something memorable like `my-document.share.connect.posit.cloud`.
+By default, URLs use an auto-generated identifier, but you can customize them to something memorable like `mochi.share.connect.posit.cloud`.
 Share the URL and anyone can view your rendered content.
 
 ### The publishing process {#sec-publishing-process}
@@ -75,7 +79,7 @@ If you'd rather share a single HTML file, see @sec-html-sharing-self-contained.
 When you use `quarto publish` details about what and where you publish are stored in a file called `_publish.yml`:
 
 ``` {.yaml filename="_publish.yml"}
-- source: document.qmd
+- source: mochi.qmd
   posit-connect-cloud:
     - id: 019cd4a5-d2da-c2cf-f7f9-dc78e0748f72
       url: 'https://connect.posit.cloud/cwickham/content/019cd4a5-d2da-c2cf-f7f9-dc78e0748f72'
@@ -104,7 +108,7 @@ format:
 ```
 ````
 
-It includes header YAML, some markdown and an executable R cell.
+It includes a document header, some markdown and an executable R cell.
 You could copy and paste that example, save it as a `.qmd` and it would be ready to render.
 
 To include this kind of snippet in your own Quarto documents, use quadruple backticks to surround the snippet, and double any curly braces on executable code cells.
@@ -130,11 +134,15 @@ format:
 The same quadruple backtick approach works in many other venues that use Markdown like GitHub Issues, GitHub Discussions and the [Posit Community Forum](forum.posit.co).
 You generally don't need to double curly braces in these venues because they won't attempt to execute any code.
 
-## Next steps
+## Wrapping up
 
-In this chapter you've seen that sharing your rendered Quarto documents is as simple as running `quarto publish`.
-This model of publishing relies on local rendering, but more complicated models like continuous integration exist and you'll learn about them in later chapters.
+With `mochi.qmd` published, you've played the whole game: you wrote a document, previewed and rendered it, added code and options, and shared it with `quarto publish`.
+Everything else you do with Quarto follows the same cycle.
+The rest of the book goes deeper into each step:
 
-There's nothing special about Quarto source documents, or stand-alone outputs like PDFs, so you can share them in your usual ways.
+- [Computation](computation.qmd) covers running code in R and Python.
+- [Content](content.qmd) covers what you write: more Markdown, figures, and tables.
+- [Single documents](part-formats.qmd) covers the HTML, PDF, and slide formats.
+- [Many documents](part-many-documents.qmd) covers projects and websites, including other publishing providers like GitHub Pages and Netlify.
+- [Mastering Quarto](mastering.qmd) covers how options work, troubleshooting, and features we don't cover.
 
-When you're ready to publish projects like websites or books, or want to explore other publishing providers like GitHub Pages or Netlify, see @sec-websites.
