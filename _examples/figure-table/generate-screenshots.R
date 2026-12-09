@@ -83,6 +83,7 @@ for (i in seq_len(nrow(screenshots))) {
       selector = selector,
       expand = expand[[1]],
       color_scheme = color_scheme,
+      root = here(),  # examples link to images in ../../../images/
       width = 992,
       scale = 1
     )
