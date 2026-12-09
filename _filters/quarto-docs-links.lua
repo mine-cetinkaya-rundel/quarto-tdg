@@ -2,7 +2,7 @@
 --- Adds the class `quarto-docs` to links that point at the Quarto
 --- documentation (https://quarto.org/docs/...), so they can be styled
 --- and identified programmatically. Also wraps the first word of the link
---- text in `<span class="docs-lead">`, which quarto-tdg.scss uses to put a
+--- text in `<span class="docs-lead">`, which quarto-tpg.scss uses to put a
 --- Quarto icon before the link without the icon wrapping onto its own line.
 ---
 --- Currently only applied to HTML output.
