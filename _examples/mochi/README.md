@@ -9,5 +9,5 @@ The documents here are complete and render on their own:
 | `r/mochi.qmd` | The complete document in R. For readers to download, and the source for most screenshots. |
 | `python/mochi.qmd` | The complete document in Python. For readers to download, and the source for the Positron preview and Notebook Editor screenshots. |
 
-If you change the example, change it everywhere: in these documents and in the chapters (`quarto.qmd`, `tools.qmd`, `writing.qmd`, `code.qmd`, `options.qmd`, `sharing.qmd`).
+If you change the example, change it everywhere: in these documents and in the chapters (`quarto.qmd`, `workflow.qmd`, `writing.qmd`, `code.qmd`, `options.qmd`, `sharing.qmd`).
 The numbers typed by hand (the week values, the sunrise rate and minutes, and "35" in `code.qmd`) must agree with the data.

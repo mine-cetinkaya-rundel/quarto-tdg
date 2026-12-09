@@ -19,7 +19,7 @@ screenshots <- tribble(
 screenshots <- screenshots |>
   mutate(
     document = fs::path(source_dir, file),
-    filename = fs::path(image_dir, paste0("authoring-", id), ext = "png"),
+    filename = fs::path(image_dir, paste0("markdown-", id), ext = "png"),
     selector = paste0("#", id)
   )
 

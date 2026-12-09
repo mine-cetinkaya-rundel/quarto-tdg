@@ -8,14 +8,14 @@
 # area.
 #
 # Run from any directory:
-#   ./_examples/typst/page-layout/build-anatomy.sh
+#   ./_examples/pdf/page-layout/build-anatomy.sh
 
 set -e
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
 DENSITY=200
-OUT="$ROOT/images/typst-page-layout-anatomy.svg"
+OUT="$ROOT/images/pdf-page-layout-anatomy.svg"
 
 cd "$DIR"
 quarto render _anatomy.qmd

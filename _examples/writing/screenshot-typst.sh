@@ -12,7 +12,7 @@
 #      reproducible "rebuild all" used to verify the chapter images.
 #        ./screenshot-examples.sh --manifest
 #
-# Copy of _examples/typst/screenshot-examples.sh; the HTML screenshots for this
+# Copy of _examples/pdf/screenshot-examples.sh; the HTML screenshots for this
 # chapter come from screenshot-examples.R and are recorded in screenshots.yml.
 # Run from the project root.
 

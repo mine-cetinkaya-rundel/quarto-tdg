@@ -8,14 +8,14 @@
 # bottom, plus the implicit body region.
 #
 # Run from any directory:
-#   ./_examples/typst/page-layout/build-marginalia.sh
+#   ./_examples/pdf/page-layout/build-marginalia.sh
 
 set -e
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
 DENSITY=200
-OUT="$ROOT/images/typst-page-layout-marginalia.svg"
+OUT="$ROOT/images/pdf-page-layout-marginalia.svg"
 
 cd "$DIR"
 quarto render _marginalia.qmd

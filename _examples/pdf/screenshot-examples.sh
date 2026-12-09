@@ -12,7 +12,7 @@
 #      reproducible "rebuild all" used to verify the chapter images.
 #        ./screenshot-examples.sh --manifest
 #
-# Run from _examples/typst/ or from the project root.
+# Run from _examples/pdf/ or from the project root.
 
 set -e
 

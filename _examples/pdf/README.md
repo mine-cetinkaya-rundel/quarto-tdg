@@ -1,6 +1,6 @@
-# Typst examples
+# PDF examples
 
-Each subdirectory is a self-contained example used in the Typst chapter. Subdirectory names correspond to chapter sections (e.g., `navigation/`).
+Each subdirectory is a self-contained example used in the PDF chapter (`pdf.qmd`). Subdirectory names correspond to chapter sections (e.g., `navigation/`).
 
 ## Generating screenshots
 
@@ -14,18 +14,18 @@ Run `screenshot-examples.sh` to render all examples and save a PNG of the first 
 
 ```bash
 # All examples
-bash _examples/typst/screenshot-examples.sh
+bash _examples/pdf/screenshot-examples.sh
 
 # A specific example
-bash _examples/typst/screenshot-examples.sh _examples/typst/navigation/train-punctuality.qmd
+bash _examples/pdf/screenshot-examples.sh _examples/pdf/navigation/train-punctuality.qmd
 ```
 
-Screenshots are named `typst-{section}-{example}.png` (e.g., `typst-navigation-train-punctuality.png`).
+Screenshots are named `pdf-{section}-{example}.png` (e.g., `pdf-navigation-train-punctuality.png`).
 
 Screenshots render at 200 DPI by default. Override with the `DENSITY` env var for sharper output (e.g. text-heavy examples where 200 looks grainy):
 
 ```bash
-DENSITY=300 bash _examples/typst/screenshot-examples.sh _examples/typst/fonts-colors/system-font.qmd
+DENSITY=300 bash _examples/pdf/screenshot-examples.sh _examples/pdf/fonts-colors/system-font.qmd
 ```
 
 The density used is recorded per image in `screenshots.yml`, so mixed densities across the set are fine.
@@ -54,8 +54,8 @@ format:
 The script captures page 1 only. For multi-page captures, render the example manually and pull out each page:
 
 ```bash
-magick -density 200 "example.pdf[0]" -background white -flatten images/typst-section-example-p1.png
-magick -density 200 "example.pdf[1]" -background white -flatten images/typst-section-example-p2.png
+magick -density 200 "example.pdf[0]" -background white -flatten images/pdf-section-example-p1.png
+magick -density 200 "example.pdf[1]" -background white -flatten images/pdf-section-example-p2.png
 ```
 
 Then add manifest entries with a `page:` field for each.
@@ -68,13 +68,13 @@ Files with an underscore prefix (`_anatomy.qmd`, `_marginalia.qmd`, …) are ski
 
 A few `images/` entries are annotated SVG diagrams rather than plain screenshots: they render an example to a page, rasterise it, then overlay vector labels. These are built by dedicated scripts, not the screenshot sweep:
 
-- `page-layout/build-anatomy.sh` → `typst-page-layout-anatomy.svg` — the `margin`/`grid` page anatomy.
-- `page-layout/build-marginalia.sh` → `typst-page-layout-marginalia.svg` — the marginalia `inner`/`outer` `far`/`width`/`separation` geometry.
+- `page-layout/build-anatomy.sh` → `pdf-page-layout-anatomy.svg` — the `margin`/`grid` page anatomy.
+- `page-layout/build-marginalia.sh` → `pdf-page-layout-marginalia.svg` — the marginalia `inner`/`outer` `far`/`width`/`separation` geometry.
 
 Run the script to regenerate, e.g.:
 
 ```bash
-bash _examples/typst/page-layout/build-marginalia.sh
+bash _examples/pdf/page-layout/build-marginalia.sh
 ```
 
 Their `screenshots.yml` entries carry a `builder:` field naming the script.
@@ -90,7 +90,7 @@ Build scripts follow a common shape:
 When iterating on diagram SVGs, preview with **librsvg** rather than ImageMagick — `magick` drops thin strokes and arrow markers when rasterising SVG:
 
 ```bash
-rsvg-convert -w 1200 images/typst-page-layout-anatomy.svg -o /tmp/preview.png
+rsvg-convert -w 1200 images/pdf-page-layout-anatomy.svg -o /tmp/preview.png
 ```
 
 ## screenshots.yml
@@ -98,8 +98,8 @@ rsvg-convert -w 1200 images/typst-page-layout-anatomy.svg -o /tmp/preview.png
 `screenshots.yml` records how each image in `images/` was generated:
 
 ```yaml
-- image: typst-navigation-train-punctuality.png
-  source: _examples/typst/navigation/train-punctuality.qmd
+- image: pdf-navigation-train-punctuality.png
+  source: _examples/pdf/navigation/train-punctuality.qmd
   density: 200
   generated: 2026-03-31T18:58:51Z
 ```

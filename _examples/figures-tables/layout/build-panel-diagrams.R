@@ -1,7 +1,7 @@
 # Build the panel layout diagrams for the Figures and tables chapter
-# (@sec-panel-layout in figure-table.qmd).
+# (@sec-figtab-layout in figures-tables.qmd).
 #
-# Writes SVGs to images/figure-table-panel-*.svg, one for each way of
+# Writes SVGs to images/figures-tables-panel-*.svg, one for each way of
 # combining a panel layout with cross-reference identifiers. Content is drawn
 # as plain boxes labelled CONTENT 1, CONTENT 2, ..., matching the placeholders
 # in the code examples. Dashed outlines mark cross-referenceable elements.
@@ -9,7 +9,7 @@
 # defaults.
 #
 # Run from the project root (so renv and here find the project):
-#   Rscript _examples/figure-table/layout/build-panel-diagrams.R
+#   Rscript _examples/figures-tables/layout/build-panel-diagrams.R
 
 library(here)
 
@@ -89,7 +89,7 @@ contents <- function(y) {
 local({
   y <- MARGIN + 40
   write_svg(
-    "figure-table-panel-images.svg",
+    "figures-tables-panel-images.svg",
     "Two pieces of content side by side",
     "Two placeholders, CONTENT 1 and CONTENT 2, side by side, with no captions and no numbers.",
     contents(y),
@@ -104,7 +104,7 @@ local({
   cap_y <- y + CH + CAP_GAP
   box_h <- cap_y + PAD - box_top
   write_svg(
-    "figure-table-panel-figures.svg",
+    "figures-tables-panel-figures.svg",
     "A figure and a table side by side",
     "Two placeholders, CONTENT 1 and CONTENT 2, side by side. Each is outlined as its own cross-referenceable element, with its own numbered caption: Figure 1: Caption 1 and Table 1: Caption 2.",
     c(
@@ -125,7 +125,7 @@ local({
   cap_y <- y + CH + CAP_GAP
   box_h <- cap_y + 2 * PAD - box_top
   write_svg(
-    "figure-table-panel-figure-of-images.svg",
+    "figures-tables-panel-figure-of-images.svg",
     "One figure containing two pieces of content",
     "One figure outlined around two placeholders, CONTENT 1 and CONTENT 2, that sit side by side. Neither has a caption. A single caption below reads Figure 1: Main caption.",
     c(
@@ -147,7 +147,7 @@ local({
   cap_y <- inner_top + inner_h + CAP_GAP
   outer_h <- cap_y + PAD - outer_top
   write_svg(
-    "figure-table-panel-subfigures.svg",
+    "figures-tables-panel-subfigures.svg",
     "One figure with two sub-figures",
     "One outer figure containing two inner sub-figures side by side, containing CONTENT 1 and CONTENT 2. Each sub-figure has a lettered sub-caption, (a) Sub-caption 1 and (b) Sub-caption 2. A single caption below both reads Figure 1: Main caption.",
     c(
@@ -167,7 +167,7 @@ local({
   y <- MARGIN + 40
   y2 <- y + CH + 40
   write_svg(
-    "figure-table-panel-custom-grid.svg",
+    "figures-tables-panel-custom-grid.svg",
     "Three pieces of content in a custom grid",
     "Two placeholders of equal width side by side in the first row, CONTENT 1 and CONTENT 2, and one full-width placeholder, CONTENT 3, in the second row. No captions and no numbers.",
     c(
@@ -183,7 +183,7 @@ local({
   tall <- 420
   short <- 200
   write_svg(
-    "figure-table-panel-valign.svg",
+    "figures-tables-panel-valign.svg",
     "Two pieces of content of different heights aligned at the bottom",
     "A tall placeholder, CONTENT 1, on the left and a short placeholder, CONTENT 2, on the right. The bottom edges of the two placeholders line up. No captions and no numbers.",
     c(

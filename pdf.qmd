@@ -50,7 +50,7 @@ Here's a short but complete example, with some common content types — headings
 a table, and cross-references:
 
 ````{.markdown filename="train-punctuality.qmd" .code-overflow-wrap}
-{{< include _examples/typst/first-document/train-punctuality.qmd >}}
+{{< include _examples/pdf/first-document/train-punctuality.qmd >}}
 ````
 
 To create the PDF, render, either by Previewing in your IDE or in the terminal:
@@ -62,7 +62,7 @@ quarto render train-punctuality.qmd
 Behind the scenes, Quarto converts your markdown source into Typst's own markup language (`.typ`), then uses the bundled Typst to compile the `.typ` to PDF.
 The result is `train-punctuality.pdf`, the rendered PDF, shown in @fig-typst-train-punctuality. 
 
-![The rendered output of `train-punctuality.qmd`](images/typst-first-document-train-punctuality.png){#fig-typst-train-punctuality .border fig-alt="A rendered PDF showing a Route Punctuality Report with a table of on-time rates by route and a recommendations section."}
+![The rendered output of `train-punctuality.qmd`](images/pdf-first-document-train-punctuality.png){#fig-typst-train-punctuality .border fig-alt="A rendered PDF showing a Route Punctuality Report with a table of on-time rates by route and a recommendations section."}
 
 You can see the headings, table and cross-references all "just work".
 In the following sections, we'll cover other common content types you commonly need in your first few documents. 
@@ -91,7 +91,7 @@ format:
 ---
 ```
 
-![`train-punctuality.qmd` rendered with `toc: true` and `number-sections: true`](images/typst-navigation-train-punctuality.png){#fig-typst-navigation .border fig-alt="A rendered PDF of the Route Punctuality Report showing a table of contents and numbered section headings."}
+![`train-punctuality.qmd` rendered with `toc: true` and `number-sections: true`](images/pdf-navigation-train-punctuality.png){#fig-typst-navigation .border fig-alt="A rendered PDF of the Route Punctuality Report showing a table of contents and numbered section headings."}
 
 Items in the table of contents and cross-references are automatically clickable links that take readers to the relevant item.
 
@@ -100,7 +100,7 @@ Items in the table of contents and cross-references are automatically clickable 
 You can also use markdown link syntax to add links directly to other sections in your document, or to external resources:
 
 ```{.markdown filename="train-punctuality.qmd" .code-overflow-wrap}
-{{< include _examples/typst/links/_recommendations.qmd >}}
+{{< include _examples/pdf/links/_recommendations.qmd >}}
 ```
 
 Both render as plain text in the default template — they're clickable in a PDF viewer, but visually indistinguishable from the surrounding prose.
@@ -111,10 +111,10 @@ You'll learn how to style them in @sec-typst-fonts-colors.
 You set up citations for Typst the same way as for any format (@sec-citations): list a bibliography file in `bibliography` and cite its entries with the `@` syntax:
 
 ````{.markdown filename="train-punctuality.qmd" .code-overflow-wrap}
-{{< include _examples/typst/citations/train-punctuality.qmd >}}
+{{< include _examples/pdf/citations/train-punctuality.qmd >}}
 ````
 
-![Default citation style](images/typst-citations-train-punctuality.png){#fig-typst-citations .border fig-alt="A short PDF document showing a numbered in-text citation and a bibliography entry."}
+![Default citation style](images/pdf-citations-train-punctuality.png){#fig-typst-citations .border fig-alt="A short PDF document showing a numbered in-text citation and a bibliography entry."}
 
 Citations in `format: typst` use Typst's native processing and, consequently, a different default citation style from other Quarto formats.
 You can specify the citation style with the `csl` option.
@@ -128,17 +128,17 @@ csl: chicago-author-date
 ---
 ````
 
-![Chicago author-date citation style, the default for HTML formats](images/typst-citations-chicago-train-punctuality.png){#fig-typst-citations-chicago .border fig-alt="A short PDF document showing a Chicago author-date in-text citation and a bibliography entry."}
+![Chicago author-date citation style, the default for HTML formats](images/pdf-citations-chicago-train-punctuality.png){#fig-typst-citations-chicago .border fig-alt="A short PDF document showing a Chicago author-date in-text citation and a bibliography entry."}
 
 ## Mathematical equations
 
 You write equations for Typst with the same TeX math syntax as for any other format (@sec-equations), for example:
 
 ````{.markdown filename="equations.qmd" .code-overflow-wrap}
-{{< include _examples/typst/math/equations.qmd >}}
+{{< include _examples/pdf/math/equations.qmd >}}
 ````
 
-![Inline and display math rendered in Typst](images/typst-math-equations.png){#fig-typst-math-equations .border fig-alt="A PDF showing an inline mean symbol in a sentence and a numbered display equation for the sample mean."}
+![Inline and display math rendered in Typst](images/pdf-math-equations.png){#fig-typst-math-equations .border fig-alt="A PDF showing an inline mean symbol in a sentence and a numbered display equation for the sample mean."}
 
 ::: {.callout-note}
 ## Typst has its own math syntax
@@ -153,10 +153,10 @@ Alt text makes an equation accessible to screen readers and is required to meet 
 You can add alternative text to cross-referenced display equations with an `alt=` attribute:
 
 ````{.markdown filename="equations.qmd" .code-overflow-wrap}
-{{< include _examples/typst/math/equations-alt.qmd >}}
+{{< include _examples/pdf/math/equations-alt.qmd >}}
 ````
 
-![Display equation with alt text](images/typst-math-equations-alt.png){#fig-typst-math-equations-alt .border fig-alt="A PDF showing a numbered display equation for the sample mean."}
+![Display equation with alt text](images/pdf-math-equations-alt.png){#fig-typst-math-equations-alt .border fig-alt="A PDF showing a numbered display equation for the sample mean."}
 
 ::: {.callout-caution}
 
@@ -172,7 +172,7 @@ Theorems and other theorem-like blocks (@sec-theorems-proofs) get special stylin
 For example, here's a theorem:
 
 ````{.markdown filename="theorem.qmd" .code-overflow-wrap}
-{{< include _examples/typst/math/theorem.qmd >}}
+{{< include _examples/pdf/math/theorem.qmd >}}
 ````
 
 The default theorem appearance is `simple`: a bold title followed by italic body text.
@@ -188,13 +188,13 @@ The available options are `simple`, `fancy`, `clouds`, and `rainbow`:
 
 ::: {#fig-typst-math-theorem}
 ::: {layout-ncol=2}
-![`simple`](images/typst-math-theorem.png){#fig-typst-math-theorem-simple .border fig-alt="A theorem in simple LaTeX style with bold title and italic body text."}
+![`simple`](images/pdf-math-theorem.png){#fig-typst-math-theorem-simple .border fig-alt="A theorem in simple LaTeX style with bold title and italic body text."}
 
-![`fancy`](images/typst-math-theorem-fancy.png){#fig-typst-math-theorem-fancy .border fig-alt="A theorem in a rounded box with an orange header."}
+![`fancy`](images/pdf-math-theorem-fancy.png){#fig-typst-math-theorem-fancy .border fig-alt="A theorem in a rounded box with an orange header."}
 
-![`clouds`](images/typst-math-theorem-clouds.png){#fig-typst-math-theorem-clouds .border fig-alt="A theorem with a soft pink background and rounded corners."}
+![`clouds`](images/pdf-math-theorem-clouds.png){#fig-typst-math-theorem-clouds .border fig-alt="A theorem with a soft pink background and rounded corners."}
 
-![`rainbow`](images/typst-math-theorem-rainbow.png){#fig-typst-math-theorem-rainbow .border fig-alt="A theorem with a red left border and red title."}
+![`rainbow`](images/pdf-math-theorem-rainbow.png){#fig-typst-math-theorem-rainbow .border fig-alt="A theorem with a red left border and red title."}
 :::
 
 Available values for `theorem-appearance` to style theorems.
@@ -211,13 +211,13 @@ on the language you specify.
 For example, here's a code block specified as `r`:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
-{{< include _examples/typst/code-blocks/highlight.qmd >}}
+{{< include _examples/pdf/code-blocks/highlight.qmd >}}
 ````
 
 In the PDF, the block gets R syntax highlighting as shown in @fig-typst-code-blocks-highlight.
 Executable code cells that are echoed in your document get the same treatment, so your code is styled consistently.
 
-![Default `arrow` syntax highlighting of an R code block in a Typst document](images/typst-code-blocks-highlight.png){#fig-typst-code-blocks-highlight .border fig-alt="A short PDF showing a sentence followed by an R code block with colored syntax highlighting on a light blue-gray background."}
+![Default `arrow` syntax highlighting of an R code block in a Typst document](images/pdf-code-blocks-highlight.png){#fig-typst-code-blocks-highlight .border fig-alt="A short PDF showing a sentence followed by an R code block with colored syntax highlighting on a light blue-gray background."}
 
 The default highlighting theme is `arrow`.
 Pick a different one with `syntax-highlighting`:
@@ -236,9 +236,9 @@ Typst also has a native highlighter, if you'd prefer to use it, you can set `syn
 
 ::: {#fig-typst-code-blocks-themes}
 ::: {layout-ncol=2}
-![`github`](images/typst-code-blocks-highlight-github.png){#fig-typst-code-blocks-github .border fig-alt="An R code block with GitHub-style syntax highlighting on a white background."}
+![`github`](images/pdf-code-blocks-highlight-github.png){#fig-typst-code-blocks-github .border fig-alt="An R code block with GitHub-style syntax highlighting on a white background."}
 
-![`idiomatic`](images/typst-code-blocks-highlight-idiomatic.png){#fig-typst-code-blocks-idiomatic .border fig-alt="An R code block with Typst's native syntax highlighting on a gray background."}
+![`idiomatic`](images/pdf-code-blocks-highlight-idiomatic.png){#fig-typst-code-blocks-idiomatic .border fig-alt="An R code block with Typst's native syntax highlighting on a gray background."}
 :::
 
 A comparison of the `github` theme for syntax highlighting and Typst's native `idiomatic` theme.
@@ -248,7 +248,7 @@ A comparison of the `github` theme for syntax highlighting and Typst's native `i
 
 In Typst, the `filename` attribute (@sec-code-blocks) renders as a label on the code block, as shown in @fig-typst-code-blocks-filename.
 
-![A code block labelled with its filename, `analysis.R`](images/typst-code-blocks-filename.png){#fig-typst-code-blocks-filename .border fig-alt="A sentence followed by a syntax-highlighted R code block on a light grey background, labelled with the filename analysis.R."}
+![A code block labelled with its filename, `analysis.R`](images/pdf-code-blocks-filename.png){#fig-typst-code-blocks-filename .border fig-alt="A sentence followed by a syntax-highlighted R code block on a light grey background, labelled with the filename analysis.R."}
 
 ::: todo
 [CVW] @fig-typst-code-blocks-filename currently shows the pre-fix behaviour: the filename label isn't rendered. Regenerate the screenshot and remove this note once <https://github.com/quarto-dev/quarto-cli/pull/14170> is merged.
@@ -266,7 +266,7 @@ For example, here's a cell that produces a figure:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
 ```{{r}}
-{{< include _examples/typst/computational-outputs/figure-cell.R >}}
+{{< include _examples/pdf/computational-outputs/figure-cell.R >}}
 ```
 ````
 
@@ -274,14 +274,14 @@ For example, here's a cell that produces a figure:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
 ```{{python}}
-{{< include _examples/typst/computational-outputs/figure-cell.py >}}
+{{< include _examples/pdf/computational-outputs/figure-cell.py >}}
 ```
 ````
 :::
 
 The cell uses `echo: false`, so the code itself is hidden in the rendered output; the figure appears directly below the surrounding prose with a numbered caption, as shown in @fig-typst-computational-outputs-figures.
 
-![Rendered output of the figure cell, with the figure inserted directly below the introductory sentence](images/typst-computational-outputs-figures.png){#fig-typst-computational-outputs-figures .border fig-alt="A page showing the sentence 'Figure 1 shows on-time rates across the network's routes' followed by a bar chart of on-time rate by route, captioned Figure 1: On-time rate by route."}
+![Rendered output of the figure cell, with the figure inserted directly below the introductory sentence](images/pdf-computational-outputs-figures.png){#fig-typst-computational-outputs-figures .border fig-alt="A page showing the sentence 'Figure 1 shows on-time rates across the network's routes' followed by a bar chart of on-time rate by route, captioned Figure 1: On-time rate by route."}
 
 While most computational outputs render as expected, there are a few quirks to be aware of that we'll cover in the sections below: figure formats, table formats, and long tables.
 
@@ -318,7 +318,7 @@ For example, the following code blocks use the `gt` package in R and `great_tabl
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
 ```{{r}}
-{{< include _examples/typst/computational-outputs/tables.R >}}
+{{< include _examples/pdf/computational-outputs/tables.R >}}
 ```
 ````
 
@@ -326,7 +326,7 @@ For example, the following code blocks use the `gt` package in R and `great_tabl
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
 ```{{python}}
-{{< include _examples/typst/computational-outputs/tables.py >}}
+{{< include _examples/pdf/computational-outputs/tables.py >}}
 ```
 ````
 :::
@@ -334,7 +334,7 @@ For example, the following code blocks use the `gt` package in R and `great_tabl
 When rendered to Typst, the cell-level coloring survives, as shown in @fig-typst-computational-outputs-tables.
 However, notice the font is now the `gt`/`great_tables` default san-serif font.
 
-![A `gt` table rendered in Typst](images/typst-computational-outputs-tables.png){#fig-typst-computational-outputs-tables .border fig-alt="A table of on-time rates by route with four columns: Route, On time, Total, and On-time rate (%)."}
+![A `gt` table rendered in Typst](images/pdf-computational-outputs-tables.png){#fig-typst-computational-outputs-tables .border fig-alt="A table of on-time rates by route with four columns: Route, On time, Total, and On-time rate (%)."}
 
 Most packages that produce HTML tables offer a way to customize the styles of the tables they produce. 
 You'll need to look into the package documentation to find out how.
@@ -350,7 +350,7 @@ If you haven't set `label:` and `tbl-cap:`, i.e., it isn't cross-referenceable, 
 
 If you have set `label:` and `tbl-cap:`, the table won't be breakable by default and will overflow the page instead of breaking across it, as shown in @fig-typst-computational-outputs-long-table-broken.
 
-![A long cross-referenceable table overflowing a single page](images/typst-computational-outputs-long-table-broken.png){#fig-typst-computational-outputs-long-table-broken .border width="40%" fig-alt="A long gt table whose last two rows are cut off at the bottom of the page."}
+![A long cross-referenceable table overflowing a single page](images/pdf-computational-outputs-long-table-broken.png){#fig-typst-computational-outputs-long-table-broken .border width="40%" fig-alt="A long gt table whose last two rows are cut off at the bottom of the page."}
 
 To let cross-referenceable tables break across pages, add a raw Typst block after your document header:
 
@@ -368,9 +368,9 @@ Now the long table flows cleanly across pages, with the table header repeated on
 
 ::: {#fig-typst-computational-outputs-long-table-fix}
 ::: {layout-ncol=2 layout-valign="top"}
-![Page 1](images/typst-computational-outputs-long-table-fix-p1.png){#fig-typst-computational-outputs-long-table-fix-p1 .border width="80%" fig-alt="Page 1 of a long gt table, with the first 27 rows visible."}
+![Page 1](images/pdf-computational-outputs-long-table-fix-p1.png){#fig-typst-computational-outputs-long-table-fix-p1 .border width="80%" fig-alt="Page 1 of a long gt table, with the first 27 rows visible."}
 
-![Page 2](images/typst-computational-outputs-long-table-fix-p2.png){#fig-typst-computational-outputs-long-table-fix-p2 .border width="80%" fig-alt="Page 2 of the long gt table, with the final 3 rows visible and the header repeated."}
+![Page 2](images/pdf-computational-outputs-long-table-fix-p2.png){#fig-typst-computational-outputs-long-table-fix-p2 .border width="80%" fig-alt="Page 2 of the long gt table, with the final 3 rows visible and the header repeated."}
 :::
 
 The long table broken cleanly across two pages.
@@ -387,10 +387,10 @@ The contents of a raw block pass through to Typst without being processed by Qua
 For example, you can use a raw Typst block to add status badge that uses the [`rect`](https://typst.app/docs/reference/visualize/rect/), [`align`](https://typst.app/docs/reference/layout/align/), and [`text`](https://typst.app/docs/reference/text/text/) Typst functions:
 
 ````{.markdown .code-overflow-wrap filename="report.qmd"}
-{{< include _examples/typst/raw-typst/shape.qmd >}}
+{{< include _examples/pdf/raw-typst/shape.qmd >}}
 ````
 
-![A blue status badge labelled "Normal" rendered below the prose](images/typst-raw-typst-shape.png){#fig-typst-raw-typst-shape .border fig-alt="A line reading Service status, followed by a rounded blue rectangle with the word Normal centered in white."}
+![A blue status badge labelled "Normal" rendered below the prose](images/pdf-raw-typst-shape.png){#fig-typst-raw-typst-shape .border fig-alt="A line reading Service status, followed by a rounded blue rectangle with the word Normal centered in white."}
 
 Another good use case for raw blocks is to customize appearance with set and show rules, as you'll see in @sec-use-show-rules.
 
@@ -402,18 +402,18 @@ The column classes from @sec-column-classes move content into the margin or acro
 Add the `.column-margin` class to a fenced div to push content into the margin as an aside:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
-{{< include _examples/typst/column-layout/margin.qmd >}}
+{{< include _examples/pdf/column-layout/margin.qmd >}}
 ````
 
-![Body paragraphs with a short note pushed into the right margin](images/typst-column-layout-margin.png){#fig-typst-column-layout-margin .border fig-alt="A PDF showing two body paragraphs with a short note in the right margin."}
+![Body paragraphs with a short note pushed into the right margin](images/pdf-column-layout-margin.png){#fig-typst-column-layout-margin .border fig-alt="A PDF showing two body paragraphs with a short note in the right margin."}
 
 Use the `.column-page` class to widen content across the page, extending beyond the body text:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
-{{< include _examples/typst/column-layout/page.qmd >}}
+{{< include _examples/pdf/column-layout/page.qmd >}}
 ````
 
-![A narrow intro line followed by a table that spans the full page width](images/typst-column-layout-page.png){#fig-typst-column-layout-page .border fig-alt="A PDF showing a narrow introductory line and a wide six-column table extending beyond the body width."}
+![A narrow intro line followed by a table that spans the full page width](images/pdf-column-layout-page.png){#fig-typst-column-layout-page .border fig-alt="A PDF showing a narrow introductory line and a wide six-column table extending beyond the body width."}
 
 In Typst, the column classes give you four distinct widths beyond the default body:
 
@@ -426,7 +426,7 @@ Each of the wider three has `-left` and `-right` variants for one-sided expansio
 The `.column-screen` classes from HTML also work, but a PDF page has no screen to fill, so `.column-screen` gives the same width as `.column-page`.
 @fig-typst-column-layout-extents shows the extent of each.
 
-![Extent column classes on a single page](images/typst-column-layout-extents.png){#fig-typst-column-layout-extents .border fig-alt="A page laid out with one rectangle per column class, sized to its width: a small body rectangle at top, a margin rectangle in the right margin, three body-outset rectangles slightly wider than the body, three page-inset rectangles wider still, and three page rectangles extending to the page margins."}
+![Extent column classes on a single page](images/pdf-column-layout-extents.png){#fig-typst-column-layout-extents .border fig-alt="A page laid out with one rectangle per column class, sized to its width: a small body rectangle at top, a margin rectangle in the right margin, three body-outset rectangles slightly wider than the body, three page-inset rectangles wider still, and three page rectangles extending to the page margins."}
 
 To move figures and tables, including every figure or table in a document at once with `fig-column` and `tbl-column`, see @sec-page-columns.
 
@@ -579,7 +579,7 @@ If none of the techniques in this section meet your needs, you might need the te
 You can control some aspects of your page layout by specifying options in your document header. 
 @fig-typst-page-layout illustrates those that apply regardless of how you lay out your body content: `papersize`, `margin`, and `page-numbering`.
 
-![Document options that control the layout of your page.](images/typst-page-layout-anatomy.svg){#fig-typst-page-layout .border fig-alt="A page with a blue body column, a pink margin column, and a gray gutter between them."}
+![Document options that control the layout of your page.](images/pdf-page-layout-anatomy.svg){#fig-typst-page-layout .border fig-alt="A page with a blue body column, a pink margin column, and a gray gutter between them."}
 
 Two other options control how body content is arranged as illustrated in @fig-typst-layout-columns.
 These options don't work well together so you should pick *one* approach:
@@ -590,9 +590,9 @@ These options don't work well together so you should pick *one* approach:
 
 ::: {#fig-typst-layout-columns }
 ::: {layout-ncol=2}
-![`columns`](images/typst-page-layout-columns.png){.border fig-alt="A page with two grey body columns; the second column is shorter than the first."}
+![`columns`](images/pdf-page-layout-columns.png){.border fig-alt="A page with two grey body columns; the second column is shorter than the first."}
 
-![`margin-geometry`](images/typst-page-layout-column-classes.png){.border fig-alt="A page with a wide blue block at the top spanning the full content area, a narrower grey body block beneath, and a small grey block in the right margin."}
+![`margin-geometry`](images/pdf-page-layout-column-classes.png){.border fig-alt="A page with a wide blue block at the top spanning the full content area, a narrower grey body block beneath, and a small grey block in the right margin."}
 :::
 
 Two options for controlling the layout of body content: automatically into columns with `columns`, and using the `.column-*` classes with `margin-geometry`.
@@ -677,17 +677,17 @@ In this layout, the left and right side of the pages are split into several regi
 The `margin-geometry` option is used to control the widths of each region.
 You can specify widths for `far`, `width` and `separation` under `inner` and `outer` corresponding to the left and right side of the page respectively.
 
-![The regions `margin-geometry` controls on each side: `far`, `width`, and `separation`.](images/typst-page-layout-marginalia.svg){#fig-typst-margin-geometry .border fig-alt="A page diagram. Labelled brackets across the top mark the inner and outer geometry on each side: far, width, and separation. The page below shows a full-width .column-page block, a .column-body text block, and a narrower .column-margin block in the right margin; the page continues past the bottom edge of the figure."}
+![The regions `margin-geometry` controls on each side: `far`, `width`, and `separation`.](images/pdf-page-layout-marginalia.svg){#fig-typst-margin-geometry .border fig-alt="A page diagram. Labelled brackets across the top mark the inner and outer geometry on each side: far, width, and separation. The page below shows a full-width .column-page block, a .column-body text block, and a narrower .column-margin block in the right margin; the page continues past the bottom edge of the figure."}
 
 For example, to remove the inner margin column and use a symmetric one-inch `far` margin on both sides:
 
 ```{.yaml filename="report.qmd"}
 ---
-{{< include _examples/typst/page-layout/_margin-geometry.yml >}}
+{{< include _examples/pdf/page-layout/_margin-geometry.yml >}}
 ---
 ```
 
-![The example rendered: `.column-body` text is inset with no inner margin column, the `.column-margin` note sits in the 1.5-inch outer column, and the `.column-page` block reaches the 1-inch `far` margin on each side.](images/typst-page-layout-margin-geometry.png){#fig-typst-margin-geometry-example .border fig-alt="A rendered page. Body paragraphs are inset from the left edge; one paragraph spans nearly the full page width to a one-inch margin on each side; a short note sits in the right margin." width="50%"}
+![The example rendered: `.column-body` text is inset with no inner margin column, the `.column-margin` note sits in the 1.5-inch outer column, and the `.column-page` block reaches the 1-inch `far` margin on each side.](images/pdf-page-layout-margin-geometry.png){#fig-typst-margin-geometry-example .border fig-alt="A rendered page. Body paragraphs are inset from the left edge; one paragraph spans nearly the full page width to a one-inch margin on each side; a short note sits in the right margin." width="50%"}
 
 The width of the region corresponding to `.column-body` is whatever remains of the page width as specified by `papersize`.
 So, in this example, using the default `papersize` of `us-letter`, the body area is:
@@ -704,7 +704,7 @@ The easiest way to customize fonts and colors is to use **brand.yml**.
 One option is to use a standalone brand file, `_brand.yml`:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-colors.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-colors.yml >}}
 ```
 
 If `_brand.yml` is in the same directory as your report, or at your Quarto project root, Quarto will pick it up automatically and apply it to your document.
@@ -754,20 +754,20 @@ format:
 The most salient colors are controlled by the `color` variables `background`, `foreground`, and `primary`:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-colors.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-colors.yml >}}
 ```
 
-![Using `brand` to set `background`, `foreground`, and `primary`](images/typst-fonts-colors-brand-colors.png){#fig-typst-brand .border fig-alt="A cream document with dark-teal headings and body text; the link is rendered in a low-contrast amber."}
+![Using `brand` to set `background`, `foreground`, and `primary`](images/pdf-fonts-colors-brand-colors.png){#fig-typst-brand .border fig-alt="A cream document with dark-teal headings and body text; the link is rendered in a low-contrast amber."}
 
 As you can see in @fig-typst-brand, `background` and `foreground` control the page color and font color respectively and `primary` is used for links.
 In this example, `primary` doesn't have great contrast with the `background`.
 You can set an explicit link color, and a `decoration`, with the `link` option under `typography`:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-link.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-link.yml >}}
 ```
 
-![Specifying a `link` color and `decoration` in addition to `background`, `foreground`, and `primary`](images/typst-fonts-colors-brand-link.png){#fig-typst-brand-link .border fig-alt="The same cream document, now with the link in a dark blue and underlined."}
+![Specifying a `link` color and `decoration` in addition to `background`, `foreground`, and `primary`](images/pdf-fonts-colors-brand-link.png){#fig-typst-brand-link .border fig-alt="The same cream document, now with the link in a dark blue and underlined."}
 
 @fig-typst-brand-link has much better contrast, and the underline marks the link clearly.
 
@@ -775,14 +775,14 @@ As soon as you have a few colors, set a color `palette` to name them.
 This makes it easier to reuse each color in multiple places:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-palette.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-palette.yml >}}
 ```
 
 If you alter `background` and your document includes code blocks, you'll generally also want to set the code-block background with `typography.monospace-block.background-color`.
 Pair it with a `syntax-highlighting` theme whose token colors contrast against the background you picked — for example, `a11y-dark` for a dark background:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-code.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-code.yml >}}
 ```
 
 ```{.yaml filename="report.qmd"}
@@ -793,7 +793,7 @@ format:
 ---
 ```
 
-![A dark code block with `a11y-dark` syntax highlighting](images/typst-fonts-colors-brand-code.png){#fig-typst-brand-code .border fig-alt="The cream document with the code block now on a dark charcoal background with a11y-dark syntax highlighting."}
+![A dark code block with `a11y-dark` syntax highlighting](images/pdf-fonts-colors-brand-code.png){#fig-typst-brand-code .border fig-alt="The cream document with the code block now on a dark charcoal background with a11y-dark syntax highlighting."}
 
 ::: {.callout-warning}
 ## Coordinate code backgrounds with syntax highlighting
@@ -815,17 +815,17 @@ You can then provide `family` to other typography keys to assign the font to the
 For example, you could use a different font for `base`, `headings` and `monospace`:
 
 ```{.yaml filename="_brand.yml"}
-{{< include _examples/typst/fonts-colors/_brand-fonts.yml >}}
+{{< include _examples/pdf/fonts-colors/_brand-fonts.yml >}}
 ```
 
-![EB Garamond, Barlow, and JetBrains Mono applied to body text, headings, and code](images/typst-fonts-colors-brand-fonts.png){#fig-typst-brand-fonts .border fig-alt="A white document with body text in EB Garamond, headings in the Barlow sans-serif, and code in JetBrains Mono showing a left-arrow ligature."}
+![EB Garamond, Barlow, and JetBrains Mono applied to body text, headings, and code](images/pdf-fonts-colors-brand-fonts.png){#fig-typst-brand-fonts .border fig-alt="A white document with body text in EB Garamond, headings in the Barlow sans-serif, and code in JetBrains Mono showing a left-arrow ligature."}
 
 The `monospace` option covers both inline and block code.
 To target them separately, use `monospace-inline` and `monospace-block`.
 
 We've illustrated `color` and `typography` independently, but you can set both in one `_brand.yml` to style colors and fonts together, as in @fig-typst-brand-all.
 
-![The color and font settings combined in a single `_brand.yml`](images/typst-fonts-colors-brand-all.png){#fig-typst-brand-all .border fig-alt="The document with a cream background, teal headings, a navy underlined link, and a dark code block, now also rendered in EB Garamond, Barlow, and JetBrains Mono."}
+![The color and font settings combined in a single `_brand.yml`](images/pdf-fonts-colors-brand-all.png){#fig-typst-brand-all .border fig-alt="The document with a cream background, teal headings, a navy underlined link, and a dark code block, now also rendered in EB Garamond, Barlow, and JetBrains Mono."}
 
 ## Advanced customization {#sec-advanced-customization}
 
@@ -860,10 +860,10 @@ If you wanted a header on your pages, you could use a set rule on `page` to set 
 
 
 ````{.markdown filename="report.qmd"}
-{{< include _examples/typst/raw-typst/_page-header.qmd >}}
+{{< include _examples/pdf/raw-typst/_page-header.qmd >}}
 ````
 
-![A running header at the top of the page](images/typst-raw-typst-page-header.png){#fig-typst-raw-typst-page-header .border fig-alt="A PDF page with a Route Punctuality Report header at top, followed by Summary, Observations, and Recommendations sections."}
+![A running header at the top of the page](images/pdf-raw-typst-page-header.png){#fig-typst-raw-typst-page-header .border fig-alt="A PDF page with a Route Punctuality Report header at top, followed by Summary, Observations, and Recommendations sections."}
 
 ::: {.callout-note}
 ## `#set page()` starts a new page
@@ -878,10 +878,10 @@ It has arguments for things like spacing between lines (`leading`), spacing betw
 You could double the line spacing from the default of `0.65em` with a set rule on `par()`:
 
 ````{.markdown filename="report.qmd"}
-{{< include _examples/typst/raw-typst/_par-leading.qmd >}}
+{{< include _examples/pdf/raw-typst/_par-leading.qmd >}}
 ````
 
-![Paragraphs with wider line spacing](images/typst-raw-typst-par-leading.png){#fig-typst-raw-typst-par-leading .border fig-alt="Summary, Observations, and Recommendations sections, each paragraph with extra vertical space between its lines."}
+![Paragraphs with wider line spacing](images/pdf-raw-typst-par-leading.png){#fig-typst-raw-typst-par-leading .border fig-alt="Summary, Observations, and Recommendations sections, each paragraph with extra vertical space between its lines."}
 
 At the finest level, any text, regardless of where it appears, flows through the [`text()` function](https://typst.app/docs/reference/text/text/). 
 The `text()` function has arguments controlling the appearance of text like color (`stroke` and `fill`), font properties (`font`, `weight`, `style`, `size` and `stretch`) and many more.
@@ -897,20 +897,20 @@ For example, the space above and below a heading is controlled by the `above` an
 To increase the space above a heading you use a show rule on `heading()` combined with a set rule on `block` which sets the `above` argument:
 
 ````{.markdown filename="report.qmd"}
-{{< include _examples/typst/raw-typst/_heading-spacing.qmd >}}
+{{< include _examples/pdf/raw-typst/_heading-spacing.qmd >}}
 ````
 
-![Headings with extra vertical breathing room](images/typst-raw-typst-heading-spacing.png){#fig-typst-raw-typst-heading-spacing .border fig-alt="Summary, Observations, and Recommendations headings with wide vertical space above each."}
+![Headings with extra vertical breathing room](images/pdf-raw-typst-heading-spacing.png){#fig-typst-raw-typst-heading-spacing .border fig-alt="Summary, Observations, and Recommendations headings with wide vertical space above each."}
 
 You can narrow the target of a show rule by appending `.where()` with a condition for the element. 
 For example, `heading()` has a `level` argument. 
 You could style level-2 headings to be italic with:
 
 ````{.markdown filename="report.qmd"}
-{{< include _examples/typst/raw-typst/_heading-level.qmd >}}
+{{< include _examples/pdf/raw-typst/_heading-level.qmd >}}
 ````
 
-![A level-2 Observations heading in italic, between upright level-1 headings](images/typst-raw-typst-heading-level.png){#fig-typst-raw-typst-heading-level .border fig-alt="Three headings: Summary and Recommendations in upright bold, with Observations rendered in italic bold between them."}
+![A level-2 Observations heading in italic, between upright level-1 headings](images/pdf-raw-typst-heading-level.png){#fig-typst-raw-typst-heading-level .border fig-alt="Three headings: Summary and Recommendations in upright bold, with Observations rendered in italic bold between them."}
 
 ::: {.callout-note}
 ## Heading levels are shifted by one
@@ -932,20 +932,20 @@ You can access that color in raw Typst blocks with `brand-color.primary`.
 For example, you could have only first-level headings appear using your primary color by using a show rule on headings that targets only `level: 1` with a set rule on `text()` setting `fill` to `brand-color.primary`:
 
 ````{.markdown filename="report.qmd" .code-overflow-wrap}
-{{< include _examples/typst/raw-typst/_heading-color.qmd >}}
+{{< include _examples/pdf/raw-typst/_heading-color.qmd >}}
 ````
 
-![Level 1 headings rendered in the brand primary color, with a level 2 heading left in default black](images/typst-raw-typst-heading-color.png){#fig-typst-raw-typst-heading-color .border fig-alt="Summary and Recommendations headings in a dark blue brand color, with an Observations subheading between them in default black."}
+![Level 1 headings rendered in the brand primary color, with a level 2 heading left in default black](images/pdf-raw-typst-heading-color.png){#fig-typst-raw-typst-heading-color .border fig-alt="Summary and Recommendations headings in a dark blue brand color, with an Observations subheading between them in default black."}
 
 You can also provide custom functions as show rules.
 These functions take an existing element as input and can return anything, but you'll usually return a transformed version of the input.
 As an example, you could place a horizontal rule beneath every heading by returning the original heading followed by a [`line()`](https://typst.app/docs/reference/visualize/line/):
 
 ````{.markdown filename="report.qmd"}
-{{< include _examples/typst/raw-typst/_heading-rule.qmd >}}
+{{< include _examples/pdf/raw-typst/_heading-rule.qmd >}}
 ````
 
-![Each heading followed by a thin gray horizontal rule](images/typst-raw-typst-heading-rule.png){#fig-typst-raw-typst-heading-rule .border fig-alt="Summary, Observations, and Recommendations headings, each followed by a thin gray horizontal rule spanning the page width."}
+![Each heading followed by a thin gray horizontal rule](images/pdf-raw-typst-heading-rule.png){#fig-typst-raw-typst-heading-rule .border fig-alt="Summary, Observations, and Recommendations headings, each followed by a thin gray horizontal rule spanning the page width."}
 
 :::{.callout-tip}
 
@@ -991,7 +991,7 @@ Quarto breaks this boilerplate into small pieces, the **partials**, assembled by
 As @fig-typst-partials shows, `template.typ` is the master partial: it includes each of the others in order, wrapping your translated content (`$body$`).
 Two do the central work: `typst-template.typ` defines an `article()` function that adds the title block, table of contents, and base styling, while `typst-show.typ` calls it with a show rule, passing your metadata and everything below the rule (body, footnotes, bibliography) in as `doc`.
 
-![`template.typ` includes each partial in order. `typst-template.typ` defines the `article()` function and `typst-show.typ` calls it, passing everything below the show rule in as `doc`. The dashed slots mark where Pandoc injects Typst from your metadata.](images/typst-template-partials.svg){#fig-typst-partials .border fig-alt="A schematic of template.typ as an ordered stack of partial files: numbering.typ (number formats), definitions.typ (helpers), typst-template.typ, page.typ (#set page()), typst-show.typ, then the body, notes.typ (footnotes), and biblio.typ (bibliography). Three dashed injection slots sit between them: header-includes, include-before, and include-after. A callout marks typst-template.typ as defining article() and typst-show.typ as calling article(doc) with a #show rule. A dashed region groups include-before, the body, notes, biblio, and include-after as doc."}
+![`template.typ` includes each partial in order. `typst-template.typ` defines the `article()` function and `typst-show.typ` calls it, passing everything below the show rule in as `doc`. The dashed slots mark where Pandoc injects Typst from your metadata.](images/pdf-template-partials.svg){#fig-typst-partials .border fig-alt="A schematic of template.typ as an ordered stack of partial files: numbering.typ (number formats), definitions.typ (helpers), typst-template.typ, page.typ (#set page()), typst-show.typ, then the body, notes.typ (footnotes), and biblio.typ (bibliography). Three dashed injection slots sit between them: header-includes, include-before, and include-after. A callout marks typst-template.typ as defining article() and typst-show.typ as calling article(doc) with a #show rule. A dashed region groups include-before, the body, notes, biblio, and include-after as doc."}
 
 ::: callout-note
 
@@ -1053,7 +1053,7 @@ To do so, you can copy the default `page.typ` into your project, then append thi
 ```{.typst filename="page.typ"}
 // the default page.typ content
 // ...
-{{< include _examples/typst/custom-template/_page-additions.typ >}}
+{{< include _examples/pdf/custom-template/_page-additions.typ >}}
 ```
 
 Notice this addition directly references `$title$`.
@@ -1064,13 +1064,13 @@ To have Quarto use this custom partial, set the `template-partials` document opt
 ```{.yaml filename="report.qmd"}
 ---
 title: Route Punctuality Report
-{{< include _examples/typst/custom-template/_quarto-template.yml >}}
+{{< include _examples/pdf/custom-template/_quarto-template.yml >}}
 ---
 ```
 
 Now, when rendered the document has a header on every page, as shown in @fig-typst-custom-template.
 
-![First page rendered with the custom `page.typ` partial](images/typst-custom-template-report-template.png){#fig-typst-custom-template .border fig-alt="A rendered page with a small Route Punctuality Report header at top right, a thin horizontal rule across the full page width below it, then a large Route Punctuality Report title block, Dr. Sarah Okonkwo as author, and Summary and Recommendations sections."}
+![First page rendered with the custom `page.typ` partial](images/pdf-custom-template-report-template.png){#fig-typst-custom-template .border fig-alt="A rendered page with a small Route Punctuality Report header at top right, a thin horizontal rule across the full page width below it, then a large Route Punctuality Report title block, Dr. Sarah Okonkwo as author, and Summary and Recommendations sections."}
 
 If you find yourself using the same partial across many projects, or want to share is more widely, you could bundle it into a Typst format extension. 
 You can read more about building Typst format extensions in the [Quarto documentation on Typst customization](https://quarto.org/docs/output-formats/typst-custom-formats.html).

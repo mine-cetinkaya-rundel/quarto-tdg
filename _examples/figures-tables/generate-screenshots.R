@@ -2,7 +2,7 @@
 # See README.md in this directory for how to add a screenshot.
 #
 # Run from the project root in an R session (so renv is used):
-#   source("_examples/figure-table/generate-screenshots.R")
+#   source("_examples/figures-tables/generate-screenshots.R")
 
 library(here)
 library(fs)
@@ -35,7 +35,7 @@ screenshots <- tribble(
   "light-dark/r.qmd",             "light-dark",
 )
 
-# Also capture these in dark mode, as images/figure-table-{id}-dark.png.
+# Also capture these in dark mode, as images/figures-tables-{id}-dark.png.
 # The document needs both a light and a dark theme.
 dark_ids <- c("light-dark")
 
@@ -51,7 +51,7 @@ screenshots <- screenshots |>
   mutate(
     document = path(source_dir, file),
     html = path_ext_set(document, "html"),
-    filename = path(image_dir, paste0("figure-table-", id), ext = "png"),
+    filename = path(image_dir, paste0("figures-tables-", id), ext = "png"),
     selector = coalesce(selector, paste0("#", id)),
     expand = purrr::map(expand, \(e) e %||% 0),
     color_scheme = "light"
@@ -63,7 +63,7 @@ screenshots <- bind_rows(
     filter(id %in% dark_ids) |>
     mutate(
       color_scheme = "dark",
-      filename = path(image_dir, paste0("figure-table-", id, "-dark"), ext = "png")
+      filename = path(image_dir, paste0("figures-tables-", id, "-dark"), ext = "png")
     )
 )
 

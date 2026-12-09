@@ -8,12 +8,12 @@ engine: markdown
 This chapter runs no code (engine: markdown), so quoted cells can use
 single braces.
 
-Regenerate the screenshots for this chapter and figure-table.qmd
-(see _examples/figure-table/README.md):
-source("_examples/figure-table/generate-screenshots.R")
+Regenerate the screenshots for this chapter and figures-tables.qmd
+(see _examples/figures-tables/README.md):
+source("_examples/figures-tables/generate-screenshots.R")
 
 Setup for running the code snippets interactively:
-_examples/figure-table/_code-snippets/setup.R
+_examples/figures-tables/_code-snippets/setup.R
 -->
 
 This chapter covers the output of executable code cells: figures, tables, interactive output, and markdown.
@@ -93,13 +93,13 @@ echo: false
 ## R
 
 ````{.r .code-overflow-wrap filename="setup.R"}
-{{< include _examples/figure-table/_code-snippets/setup.R >}}
+{{< include _examples/figures-tables/_code-snippets/setup.R >}}
 ````
 
 ## Python
 
 ```{.python .code-overflow-wrap filename="setup.py"}
-{{< include _examples/figure-table/_code-snippets/setup.py >}}
+{{< include _examples/figures-tables/_code-snippets/setup.py >}}
 ```
 
 :::
@@ -126,7 +126,7 @@ For example, in @fig-figure-quick the code cell produces a figure.
 Some text before the code cell.
 
 ```{r}
-{{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.R >}}
 ```
 
 Some text after the code cell.
@@ -138,7 +138,7 @@ Some text after the code cell.
 Some text before the code cell.
 
 ```{python}
-{{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.py >}}
 ```
 
 Some text after the code cell.
@@ -152,7 +152,7 @@ A document with an executable code cell that produces a figure.
 
 When the document is rendered, the figure appears right where the code cell was (@fig-quick-start-figure).
 
-![A rendered document with a figure produced by a code cell.](images/figure-table-quick-start-figure.png){#fig-quick-start-figure .border fig-alt="Screenshot of Quarto HTML document with a scatterplot shown below the line of text 'Some text before the code cell' and above the line of text 'Some text after the code cell'."}
+![A rendered document with a figure produced by a code cell.](images/figures-tables-quick-start-figure.png){#fig-quick-start-figure .border fig-alt="Screenshot of Quarto HTML document with a scatterplot shown below the line of text 'Some text before the code cell' and above the line of text 'Some text after the code cell'."}
 
 For non-computational figures and tables, you can add context, such as a caption or identifier, using Markdown syntax.
 For computational ones, you use code cell options.
@@ -185,7 +185,7 @@ For example, @fig-figures uses the same code as @fig-figure-quick but adds an id
 #| fig-cap: "Penguin bill length versus depth by species"
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.R >}}
 ```
 ````
 
@@ -197,7 +197,7 @@ For example, @fig-figures uses the same code as @fig-figure-quick but adds an id
 #| fig-cap: "Penguin bill length versus depth by species"
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.py >}}
 ```
 ````
 
@@ -210,7 +210,7 @@ Basic code cell options used to add an identifier (`label`), caption (`fig-cap`)
 The rendered result is shown in @fig-basic-cell-options-figure.
 The caption here is prefaced by "Figure 1:" because the label started with `fig-`, the signal that this is a cross-referenceable figure. 
 
-![Example output when @fig-figures is rendered.](images/figure-table-basic-cell-options-figure.png){#fig-basic-cell-options-figure fig-alt="A scatterplot of penguin bill depth versus bill length, colored by species (Adelie, Chinstrap, Gentoo), with the caption 'Figure 1: Penguin bill length versus depth by species'."}
+![Example output when @fig-figures is rendered.](images/figures-tables-basic-cell-options-figure.png){#fig-basic-cell-options-figure fig-alt="A scatterplot of penguin bill depth versus bill length, colored by species (Adelie, Chinstrap, Gentoo), with the caption 'Figure 1: Penguin bill length versus depth by species'."}
 
 @fig-tables demonstrates the same concept for tables.
 To caption a table use the `tbl-cap` option, 
@@ -228,7 +228,7 @@ and start the label with `tbl-` to make it cross-referenceable.
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 
-{{< include _examples/figure-table/_code-snippets/species-count.R >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.R >}}
 ```
 ````
 
@@ -239,7 +239,7 @@ and start the label with `tbl-` to make it cross-referenceable.
 #| label: tbl-species-count
 #| tbl-cap: "Number of penguins sampled from each species in the Palmer Archipelago"
 
-{{< include _examples/figure-table/_code-snippets/species-count.py >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.py >}}
 ```
 ````
 
@@ -252,7 +252,7 @@ Basic code cell options used to add an identifier (`label`) and caption (`tbl-ca
 The result is shown in @fig-basic-cell-options-table.
 The table caption is prefaced by "Table 1:" because the label started with `tbl-`, the signal that this is a cross-referenceable table.
 
-![Example output when @fig-tables is rendered.](images/figure-table-basic-cell-options-table.png){#fig-basic-cell-options-table fig-alt="Rendered table with caption above it 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
+![Example output when @fig-tables is rendered.](images/figures-tables-basic-cell-options-table.png){#fig-basic-cell-options-table fig-alt="Rendered table with caption above it 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
 
 ### Fenced div syntax
 
@@ -273,7 +273,7 @@ As a concrete example, @fig-fenced-div-code-figure gives the same labeled and ca
 ```{r}
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.R >}}
 ```
 
 Penguin bill length versus depth by species
@@ -288,7 +288,7 @@ Penguin bill length versus depth by species
 ```{python}
 #| fig-alt: "Scatter plot of bill length vs. depth showing distinct species clustering."
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.py >}}
 ```
 
 Penguin bill length versus depth by species
@@ -313,7 +313,7 @@ The equivalent fenced div syntax for @fig-figures.
 ::: {#tbl-species-count}
 
 ```{r}
-{{< include _examples/figure-table/_code-snippets/species-count.R >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.R >}}
 ```
 
 Number of penguins sampled from each species in the Palmer Archipelago
@@ -326,7 +326,7 @@ Number of penguins sampled from each species in the Palmer Archipelago
 ::: {#tbl-species-count}
 
 ```{python}
-{{< include _examples/figure-table/_code-snippets/species-count.py >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.py >}}
 ```
 
 Number of penguins sampled from each species in the Palmer Archipelago
@@ -392,7 +392,7 @@ With the `knitr` engine, use the `fig-width` and `fig-height` code cell options,
 #| fig-width: 4
 #| fig-height: 6
 
-{{< include _examples/figure-table/_code-snippets/island-bar.R >}}
+{{< include _examples/figures-tables/_code-snippets/island-bar.R >}}
 ```
 ````
 
@@ -525,9 +525,9 @@ To arrange the figures in the panel, see @sec-multiple-outputs.
 #|   - "Penguin bill length versus depth by species"
 #|   - "Penguin flipper length versus body mass by species"
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.R >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.R >}}
 
-{{< include _examples/figure-table/_code-snippets/size-scatter.R >}}
+{{< include _examples/figures-tables/_code-snippets/size-scatter.R >}}
 ```
 ````
  
@@ -544,9 +544,9 @@ To arrange the figures in the panel, see @sec-multiple-outputs.
 #|   - "Penguin bill length versus depth by species"
 #|   - "Penguin flipper length versus body mass by species"
 
-{{< include _examples/figure-table/_code-snippets/bill-scatter.py >}}
+{{< include _examples/figures-tables/_code-snippets/bill-scatter.py >}}
 
-{{< include _examples/figure-table/_code-snippets/size-scatter.py >}}
+{{< include _examples/figures-tables/_code-snippets/size-scatter.py >}}
 ```
 ````
  
@@ -556,7 +556,7 @@ An example of a code cell that produces two figures. Individual figure captions 
 
 :::
 
-![Result of rendering the code cell with multiple figures in @fig-multiple-figures.](images/figure-table-multiple-figures.png){#fig-multiple-figures-rendered fig-alt="Two scatterplots one above the other. Each plot has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Figure 1: Physical dimensions of penguins'."}
+![Result of rendering the code cell with multiple figures in @fig-multiple-figures.](images/figures-tables-multiple-figures.png){#fig-multiple-figures-rendered fig-alt="Two scatterplots one above the other. Each plot has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Figure 1: Physical dimensions of penguins'."}
 
 When rendered, the figures are placed together in a single "Figure" where the overall caption is provided by `fig-cap` and prefaced by "Figure 1:".
 Each individual figure in the panel has its own sub-caption prefaced by "(a)" and "(b)".
@@ -598,7 +598,7 @@ If it isn't, and you aren't sure which format you have produced, check the inter
 How Quarto handles each kind of table depends on the output format; see @sec-html-table-formats for `html` and @sec-typst-table-formats for `typst`.
 
 ::: todo
-[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (`kable()`/`tabulate()`) and as an HTML table from gt/great_tables, in `html` output. The gt one could reuse `images/figure-table-basic-cell-options-table.png`.
+[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (`kable()`/`tabulate()`) and as an HTML table from gt/great_tables, in `html` output. The gt one could reuse `images/figures-tables-basic-cell-options-table.png`.
 :::
 
 #### Markdown 
@@ -613,7 +613,7 @@ Pass your table object to `kable()` and it will return the markdown table:
 
 ````{.markdown .code-overflow-wrap}
 ```{r}
-{{< include _examples/figure-table/_code-snippets/species-count-markdown.R >}}
+{{< include _examples/figures-tables/_code-snippets/species-count-markdown.R >}}
 ```
 ````
 
@@ -647,7 +647,7 @@ For example, to apply this strategy to a summary table created by Polars:
 
 ````{.markdown .code-overflow-wrap}
 ```{python}
-{{< include _examples/figure-table/_code-snippets/species-count-markdown.py >}}
+{{< include _examples/figures-tables/_code-snippets/species-count-markdown.py >}}
 ```
 ````
 
@@ -755,9 +755,9 @@ To arrange the tables in the panel, see @sec-multiple-outputs.
 #|   - "Total"
 #|   - "By year"
 
-{{< include _examples/figure-table/_code-snippets/species-count.R >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.R >}}
 
-{{< include _examples/figure-table/_code-snippets/species-year.R >}}
+{{< include _examples/figures-tables/_code-snippets/species-year.R >}}
 ```
 ````
  
@@ -771,9 +771,9 @@ To arrange the tables in the panel, see @sec-multiple-outputs.
 #|   - "Total"
 #|   - "By year"
 
-{{< include _examples/figure-table/_code-snippets/species-count.py >}}
+{{< include _examples/figures-tables/_code-snippets/species-count.py >}}
 
-{{< include _examples/figure-table/_code-snippets/species-year.py >}}
+{{< include _examples/figures-tables/_code-snippets/species-year.py >}}
 ```
 ````
  
@@ -783,7 +783,7 @@ An example of a code cell that produces two tables. Individual table captions ar
 
 :::
 
-![Result of rendering the code cell with multiple tables in @fig-multiple-tables.](images/figure-table-multiple-tables.png){#fig-multiple-tables-rendered fig-alt="Two tables, one above the other. Each table has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
+![Result of rendering the code cell with multiple tables in @fig-multiple-tables.](images/figures-tables-multiple-tables.png){#fig-multiple-tables-rendered fig-alt="Two tables, one above the other. Each table has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
 
 When rendered, the tables are placed together in a single "Table" where the overall caption is provided by `tbl-cap` and prefaced by "Table 1:".
 Each individual table in the panel has its own sub-caption prefaced by "(a)" and "(b)".
