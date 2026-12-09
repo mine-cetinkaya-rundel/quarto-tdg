@@ -8,7 +8,7 @@
 
 <meta name="author" content="Mine Çetinkaya-Rundel and Charlotte Wickham">
 
-<title>Getting started – Quarto: The Practical Guide</title>
+<title>Whole game – Quarto: The Practical Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -78,6 +97,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <style>
 div.callout-todo.callout {
   border-left-color: #bf6bc9;
@@ -104,7 +126,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-getting-started.html">Getting started</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-whole-game.html">Whole game</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -121,7 +143,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Quarto: The Practical Guide</a> 
         <div class="sidebar-tools-main">
-    <a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
@@ -145,9 +167,9 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-getting-started.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Getting started">
+            <a href="./part-whole-game.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Whole game</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Whole game">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -237,7 +259,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./figure-table-computational.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational figures and tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Computational output</span></span></a>
   </div>
 </li>
       </ul>
@@ -348,15 +370,23 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-game" id="toc-the-game" class="nav-link active" data-scroll-target="#the-game">The game</a></li>
+  <li><a href="#the-running-example" id="toc-the-running-example" class="nav-link" data-scroll-target="#the-running-example">The running example</a></li>
+  <li><a href="#how-to-read-this-part" id="toc-how-to-read-this-part" class="nav-link" data-scroll-target="#how-to-read-this-part">How to read this part</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/edit/main/part-whole-game.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Getting started</h1>
+<h1 class="title">Whole game</h1>
 </div>
 
 
@@ -373,8 +403,62 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </header>
 
 
+<p>Before you learn any part of Quarto in depth, it helps to see how all the parts fit together. In this part of the book, you play the “whole game”: you take one document from an empty file to a page on the web that anyone can read. You do each step in its simplest form. The later parts of the book come back to each step and go deeper.</p>
+<p>We borrow the name from R for Data Science <span class="citation" data-cites="wickham2023">(<a href="references.html#ref-wickham2023" role="doc-biblioref">Wickham et al. 2023</a>)</span>, which starts in the same way. The idea is that you learn a game faster when you play a simple version of the whole game than when you practice each skill alone. When you know where each piece fits, the details in the rest of the book are easier to understand and remember.</p>
+<section id="the-game" class="level2">
+<h2 class="anchored" data-anchor-id="the-game">The game</h2>
+<p>Whatever you make with Quarto, you follow the same cycle:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js" data-fig-alt="A flowchart: write, then preview, with an arrow from preview back to write, then render, then publish.">flowchart LR
+  W[Write] --&gt; P[Preview]
+  P --&gt;|edit| W
+  P --&gt; R[Render]
+  R --&gt; S[Publish]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ol type="1">
+<li><strong>Write</strong> a <code>.qmd</code> file: a document header, Markdown text, and, if you like, code.</li>
+<li><strong>Preview</strong> the output, make changes, and preview again. You spend most of your time in this loop.</li>
+<li><strong>Render</strong> the final output.</li>
+<li><strong>Publish</strong> the output so other people can read it.</li>
+</ol>
+<p>Each chapter in this part adds one piece to this cycle:</p>
+<ul>
+<li>In <a href="quarto.html" class="quarto-xref"><span>1&nbsp; Quarto</span></a>, you learn what Quarto is, install it, and meet the three components of a Quarto document.</li>
+<li>In <a href="tools.html" class="quarto-xref"><span>2&nbsp; Your Quarto workflow</span></a>, you write, preview and render a short document, from the command line and in an IDE like Positron or RStudio.</li>
+<li>In <a href="writing.html" class="quarto-xref"><span>3&nbsp; Writing content</span></a>, you learn enough Markdown to write the content of a document.</li>
+<li>In <a href="code.html" class="quarto-xref"><span>4&nbsp; Adding code</span></a>, you add code cells and inline code, so that the results in your document update when your data changes. If you don’t plan to include code in your documents, you can skip this chapter.</li>
+<li>In <a href="options.html" class="quarto-xref"><span>5&nbsp; Setting options</span></a>, you control how your document looks and behaves with options in the document header and in code cells.</li>
+<li>In <a href="sharing.html" class="quarto-xref"><span>6&nbsp; Sharing your work</span></a>, you publish your document to the web with <code>quarto publish</code>, and learn how to share its source.</li>
+</ul>
+<p>At the end of <a href="sharing.html" class="quarto-xref"><span>6&nbsp; Sharing your work</span></a>, you have played the whole game once.</p>
+</section>
+<section id="the-running-example" class="level2">
+<h2 class="anchored" data-anchor-id="the-running-example">The running example</h2>
+<p>The chapters in this part use the same example: Sam Okafor’s report on how early Mochi the cat wakes the household before the alarm each morning in February. Mochi, Sam, and the data are fictional, but the photo of Mochi is of a real cat named Scylla.</p>
+<p>The report starts in <a href="tools.html" class="quarto-xref"><span>2&nbsp; Your Quarto workflow</span></a> as a short document with no code, <code>mochi.qmd</code>. Each chapter adds to it: more Markdown, code that summarizes and plots the data, and options that change its appearance. In <a href="sharing.html" class="quarto-xref"><span>6&nbsp; Sharing your work</span></a>, you publish it.</p>
+</section>
+<section id="how-to-read-this-part" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-this-part">How to read this part</h2>
+<p>Read this part in order, from start to finish. Each chapter builds on the previous chapters, and the later parts of the book assume you know the material here.</p>
+<p>If you have used Quarto before, you can skim this part. You’ll see the vocabulary that we use in the rest of the book, and you might find some useful features of the tools you already use.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-wickham2023" class="csl-entry" role="listitem">
+Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. 2nd ed. O’Reilly Media. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>.
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -450,7 +534,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/quarto-tdg\.org\/");
+        var filterRegex = new RegExp("https:\/\/quarto-tpg\.com\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -873,7 +957,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/edit/main/part-getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tdg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/edit/main/part-whole-game.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
 </div>
