@@ -624,9 +624,9 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </header>
 
 
-<p>In <a href="writing.html" class="quarto-xref"><span>Chapter 3</span></a> you concentrated on adding content by writing markdown. In this section, you learn about adding content that is the result of executing code cells.</p>
+<p>In <a href="writing.html" class="quarto-xref"><span>Chapter 3</span></a> you concentrated on adding content by writing markdown. In this chapter, you learn about adding content that is the result of executing code cells.</p>
 <p>Executable code cells are Quarto’s superpower. Rather than manually creating static images or copying values into tables, you embed code that produces these outputs directly. Whenever you render your document, your tables and figures are regenerated, ensuring they are always in sync with your latest data or analysis updates.</p>
-<p>You’ll get a high-level overview in this section, with examples in both R and Python so you can choose whichever fits your workflow. You can dive deeper into language-specific details in <a href="r.html" class="quarto-xref"><span>Chapter 7</span></a> and <a href="python.html" class="quarto-xref"><span>Chapter 8</span></a>. Not interested in computation? You can safely skip this chapter.</p>
+<p>You’ll get a high-level overview in this chapter, with examples in both R and Python so you can choose whichever fits your workflow. You can dive deeper into language-specific details in <a href="r.html" class="quarto-xref"><span>Chapter 7</span></a> and <a href="python.html" class="quarto-xref"><span>Chapter 8</span></a>. Not interested in computation? You can safely skip this chapter.</p>
 <section id="requirements" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="requirements"><span class="header-section-number">4.1</span> Requirements</h2>
 <p>Quarto requires a working computational environment to render executable code cells.</p>
@@ -639,7 +639,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 <p>You need only one of the following:</p>
 <ul>
-<li><p><strong>R</strong>: Install R and the <code>knitr</code> package. Check the <code>Checking R installation</code> section in the <code>quarto check</code> output.</p></li>
+<li><p><strong>R</strong>: Install R and the <code>knitr</code> and <code>rmarkdown</code> packages. Check the <code>Checking R installation</code> section in the <code>quarto check</code> output.</p></li>
 <li><p><strong>Python</strong>: Install Python and the <code>jupyter</code> package. Check the <code>Checking Python 3 installation</code> section in the <code>quarto check</code> output. The Python version of the example in this chapter also uses <code>matplotlib</code> for its plot, so install it too (<code>pip install matplotlib</code>).</p></li>
 </ul>
 </section>
@@ -721,6 +721,19 @@ Figure&nbsp;4.2: A code cell that stores Mochi’s data.
 </figcaption>
 </figure>
 </div>
+<p>The Python version of <code>mochi.qmd</code> also needs <code>mean()</code> from the statistics module and matplotlib’s <code>pyplot</code>, which later cells use to compute the average and draw the plot. It imports them in a cell near the top of the document:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>mochi.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statistics <span class="im">import</span> mean</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The lines that start with <code>#|</code> are code cell options, which you’ll learn about in <a href="#sec-code-cell-options" class="quarto-xref"><span>Section 4.4</span></a>. Here, <code>include: false</code> runs the imports without showing the cell or any output in the document.</p>
 <p>Inside a code cell, you can only include:</p>
 <ul>
 <li>Code in the expected language</li>
@@ -793,14 +806,14 @@ Figure&nbsp;4.2: A code cell that stores Mochi’s data.
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-early</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Minutes Mochi woke us before the alarm, by day."</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(early, <span class="at">type =</span> <span class="st">"b"</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Day in February"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Minutes before alarm"</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-early</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Minutes Mochi woke us before the alarm, by day."</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(early, <span class="at">type =</span> <span class="st">"b"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Day in February"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Minutes before alarm"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
@@ -808,15 +821,15 @@ Figure&nbsp;4.2: A code cell that stores Mochi’s data.
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-early</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Minutes Mochi woke us before the alarm, by day."</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">29</span>), early, marker<span class="op">=</span><span class="st">"o"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Day in February"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Minutes before alarm"</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-early</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Minutes Mochi woke us before the alarm, by day."</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">29</span>), early, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Day in February"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Minutes before alarm"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -838,13 +851,13 @@ Figure&nbsp;4.3: A code cell with the <code>echo</code> option set to <code>fals
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="mochi.qmd"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mochi the alarm clock</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Sam Okafor</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2026-03-01</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="mochi.qmd"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mochi the alarm clock</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> Sam Okafor</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2026-03-01</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Other options might add information specific to the code cell:</p>
 <ul>
@@ -852,20 +865,7 @@ Figure&nbsp;4.3: A code cell with the <code>echo</code> option set to <code>fals
 <li><p><code>fig-cap</code>: Adds a caption to a figure produced by the code cell.</p></li>
 </ul>
 <p>The cell in <a href="#fig-code-cell-option" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> uses both: <code>label: fig-early</code> lets the text refer to the plot as <code>@fig-early</code>, and <code>fig-cap</code> gives the plot its caption.</p>
-<p>You’ll learn how to know which options are available and where to put them in <a href="mastering-options.html#sec-yaml-reference" class="quarto-xref"><span>Section 17.1</span></a>.</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>[CVW] This should probably either go into more detail here, or link to <a href="options.html" class="quarto-xref"><span>Chapter 5</span></a>, rather than all the way to <a href="mastering-options.html#sec-yaml-reference" class="quarto-xref"><span>Section 17.1</span></a>.</p>
-</div>
-</div>
+<p>You’ll learn more about options, including the other places you can set them, in <a href="options.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 </section>
 <section id="sec-inline-code" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="sec-inline-code"><span class="header-section-number">4.5</span> Inline code</h2>
@@ -882,7 +882,7 @@ Figure&nbsp;4.3: A code cell with the <code>echo</code> option set to <code>fals
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>On the first day, Mochi woke us <span class="in">`{r} early[1]`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>On the first day, Mochi woke us <span class="in">`{r} early[1]`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
@@ -890,7 +890,7 @@ Figure&nbsp;4.3: A code cell with the <code>echo</code> option set to <code>fals
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>On the first day, Mochi woke us <span class="in">`{python} early[0]`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>On the first day, Mochi woke us <span class="in">`{python} early[0]`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -914,11 +914,11 @@ Figure&nbsp;4.4: Inline code that inserts Mochi’s first morning into a sentenc
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>avg_early <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(early))</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>On average, Mochi woke us <span class="in">`{r} avg_early`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>avg_early <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(early))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>On average, Mochi woke us <span class="in">`{r} avg_early`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
@@ -926,11 +926,11 @@ Figure&nbsp;4.4: Inline code that inserts Mochi’s first morning into a sentenc
 <div class="code-with-filename-file">
 <pre><strong>mochi.qmd</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>avg_early <span class="op">=</span> <span class="bu">round</span>(mean(early))</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>On average, Mochi woke us <span class="in">`{python} avg_early`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="mochi.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>avg_early <span class="op">=</span> <span class="bu">round</span>(mean(early))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>On average, Mochi woke us <span class="in">`{python} avg_early`</span> minutes before the alarm.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1051,7 +1051,42 @@ Figure&nbsp;4.6: A Quarto document in Positron with inline output turned on: the
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You can execute code cells interactively rather than rendering the whole document. Each cell has a <strong>Run</strong> button in its top-right corner, and <kbd title="linux: Ctrl-Shift-Enter, mac: Shift-Command-Enter, windows: Ctrl-Shift-Enter" aria-hidden="true" data-linux="Ctrl-Shift-Enter" data-mac="Shift-Command-Enter" data-windows="Ctrl-Shift-Enter"></kbd><span class="visually-hidden"></span> runs the current cell, with additional commands to run the next cell or all cells above or below.</p>
+<p>You can execute code cells interactively rather than rendering the whole document. Each cell has a <strong>Run</strong> button in its top-right corner, and you can also run cells with these keyboard shortcuts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Run Current Chunk</strong></td>
+<td><p><kbd title="linux: Ctrl-Shift-Enter, mac: Shift-Command-Enter, windows: Ctrl-Shift-Enter" aria-hidden="true" data-linux="Ctrl-Shift-Enter" data-mac="Shift-Command-Enter" data-windows="Ctrl-Shift-Enter"></kbd><span class="visually-hidden"></span></p></td>
+</tr>
+<tr class="even">
+<td><strong>Run Selected Line(s)</strong></td>
+<td><p><kbd title="linux: Ctrl-Enter, mac: Command-Enter, windows: Ctrl-Enter" aria-hidden="true" data-linux="Ctrl-Enter" data-mac="Command-Enter" data-windows="Ctrl-Enter"></kbd><span class="visually-hidden"></span></p></td>
+</tr>
+<tr class="odd">
+<td><strong>Run Next Chunk</strong></td>
+<td><p><kbd title="linux: Ctrl-Alt-N, mac: Option-Command-N, windows: Ctrl-Alt-N" aria-hidden="true" data-linux="Ctrl-Alt-N" data-mac="Option-Command-N" data-windows="Ctrl-Alt-N"></kbd><span class="visually-hidden"></span></p></td>
+</tr>
+<tr class="even">
+<td><strong>Run All Chunks Above</strong></td>
+<td><p><kbd title="linux: Ctrl-Alt-P, mac: Option-Command-P, windows: Ctrl-Alt-P" aria-hidden="true" data-linux="Ctrl-Alt-P" data-mac="Option-Command-P" data-windows="Ctrl-Alt-P"></kbd><span class="visually-hidden"></span></p></td>
+</tr>
+<tr class="odd">
+<td><strong>Run All</strong></td>
+<td><p><kbd title="linux: Ctrl-Alt-R, mac: Option-Command-R, windows: Ctrl-Alt-R" aria-hidden="true" data-linux="Ctrl-Alt-R" data-mac="Option-Command-R" data-windows="Ctrl-Alt-R"></kbd><span class="visually-hidden"></span></p></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Code &gt; Run Region</strong> menu has these commands and more, including <strong>Run All Chunks Below</strong>.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1062,10 +1097,10 @@ Figure&nbsp;4.6: A Quarto document in Positron with inline output turned on: the
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[MCR] Confirm RStudio’s default cell-execution shortcuts against the current keyboard shortcut reference.</p>
+<p>[MCR] Check RStudio’s cell-execution commands and shortcuts against the current keyboard shortcut reference (<kbd title="Option-Shift-K" aria-hidden="true">Option-Shift-K</kbd><span class="visually-hidden">Option-Shift-K</span> in RStudio): the command names, the shortcuts in the table, and that <strong>Run All Chunks Below</strong> is in the <strong>Code &gt; Run Region</strong> menu.</p>
 </div>
 </div>
-<p>Cell output can appear directly beneath each cell in the Editor instead of in the Console. Toggle between inline and console output from the gear (settings) menu in the Editor toolbar, or set a default for all documents in RStudio’s global options.</p>
+<p>Cell output can appear directly beneath each cell in the Editor instead of in the Console. To switch for the current document, choose <strong>Chunk Output Inline</strong> or <strong>Chunk Output in Console</strong> from the gear menu in the Editor toolbar. To set the default for all documents, go to <strong>Tools &gt; Global Options &gt; R Markdown</strong> and check or uncheck <strong>Show output inline for all R Markdown documents</strong>.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1076,7 +1111,7 @@ Figure&nbsp;4.6: A Quarto document in Positron with inline output turned on: the
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[MCR] Confirm the exact menu path and labels for the inline-vs-console output toggle in RStudio.</p>
+<p>[MCR] Check the labels for the inline vs.&nbsp;console output setting in RStudio: <strong>Chunk Output Inline</strong> and <strong>Chunk Output in Console</strong> in the gear menu, and <strong>Tools &gt; Global Options &gt; R Markdown &gt; Show output inline for all R Markdown documents</strong> (and that it applies to <code>.qmd</code> files too).</p>
 </div>
 </div>
 <p>While you edit cells, RStudio offers the same kinds of assistance as Positron: completion for functions and their arguments, and function documentation in the Help pane when you press F1.</p>
@@ -1088,9 +1123,7 @@ Figure&nbsp;4.6: A Quarto document in Positron with inline output turned on: the
 <p>When you render a Quarto document containing code cells, Quarto executes the code and incorporates the results into your output.</p>
 <p>There are a few key things to know about how this process works:</p>
 <ul>
-<li><strong>Quarto chooses an engine</strong>: Unless you’ve specified otherwise, Quarto selects a computational engine based on the language of the code cells in your documents. Documents with R code cells use the <code>knitr</code> engine; documents with Python code cells use the <code>jupyter</code> engine.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
-</ul>
-<ul>
+<li><p><strong>Quarto chooses an engine</strong>: Unless you’ve specified otherwise, Quarto selects a computational engine based on the language of the code cells in your documents. Documents with R code cells use the <code>knitr</code> engine; documents with Python code cells use the <code>jupyter</code> engine.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></li>
 <li><p><strong>The engine executes code in a clean session</strong>: Each time you render, Quarto starts a fresh R or Python session. This means your document needs to explicitly load any required packages or data.</p></li>
 <li><p><strong>Code cells are executed one at a time, top to bottom</strong>: The engine runs each code cell in order, from the first cell in your document to the last. This means a code cell can use objects created by earlier cells, but not by later ones.</p></li>
 </ul>
@@ -1101,7 +1134,7 @@ Figure&nbsp;4.6: A Quarto document in Positron with inline output turned on: the
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p>We use lower-case engine names, e.g.&nbsp;<code>knitr</code> vs.&nbsp;Knitr, because a computational engine is more than the tool that does the execution. For example, although the Jupyter project <a href="https://github.com/jupyter/nbclient">NBClient</a> does the execution when the engine is <code>jupyter</code>, the <code>jupyter</code> engine also encompasses translating the <code>.qmd</code> to an <code>.ipynb</code> and back again after execution—tasks that are handled by Quarto itself.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>We use lower-case engine names, e.g., <code>knitr</code> vs.&nbsp;Knitr, because a computational engine is more than the tool that does the execution. For example, although the Jupyter project <a href="https://github.com/jupyter/nbclient">NBClient</a> does the execution when the engine is <code>jupyter</code>, the <code>jupyter</code> engine also encompasses translating the <code>.qmd</code> to an <code>.ipynb</code> and back again after execution—tasks that are handled by Quarto itself.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

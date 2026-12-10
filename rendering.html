@@ -690,7 +690,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>While <code>quarto render</code> creates the output file and stops, <code>quarto preview</code> renders your document, opens it, and automatically re-renders it when you save changes to the source file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview mochi.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This command is particularly useful during active authoring, as it lets you see your changes immediately without having to manually rerun the render command. The preview server will continue running until you stop it (typically with <kbd title="Ctrl-C" aria-hidden="true">Ctrl-C</kbd><span class="visually-hidden">Ctrl-C</span> in the Terminal).</p>
-<p>By default, <code>quarto render</code> and <code>quarto preview</code> operate on a single document at a time. If you have multiple Quarto documents you want to render at once, you can organize them as a Quarto project (a collection of related documents in a single directory, such as a website or book). When you run <code>quarto render</code> in a project directory, Quarto will operate on all documents in the project according to the project configuration and <code>quarto preview</code> will serve the whole project, refreshing whichever pages you edit. We will discuss projects in more detail in <a href="projects.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
+<p>By default, <code>quarto render</code> and <code>quarto preview</code> operate on a single document at a time. If you have multiple Quarto documents you want to render at once, you can organize them as a Quarto project (a collection of related documents in a single directory, such as a website or book). When you run <code>quarto render</code> in a project directory, Quarto will operate on all documents in the project according to the project configuration, and <code>quarto preview</code> will serve the whole project, refreshing whichever pages you edit. We will discuss projects in more detail in <a href="projects.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
 <p>Beyond rendering and previewing, the Quarto CLI offers several other helpful commands.</p>
 <p>To see which version of Quarto you have installed, run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -701,11 +701,11 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 <p>This command starts an interactive session that guides you through the process of publishing your document to the selected destination, including GitHub Pages, Posit Connect, and Posit Connect Cloud. See <a href="sharing.html" class="quarto-xref"><span>Chapter 6</span></a> for more details on publishing Quarto documents.</p>
 <p>To get help, you can use the following command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or you can use <code>--help</code> with any command to see available options and usage information.</p>
+<p>Or you can use <code>--help</code> with any command to see available options and usage information:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The same basic workflow applies whether you work from the Terminal or from an IDE. IDEs such as Positron, RStudio, and VS Code add buttons, keyboard shortcuts, and preview panes for these tasks, but they run the same Quarto CLI commands behind the scenes.</p>
 <p>Now that we have introduced the basic document structure and foundational CLI commands, let’s explore how different IDEs integrate these capabilities into their interfaces to support your authoring experience.</p>
-<p>The screenshots in the rest of this chapter show a more complete version of <code>mochi.qmd</code>, with a figure, a table, and code cells. It’s the document you’ll have by the end of <a href="options.html" class="quarto-xref"><span>Chapter 5</span></a>, so don’t worry if some parts are new.</p>
+<p>The screenshots in the rest of this chapter show a more complete version of <code>mochi.qmd</code>, with a figure, a table, and code cells. It’s the document you’ll have by the end of <a href="options.html" class="quarto-xref"><span>Chapter 5</span></a>, so don’t worry if some parts are new. You can find the complete document on GitHub, in an <a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/blob/main/_examples/mochi/r/mochi.qmd">R version</a> and a <a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/blob/main/_examples/mochi/python/mochi.qmd">Python version</a>.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -716,7 +716,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[CVW] Link to the complete <code>mochi.qmd</code> (R and Python) so readers can follow along with it, for example on GitHub or as a download from the book site.</p>
+<p>[MCR] Check the description of the complete <code>mochi.qmd</code>: it says “a figure, a table, and code cells”, but neither the R nor the Python version in <code>_examples/mochi/</code> has a table. Either add a table to the example or drop “a table” here.</p>
 </div>
 </div>
 </section>
@@ -835,8 +835,10 @@ Figure&nbsp;2.3: A Quarto document open in Positron’s Editor, with its rendere
 <p>Run the <strong>Quarto: Preview</strong> command once to start a preview; unlike <code>.qmd</code> files, notebooks refresh the preview each time you save, without <strong>Render on Save</strong> enabled. Another key difference is execution: <code>.qmd</code> files are executed by default when rendered, but when rendering an <code>.ipynb</code>, Quarto does <em>not</em> run the cells by default, assuming you’ve already executed them while editing. To execute cells during rendering, pass the <code>--execute</code> flag:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render mochi.ipynb <span class="at">--execute</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or enable it in the notebook’s document header:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can convert between <code>.qmd</code> and <code>.ipynb</code> representations at any time with <code>quarto convert</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> convert mochi.ipynb</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> convert mochi.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1017,7 +1019,7 @@ Figure&nbsp;2.5: A live preview of a Mermaid diagram in Positron: the diagram’
 </section>
 <section id="external-preview-rstudio" class="level3" data-number="2.3.7">
 <h3 data-number="2.3.7" class="anchored" data-anchor-id="external-preview-rstudio"><span class="header-section-number">2.3.7</span> External preview</h3>
-<p>By default, RStudio shows the rendered preview in the Viewer pane, beside the Editor. You can change where previews appear—for example, opening them in a separate window—in RStudio’s global options.</p>
+<p>By default, RStudio shows the rendered preview in the Viewer pane, beside the Editor. To change where previews appear, go to <strong>Tools &gt; Global Options &gt; R Markdown</strong> and choose from the <strong>Show output preview in</strong> dropdown: <strong>Window</strong> opens the preview in a separate window, <strong>Viewer Pane</strong> shows it beside the Editor, and <strong>(None)</strong> renders without showing a preview. You can also change this setting from the gear menu in the Editor toolbar.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1028,7 +1030,7 @@ Figure&nbsp;2.5: A live preview of a Mermaid diagram in Positron: the diagram’
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[MCR] Confirm the preview-location options and their labels (Viewer pane, Window, etc.) in RStudio’s global options.</p>
+<p>[MCR] Check the preview location options in RStudio: the menu path (<strong>Tools &gt; Global Options &gt; R Markdown &gt; Show output preview in</strong>), the labels (<strong>Window</strong>, <strong>Viewer Pane</strong>, <strong>(None)</strong>), which one is the default for Quarto documents, and that the gear menu in the Editor toolbar offers the same choices.</p>
 </div>
 </div>
 </section>
@@ -1049,6 +1051,7 @@ Figure&nbsp;2.5: A live preview of a Mermaid diagram in Positron: the diagram’
 <p>[MCR] Screenshot of outline panel in RStudio? [CVW] Source: <code>_examples/mochi/r/mochi.qmd</code>. The outline shows Why I counted and Results.</p>
 </div>
 </div>
+<p>RStudio also has code snippets. Type the name of a snippet and press <kbd title="Shift-Tab" aria-hidden="true">Shift-Tab</kbd><span class="visually-hidden">Shift-Tab</span> to insert it. To see the built-in snippets or add your own, go to <strong>Tools &gt; Global Options &gt; Code</strong> and click <strong>Edit Snippets</strong>. The snippets are grouped by language, including R and Markdown.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1059,7 +1062,7 @@ Figure&nbsp;2.5: A live preview of a Mermaid diagram in Positron: the diagram’
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[MCR] Anything about code snippets in RStudio? I don’t use them so I’m not sure.</p>
+<p>[MCR] Check the description of code snippets in RStudio: the Shift-Tab shortcut, the menu path (<strong>Tools &gt; Global Options &gt; Code &gt; Edit Snippets</strong>), and that the Markdown snippets are available in <code>.qmd</code> files.</p>
 </div>
 </div>
 </section>
@@ -1104,7 +1107,7 @@ Figure&nbsp;2.5: A live preview of a Mermaid diagram in Positron: the diagram’
 <li><p>If your workflow is notebook-first, JupyterLab lets you keep authoring in <code>.ipynb</code> files and render them with Quarto, with the Quarto extension displaying Quarto markdown in your cells.</p></li>
 <li><p>If you prefer keyboard-driven, terminal-based workflows, editors like Neovim or Vim can be configured to work effectively with Quarto.</p></li>
 </ul>
-<p>Whichever editor you choose, the core Quarto workflow is the same: write plain-text source, preview as you develop, render to produce the final output, and use projects to make the work reproducible.</p>
+<p>Whichever editor you choose, the core Quarto workflow is the same: write plain-text source, preview as you develop, render to produce the final output, and use projects to organize a collection of documents.</p>
 <div class="callout callout-style-simple callout-todo callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
