@@ -1,11 +1,7 @@
-# Your Quarto workflow {#sec-tools}
+# Rendering your documents {#sec-rendering}
 
 In this chapter, you’ll learn how to render and preview Quarto documents from the command line, how to author them interactively in various integrated development environments (IDEs) such as Positron and RStudio, which other tools you can use for Quarto authoring, and how to choose the right tool for your workflow.
 We spend more time on Positron than on RStudio because RStudio's Quarto support is mature and well documented elsewhere, whereas Positron is newer and its Quarto features are less widely covered.
-
-::: todo
-[MCR] Decide if the last sentence above should be taken out.
-:::
 
 In @sec-document-structure, we introduced the three main components of a Quarto document: a document header for metadata, Markdown text for content, and code cells for executable code.
 In this chapter, we will focus on the first two components, the document header and Markdown text, before diving into code cells and execution in @sec-code.
@@ -156,7 +152,7 @@ You can do this at the user or workspace level.
 To see which version is currently active, check Positron's bottom status bar (@fig-positron-status-bar-quarto-version).
 After changing your Quarto version, restart Positron so the status bar updates.
 
-![The active Quarto version shown in Positron's status bar.](images/workflow-positron-status-bar-quarto-version.png){#fig-positron-status-bar-quarto-version fig-alt="The left end of Positron's status bar showing, from left to right, the remote connection icon, the Git branch 'main*', a sync icon, zero errors and zero warnings, a debug icon, and the text 'Quarto: 1.11.9'."}
+![The active Quarto version shown in Positron's status bar.](images/rendering-positron-status-bar-quarto-version.png){#fig-positron-status-bar-quarto-version fig-alt="The left end of Positron's status bar showing, from left to right, the remote connection icon, the Git branch 'main*', a sync icon, zero errors and zero warnings, a debug icon, and the text 'Quarto: 1.11.9'."}
 
 ### Creating documents {#creating-documents-positron}
 
@@ -164,7 +160,7 @@ To create a new Quarto document in Positron, use the **Quarto: New Quarto Docume
 This will open a new untitled `.qmd` file in the Editor, with a placeholder document header.
 Save the file with a `.qmd` extension to enable Quarto features such as preview and completion.
 
-![The **File > New File...** picker in Positron, which includes the Quarto Document option.](images/workflow-positron-new-file-quarto-document.png){#fig-positron-new-file-quarto-document fig-alt="Positron's New File picker with a search box reading 'Select File Type or Enter File Name...' above a list of file types: Text File, R File, Python File, Jupyter Notebook, Quarto Document, and Quarto Project. The Text File row is selected."}
+![The **File > New File...** picker in Positron, which includes the Quarto Document option.](images/rendering-positron-new-file-quarto-document.png){#fig-positron-new-file-quarto-document fig-alt="Positron's New File picker with a search box reading 'Select File Type or Enter File Name...' above a list of file types: Text File, R File, Python File, Jupyter Notebook, Quarto Document, and Quarto Project. The Text File row is selected."}
 
 ### Core features {#core-features-positron}
 
@@ -195,7 +191,7 @@ The typical workflow for authoring Quarto documents in Positron follows these st
 3. Iterate on your content by making edits and re-running the preview. You can optionally enable the **Render on Save** checkbox to automatically update the preview whenever you save your file.
 4. Execute code interactively by running individual code cells using the **Run Cell** button, which allows you to test your code without rendering the entire document.
 
-![A Quarto document open in Positron's Editor, with its rendered preview alongside.](images/workflow-positron-hello-python.png){#fig-positron-preview fig-alt="Positron with a Quarto document titled 'Penguins, meet Quarto!' open on the left side and the rendered version of the document on the right side."}
+![A Quarto document open in Positron's Editor, with its rendered preview alongside.](images/rendering-positron-hello-python.png){#fig-positron-preview fig-alt="Positron with a Quarto document titled 'Penguins, meet Quarto!' open on the left side and the rendered version of the document on the right side."}
 
 ::: todo
 [CVW] Retake from `_examples/mochi/python/mochi.qmd`, with the HTML preview showing the `fig-early` plot. Update the alt text (it says "Penguins, meet Quarto!", but the current screenshot says "Hello, Quarto").
@@ -296,7 +292,7 @@ To use this feature, you must first turn on the {{< fa cog >}} [**Quarto > Inlin
 Turning on inline output also changes the execution model.
 Rather than sharing a single Console across every document, Positron gives each `.qmd` file its own isolated R or Python session, so objects you create in the Console or in another document aren't available to it.
 
-![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/workflow-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a document header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
+![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/rendering-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a document header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
 
 ::: todo
 [CVW] Retake from `_examples/mochi/r/mochi.qmd`, showing the inline output of the `fig-early` cell. Update the caption and alt text.
@@ -309,7 +305,7 @@ While you edit R and Python code cells, Positron offers the same assistance you'
 For assistance with the prose and math around your code, run the **Quarto: Show Assist Panel** command to open a panel in the sidebar that updates based on where your cursor is.
 It shows a preview of LaTeX math as you edit an equation (@fig-positron-assist-panel-equation), and a thumbnail preview when your cursor is on a Markdown image—handy for confirming you've referenced the right file.
 
-![The Assist Panel in Positron's sidebar previewing the equation under the cursor, alongside the equation's source in the Editor.](images/workflow-positron-assist-panel-equation.png){#fig-positron-assist-panel-equation fig-alt="On the left, Positron's sidebar shows a panel titled 'QUARTO: EQUATION' containing the rendered formula x-bar equals the sum of x sub i from i equals 1 to n, divided by n. On the right, the Editor shows the LaTeX source of the same equation between double dollar signs, with a 'Preview' link above it and the rendered equation displayed beneath it."}
+![The Assist Panel in Positron's sidebar previewing the equation under the cursor, alongside the equation's source in the Editor.](images/rendering-positron-assist-panel-equation.png){#fig-positron-assist-panel-equation fig-alt="On the left, Positron's sidebar shows a panel titled 'QUARTO: EQUATION' containing the rendered formula x-bar equals the sum of x sub i from i equals 1 to n, divided by n. On the right, the Editor shows the LaTeX source of the same equation between double dollar signs, with a 'Preview' link above it and the rendered equation displayed beneath it."}
 
 ::: todo
 [CVW] Retake from `_examples/mochi/r/mochi.qmd`, cursor in the sunrise equation, just before the "Mochi and the sunrise" callout. Update the alt text.
@@ -322,7 +318,7 @@ Click the **Preview** button above the code, or use the {{< kbd mac=Shift-Comman
 The preview appears alongside your document, so you can catch mistakes in an equation or diagram without rendering the whole file.
 You can see the live preview of an equation, beneath its source, in @fig-positron-assist-panel-equation; @fig-positron-live-preview-diagram shows the live preview of a diagram.
 
-![A live preview of a Mermaid diagram in Positron: the diagram's source is in the Editor on the left and the rendered flowchart is in the Viewer on the right.](images/workflow-positron-live-preview-diagram.png){#fig-positron-live-preview-diagram fig-alt="On the left, Positron's Editor shows a Quarto document with the line 'How Quarto renders a document:' and a mermaid code cell defining a left-to-right flowchart. On the right, the rendered flowchart shows document.qmd leading to a 'Code cells?' decision, which branches to knitr for R and Jupyter for Python; both lead to document.md, then to Pandoc, then to 'HTML, PDF, Word'."}
+![A live preview of a Mermaid diagram in Positron: the diagram's source is in the Editor on the left and the rendered flowchart is in the Viewer on the right.](images/rendering-positron-live-preview-diagram.png){#fig-positron-live-preview-diagram fig-alt="On the left, Positron's Editor shows a Quarto document with the line 'How Quarto renders a document:' and a mermaid code cell defining a left-to-right flowchart. On the right, the rendered flowchart shows document.qmd leading to a 'Code cells?' decision, which branches to knitr for R and Jupyter for Python; both lead to document.md, then to Pandoc, then to 'HTML, PDF, Word'."}
 
 ::: todo
 [CVW] Keep the "how Quarto renders" diagram, or retake with a Mochi diagram (Sunrise → Mochi wakes → First meow → I write down the time → Alarm at 6:30)? The Mochi diagram is not in `mochi.qmd`, so it would be a separate scratch file.
@@ -338,7 +334,7 @@ After you preview a different format, the **Quarto: Preview** command and its ke
 [CVW] Retake from `_examples/mochi/r/mochi.qmd`, so `html` and `typst` both show under Declared Formats. Update the caption and alt text.
 :::
 
-![The list of formats offered by the **Quarto: Preview Format** command for a document that declares `format: html`.](images/workflow-positron-preview-format.png){#fig-positron-preview-format fig-alt="Positron's quick pick for the Quarto: Preview Format command, with an empty search box above four options. Preview HTML (format: html) is listed under Declared Formats and is highlighted. Preview PDF (Typst) (format: typst), Preview PDF (LaTeX) (format: pdf), and Preview MS Word (format: docx) are listed under Other Formats."}
+![The list of formats offered by the **Quarto: Preview Format** command for a document that declares `format: html`.](images/rendering-positron-preview-format.png){#fig-positron-preview-format fig-alt="Positron's quick pick for the Quarto: Preview Format command, with an empty search box above four options. Preview HTML (format: html) is listed under Declared Formats and is highlighted. Preview PDF (Typst) (format: typst), Preview PDF (LaTeX) (format: pdf), and Preview MS Word (format: docx) are listed under Other Formats."}
 
 Embedded, side-by-side preview is available for HTML- and PDF-based formats, including `revealjs` and `beamer` slides.
 For Word and other formats, Positron renders the file, but you'll open it in an external application to view the result.
@@ -379,7 +375,7 @@ Search for `quarto preview type` in user or workspace settings to find the setti
 To create a project for a Quarto document or a set of related documents, run the **Quarto: Create Project** command from the Command Palette, or choose **Quarto Project** from the **File > New File...** menu.
 Positron asks you to pick a project type (**Default**, **Website**, **Blog**, **Book**, or **Manuscript**), as shown in @fig-positron-create-project, then creates the project and opens its folder.
 
-![The first step of the **Quarto: Create Project** command, where you choose a project type.](images/workflow-positron-create-project.png){#fig-positron-create-project fig-alt="Positron's quick pick titled 'Create Quarto Project (1/2)' with a search box reading 'Select project type' above five options, each with a short description: Default Project (Simple project with starter document), Website Project (Website with index and about pages), Blog Project (Blog with index/about pages and posts), Book Project (Book with chapters and bibliography), and Manuscript Project (Scientific manuscript with multiple formats). Default Project is highlighted."}
+![The first step of the **Quarto: Create Project** command, where you choose a project type.](images/rendering-positron-create-project.png){#fig-positron-create-project fig-alt="Positron's quick pick titled 'Create Quarto Project (1/2)' with a search box reading 'Select project type' above five options, each with a short description: Default Project (Simple project with starter document), Website Project (Website with index and about pages), Blog Project (Blog with index/about pages and posts), Book Project (Book with chapters and bibliography), and Manuscript Project (Scientific manuscript with multiple formats). Default Project is highlighted."}
 
 ### YAML intelligence {#sec-yaml-intelligence-positron}
 
