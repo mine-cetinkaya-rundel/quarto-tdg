@@ -1,3 +1,7 @@
+---
+echo: false
+---
+
 # Quarto and Python {#sec-python}
 
 When you include Python code cells in your document, Quarto uses the `jupyter` computational engine to execute them.
@@ -9,32 +13,21 @@ This chapter covers the features specific to Python and the `jupyter` engine.
 You'll then see how parameters let one document produce many variations of a report (@sec-parameters-python).
 The rest of the chapter, starting with @sec-execution-options-python, covers the details of controlling Python code cells.
 
-::: callout-note
+Each example in this chapter shows a code cell as you'd write it in a Quarto document, `report.qmd`, followed by its result in a box.
+The box shows only what the cell produces.
+In your rendered document, the code appears above the result too, unless you hide it with `echo: false` (@sec-code-cell-options).
 
-## Code cell fences in this chapter
-
-Remember from @sec-code that code cells are fenced with three backticks and then the language name in curly braces.
-For example, Python code cells look like the following in a Quarto markdown (`.qmd`) file:
-
-```{python}
-#| echo: fenced
-# Python code goes here
-```
-
-:::
-
-In this chapter, we omit the fences around code cells in most examples, except when we introduce code cell options.
-
-The examples in this chapter use four Python packages: [**palmerpenguins**](https://github.com/mcnakhaee/palmerpenguins) for data, [**polars**](https://pola.rs/) for working with data frames, [**plotnine**](https://plotnine.org/) for plots, and [**great_tables**](https://posit-dev.github.io/great-tables/) for tables.
+The examples use four Python packages: [**palmerpenguins**](https://github.com/mcnakhaee/palmerpenguins) for data, [**polars**](https://pola.rs/) for working with data frames, [**plotnine**](https://plotnine.org/) for plots, and [**great_tables**](https://posit-dev.github.io/great-tables/) for tables.
 Let's add a code cell to import them first:
 
-```{python}
-import polars as pl
-from great_tables import GT
-from palmerpenguins import load_penguins
-from plotnine import aes, geom_point, ggplot, theme
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/setup.py >}}
+```
+````
 
-penguins = pl.from_pandas(load_penguins())
+```{python}
+{{< include _examples/python/_code-snippets/setup.py >}}
 ```
 
 `load_penguins()` returns a pandas data frame, so `pl.from_pandas()` converts it to a polars data frame.
@@ -61,23 +54,35 @@ To make every render in a project use the same environment, wherever you start i
 ### A single value
 
 Let's start with a code cell that computes a single number: the average body mass of the penguins in the **palmerpenguins** package.
-Quarto shows the code followed by its result, as it would appear in a Jupyter notebook:
+
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/mean-mass.py >}}
+```
+````
+
+The result appears as it would in a Jupyter notebook:
 
 ::: {.rendered}
 
 ```{python}
-penguins["body_mass_g"].mean()
+{{< include _examples/python/_code-snippets/mean-mass.py >}}
 ```
 
 :::
 
 If a code cell produces multiple values, Jupyter displays the value of the last expression:
 
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/mean-median-mass.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-penguins["body_mass_g"].mean()
-penguins["body_mass_g"].median()
+{{< include _examples/python/_code-snippets/mean-median-mass.py >}}
 ```
 
 :::
@@ -85,12 +90,16 @@ penguins["body_mass_g"].median()
 Output like this is fine for showing your work, but if a number belongs in a sentence, you don't want to copy it out of the output by hand.
 Instead, as you saw in @sec-inline-code, you can save the result in a code cell and insert it into your text with inline code:
 
-```{python}
-avg_mass = penguins["body_mass_g"].mean()
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/avg-mass.py >}}
 ```
 
-```markdown
 The average penguin weighs `{{python}} round(avg_mass)` grams.
+````
+
+```{python}
+{{< include _examples/python/_code-snippets/avg-mass.py >}}
 ```
 
 This renders as:
@@ -102,14 +111,16 @@ If the value itself contains markdown, such as bold text, see @sec-raw-markdown-
 Sometimes you want Python to write more than a single value into your text, such as a bulleted list with one item per species.
 Print the markdown with `print()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
 
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/species-list.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-#| echo: fenced
-#| output: asis
-counts = penguins["species"].value_counts().sort("species")
-for species, n in counts.iter_rows():
-    print(f"- {species}: {n} penguins")
+{{< include _examples/python/_code-snippets/species-list.py >}}
 ```
 
 :::
@@ -121,10 +132,16 @@ for species, n in counts.iter_rows():
 Data frames are the most common result in a data analysis.
 By default, a data frame displays as it would in a Jupyter notebook:
 
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/penguins.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-penguins
+{{< include _examples/python/_code-snippets/penguins.py >}}
 ```
 
 :::
@@ -136,13 +153,16 @@ In formats that can't display HTML, such as PDF, you get a plain-text version of
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
 The **great_tables** package turns a data frame into a table that you can format and style:
 
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/species-mass.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-species_mass = (
-    penguins.group_by("species").agg(pl.col("body_mass_g").mean()).sort("species")
-)
-GT(species_mass).fmt_number(columns="body_mass_g", decimals=0)
+{{< include _examples/python/_code-snippets/species-mass.py >}}
 ```
 
 :::
@@ -158,17 +178,19 @@ Interactive tables only work in HTML output; @sec-interactive-output covers them
 
 A code cell that creates a plot includes it in your document as an image:
 
+````{.markdown filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/mass-flipper.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-(
-    ggplot(penguins, aes(x="flipper_length_mm", y="body_mass_g", color="species"))
-    + geom_point()
-)
+{{< include _examples/python/_code-snippets/mass-flipper.py >}}
 ```
 
 :::
-
 
 Two things stand out.
 First, plotnine warns about the two penguins with missing measurements.
@@ -176,19 +198,16 @@ That warning is useful while you work, but you probably don't want it in your fi
 Second, the plot has no caption, and readers who can't see it get no description of it.
 Code cell options take care of both:
 
+````{.markdown .code-overflow-wrap filename="report.qmd"}
+```{{python}}
+{{< include _examples/python/_code-snippets/mass-flipper-fig.py >}}
+```
+````
+
 ::: {.rendered}
 
 ```{python}
-#| echo: fenced
-#| label: fig-mass-flipper
-#| fig-cap: Penguins with longer flippers tend to be heavier.
-#| fig-alt: Scatterplot of body mass against flipper length for Adelie, Chinstrap, and Gentoo penguins, showing that penguins with longer flippers tend to be heavier.
-#| warning: false
-(
-    ggplot(penguins, aes(x="flipper_length_mm", y="body_mass_g", color="species"))
-    + geom_point()
-    + theme(figure_size=(6, 4))
-)
+{{< include _examples/python/_code-snippets/mass-flipper-fig.py >}}
 ```
 
 :::
@@ -223,14 +242,13 @@ show_details = True
 This follows the conventions of [Papermill](https://papermill.readthedocs.io/), a tool for parameterizing Jupyter notebooks.
 Parameters are ordinary Python variables, so you use them by name in both code cells and inline code:
 
-```{python}
-#| eval: false
+````{.markdown filename="report.qmd"}
+```{{python}}
 penguins.filter((pl.col("species") == species) & (pl.col("year") == year))
 ```
 
-```markdown
 This report covers `{{python}} species` penguins observed in `{{python}} year`.
-```
+````
 
 Boolean parameters like `show_details` are handy for turning parts of a report on or off.
 With the `jupyter` engine, cell options can't be set from Python expressions, so use an `if` statement in the code itself:
@@ -372,16 +390,14 @@ With the `jupyter` engine, the data frame library decides how a data frame displ
 For polars, you control the display with `pl.Config`.
 For example, to show more rows and widen string columns throughout a document, use these settings in a code cell near the top:
 
-```{python}
-#| eval: false
+```{{python}}
 pl.Config.set_tbl_rows(20)
 pl.Config.set_fmt_str_lengths(50)
 ```
 
 To change the display for a single result only, use `pl.Config` as a context manager:
 
-```{python}
-#| eval: false
+```{{python}}
 with pl.Config(tbl_rows=5):
     display(penguins)
 ```

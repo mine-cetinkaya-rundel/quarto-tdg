@@ -1,3 +1,7 @@
+---
+echo: false
+---
+
 # Quarto and R {#sec-r}
 
 When you include R code cells in your document, Quarto uses the `knitr` engine to execute them.
@@ -9,31 +13,24 @@ This chapter covers the features specific to R and the `knitr` engine.
 You'll then see how parameters let one document produce many variations of a report (@sec-parameters-r).
 The rest of the chapter, starting with @sec-execution-options-r, covers the details of controlling R code cells.
 
-::: callout-note
+Each example in this chapter shows a code cell as you'd write it in a Quarto document, `report.qmd`, followed by its result in a box.
+The box shows only what the cell produces.
+In your rendered document, the code appears above the result too, unless you hide it with `echo: false` (@sec-code-cell-options).
 
-## Code cell fences in this chapter
-
-Remember from @sec-code that code cells are fenced with three backticks and then the language name in curly braces.
-For example, R code cells look like the following in a Quarto markdown (`.qmd`) file:
-
-```{r}
-#| echo: fenced
-# R code goes here
-```
-
-:::
-
-In this chapter we omit the fences around code cells in most of the examples, except for those where we want to also display and introduce the code cell options.
-
-Additionally, the examples in this chapter use three R packages: [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/) for data, [**dplyr**](https://dplyr.tidyverse.org/) for working with data frames, and [**ggplot2**](https://ggplot2.tidyverse.org/) for plots.
+The examples use three R packages: [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/) for data, [**dplyr**](https://dplyr.tidyverse.org/) for working with data frames, and [**ggplot2**](https://ggplot2.tidyverse.org/) for plots.
 Let's load them first:
 
-```{r}
-#| message: false
-library(palmerpenguins)
-library(dplyr)
-library(ggplot2)
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/setup.R >}}
 ```
+````
+
+```{r}
+{{< include _examples/r/_code-snippets/setup.R >}}
+```
+
+The `message: false` option hides the messages some packages print when they load.
 
 When you render, Quarto runs this code in a fresh R session, not in your R Console, so the packages need to be installed in the R installation Quarto uses.
 
@@ -55,12 +52,19 @@ If you switch interpreters, restart any open Terminals so that they pick up the 
 ### A single value
 
 Start with a code cell that computes a single number: the average body mass of the penguins in the **palmerpenguins** package.
-Quarto shows the code followed by its result, as it would appear in the R Console:
+
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/mean-mass.R >}}
+```
+````
+
+The result appears as it would in the R Console:
 
 ::: {.rendered}
 
 ```{r}
-mean(penguins$body_mass_g, na.rm = TRUE)
+{{< include _examples/r/_code-snippets/mean-mass.R >}}
 ```
 
 :::
@@ -70,12 +74,16 @@ The `[1]` is R's index for the first element of the result.
 Output like this is fine for showing your work, but if a number belongs in a sentence, you don't want to copy it out of the output by hand.
 Instead, as you saw in @sec-inline-code, you can save the result in a code cell and insert it into your text with inline code:
 
-```{r}
-avg_mass <- mean(penguins$body_mass_g, na.rm = TRUE)
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/avg-mass.R >}}
 ```
 
-```markdown
 The average penguin weighs `{{r}} round(avg_mass)` grams.
+````
+
+```{r}
+{{< include _examples/r/_code-snippets/avg-mass.R >}}
 ```
 
 This renders as: 
@@ -87,13 +95,16 @@ If the value itself contains markdown, such as bold text, see @sec-raw-markdown-
 Sometimes you want R to write more than a single value into your text, for example a bulleted list with one item per species.
 Print the markdown with `cat()` and set `output: asis`, so that Quarto treats the result as markdown rather than code output:
 
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/species-list.R >}}
+```
+````
+
 ::: {.rendered}
 
 ```{r}
-#| echo: fenced
-#| output: asis
-counts <- table(penguins$species)
-cat(paste0("- ", names(counts), ": ", counts, " penguins\n"), sep = "")
+{{< include _examples/r/_code-snippets/species-list.R >}}
 ```
 
 :::
@@ -105,10 +116,16 @@ cat(paste0("- ", names(counts), ": ", counts, " penguins\n"), sep = "")
 Data frames are the most common result in a data analysis.
 By default, a data frame also prints as it would in the R Console:
 
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/penguins.R >}}
+```
+````
+
 ::: {.rendered}
 
 ```{r}
-penguins
+{{< include _examples/r/_code-snippets/penguins.R >}}
 ```
 
 :::
@@ -117,7 +134,7 @@ Because `penguins` is a tibble, you see its first ten rows as plain text.
 That works in any output format, but in an HTML document you can do better.
 The `df-print` option in your document header changes how every data frame in the document prints, without changing your code:
 
-```yaml
+```{.yaml filename="report.qmd"}
 ---
 format:
   html:
@@ -130,7 +147,6 @@ With `paged`, the same code cell produces a table readers can page through:
 ::: {.rendered}
 
 ```{r}
-#| echo: false
 #| eval: !expr knitr::is_html_output()
 rmarkdown::paged_table(penguins)
 ```
@@ -146,13 +162,16 @@ rmarkdown::paged_table(penguins)
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
 `knitr::kable()` turns a data frame into a markdown table that works in every output format:
 
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/species-mass.R >}}
+```
+````
+
 ::: {.rendered}
 
 ```{r}
-species_mass <- penguins |>
-  group_by(species) |>
-  summarize(body_mass_g = mean(body_mass_g, na.rm = TRUE))
-knitr::kable(species_mass, digits = 0)
+{{< include _examples/r/_code-snippets/species-mass.R >}}
 ```
 
 :::
@@ -167,11 +186,16 @@ Widgets only work in HTML output; @sec-interactive-output covers them, along wit
 
 A code cell that creates a plot includes it in your document as an image:
 
+````{.markdown filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/mass-flipper.R >}}
+```
+````
+
 ::: {.rendered}
 
 ```{r}
-ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
-  geom_point()
+{{< include _examples/r/_code-snippets/mass-flipper.R >}}
 ```
 
 :::
@@ -182,18 +206,16 @@ That warning is useful while you work, but you probably don't want it in your fi
 Second, the plot has no caption, and readers who can't see it get no description of it.
 Code cell options take care of both:
 
+````{.markdown .code-overflow-wrap filename="report.qmd"}
+```{{r}}
+{{< include _examples/r/_code-snippets/mass-flipper-fig.R >}}
+```
+````
+
 ::: {.rendered}
 
 ```{r}
-#| echo: fenced
-#| label: fig-mass-flipper
-#| fig-cap: Penguins with longer flippers tend to be heavier.
-#| fig-alt: Scatterplot of body mass against flipper length for Adelie, Chinstrap, and Gentoo penguins, showing that penguins with longer flippers tend to be heavier.
-#| fig-width: 6
-#| fig-height: 4
-#| warning: false
-ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
-  geom_point()
+{{< include _examples/r/_code-snippets/mass-flipper-fig.R >}}
 ```
 
 :::
@@ -227,15 +249,14 @@ params:
 
 You can access parameters through the `params` list, in both code cells and inline code:
 
-```{r}
-#| eval: false
+````{.markdown filename="report.qmd"}
+```{{r}}
 penguins |>
   filter(species == params$species, year == params$year)
 ```
 
-```markdown
 This report covers `{{r}} params$species` penguins observed in `{{r}} params$year`.
-```
+````
 
 Logical parameters like `show_details` are handy for turning parts of a report on or off.
 Use `!expr` to set a cell option to the value of an R expression, here so that the cell runs only when `show_details` is `true`:
