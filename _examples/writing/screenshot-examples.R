@@ -2,9 +2,9 @@
 #
 # Interactive use (from the project root):
 #   source("_examples/writing/screenshot-examples.R")
-#   shoot("_examples/writing/basics/document.qmd", selector = "main")
+#   shoot("_examples/writing/overview/lists.qmd", selector = "main")
 #   rebuild()                       # regenerate every image in screenshots.yml
-#   compare_widths("_examples/writing/basics/document.qmd")
+#   compare_widths("_examples/writing/overview/lists.qmd")
 #
 # Command line:
 #   Rscript _examples/writing/screenshot-examples.R --manifest

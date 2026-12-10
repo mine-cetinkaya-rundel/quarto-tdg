@@ -1,13 +1,13 @@
 # Adding code {#sec-code}
 
 In @sec-writing you concentrated on adding content by writing markdown.
-In this section, you learn about adding content that is the result of executing code cells.
+In this chapter, you learn about adding content that is the result of executing code cells.
 
 Executable code cells are Quarto's superpower. 
 Rather than manually creating static images or copying values into tables, you embed code that produces these outputs directly.
 Whenever you render your document, your tables and figures are regenerated, ensuring they are always in sync with your latest data or analysis updates. 
 
-You'll get a high-level overview in this section, with examples in both R and Python so you can choose whichever fits your workflow. 
+You'll get a high-level overview in this chapter, with examples in both R and Python so you can choose whichever fits your workflow. 
 You can dive deeper into language-specific details in @sec-r and @sec-python.
 Not interested in computation? You can safely skip this chapter.
 
@@ -23,9 +23,9 @@ quarto check
 
 You need only one of the following:
 
-- **R**: Install R and the `knitr` package. Check the `Checking R installation` section in the `quarto check` output.
+- **R**: Install R and the `knitr` and `rmarkdown` packages. Check the `Checking R installation` section in the `quarto check` output.
 
-- **Python**: Install Python and the `jupyter` package. Check the `Checking Python 3 installation` section in the `quarto check`  output. The Python version of the example in this chapter also uses `matplotlib` for its plot, so install it too (`pip install matplotlib`).
+- **Python**: Install Python and the `jupyter` package. Check the `Checking Python 3 installation` section in the `quarto check` output. The Python version of the example in this chapter also uses `matplotlib` for its plot, so install it too (`pip install matplotlib`).
 
 ## Code cell syntax {#sec-code-syntax}
 
@@ -91,6 +91,21 @@ early = [16, 22, 14, 28, 19, 21, 20,
 A code cell that stores Mochi's data.
 
 :::
+
+The Python version of `mochi.qmd` also needs `mean()` from the statistics module and matplotlib's `pyplot`, which later cells use to compute the average and draw the plot.
+It imports them in a cell near the top of the document:
+
+````{.markdown filename="mochi.qmd"}
+```{{python}}
+#| label: setup
+#| include: false
+from statistics import mean
+import matplotlib.pyplot as plt
+```
+````
+
+The lines that start with `#|` are code cell options, which you'll learn about in @sec-code-cell-options.
+Here, `include: false` runs the imports without showing the cell or any output in the document.
 
 
 Inside a code cell, you can only include:
@@ -198,11 +213,7 @@ Other options might add information specific to the code cell:
 
 The cell in @fig-code-cell-option uses both: `label: fig-early` lets the text refer to the plot as `@fig-early`, and `fig-cap` gives the plot its caption.
 
-You'll learn how to know which options are available and where to put them in  @sec-yaml-reference.
-
-::: todo
-[CVW] This should probably either go into more detail here, or link to @sec-options, rather than all the way to @sec-yaml-reference.
-:::
+You'll learn more about options, including the other places you can set them, in @sec-options.
 
 ## Inline code {#sec-inline-code}
 
@@ -318,17 +329,28 @@ While you edit R and Python code cells, Positron offers the same assistance you'
 
 ::: rstudio
 You can execute code cells interactively rather than rendering the whole document.
-Each cell has a **Run** button in its top-right corner, and {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} runs the current cell, with additional commands to run the next cell or all cells above or below.
+Each cell has a **Run** button in its top-right corner, and you can also run cells with these keyboard shortcuts:
+
+| Command | Shortcut |
+|---|---|
+| **Run Current Chunk** | {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} |
+| **Run Selected Line(s)** | {{< kbd mac=Command-Enter win=Ctrl-Enter linux=Ctrl-Enter >}} |
+| **Run Next Chunk** | {{< kbd mac=Option-Command-N win=Ctrl-Alt-N linux=Ctrl-Alt-N >}} |
+| **Run All Chunks Above** | {{< kbd mac=Option-Command-P win=Ctrl-Alt-P linux=Ctrl-Alt-P >}} |
+| **Run All** | {{< kbd mac=Option-Command-R win=Ctrl-Alt-R linux=Ctrl-Alt-R >}} |
+
+The **Code > Run Region** menu has these commands and more, including **Run All Chunks Below**.
 
 ::: todo
-[MCR] Confirm RStudio's default cell-execution shortcuts against the current keyboard shortcut reference.
+[MCR] Check RStudio's cell-execution commands and shortcuts against the current keyboard shortcut reference ({{< kbd Option-Shift-K >}} in RStudio): the command names, the shortcuts in the table, and that **Run All Chunks Below** is in the **Code > Run Region** menu.
 :::
 
 Cell output can appear directly beneath each cell in the Editor instead of in the Console.
-Toggle between inline and console output from the gear (settings) menu in the Editor toolbar, or set a default for all documents in RStudio's global options.
+To switch for the current document, choose **Chunk Output Inline** or **Chunk Output in Console** from the gear menu in the Editor toolbar.
+To set the default for all documents, go to **Tools > Global Options > R Markdown** and check or uncheck **Show output inline for all R Markdown documents**.
 
 ::: todo
-[MCR] Confirm the exact menu path and labels for the inline-vs-console output toggle in RStudio.
+[MCR] Check the labels for the inline vs. console output setting in RStudio: **Chunk Output Inline** and **Chunk Output in Console** in the gear menu, and **Tools > Global Options > R Markdown > Show output inline for all R Markdown documents** (and that it applies to `.qmd` files too).
 :::
 
 While you edit cells, RStudio offers the same kinds of assistance as Positron: completion for functions and their arguments, and function documentation in the Help pane when you press F1.
@@ -342,12 +364,12 @@ There are a few key things to know about how this process works:
 
 - **Quarto chooses an engine**: Unless you've specified otherwise, Quarto selects a computational engine based on the language of the code cells in your documents. Documents with R code cells use the `knitr` engine; documents with Python code cells use the `jupyter` engine.[^code-1]
 
-[^code-1]: We use lower-case engine names, e.g. `knitr` vs. Knitr, because a computational engine is more than the tool that does the execution.
-    For example, although the Jupyter project [NBClient](https://github.com/jupyter/nbclient) does the execution when the engine is `jupyter`, the `jupyter` engine also encompasses translating the `.qmd` to an `.ipynb` and back again after execution---tasks that are handled by Quarto itself.
-
 - **The engine executes code in a clean session**: Each time you render, Quarto starts a fresh R or Python session. This means your document needs to explicitly load any required packages or data.
 
 - **Code cells are executed one at a time, top to bottom**: The engine runs each code cell in order, from the first cell in your document to the last. This means a code cell can use objects created by earlier cells, but not by later ones.
+
+[^code-1]: We use lower-case engine names, e.g., `knitr` vs. Knitr, because a computational engine is more than the tool that does the execution.
+    For example, although the Jupyter project [NBClient](https://github.com/jupyter/nbclient) does the execution when the engine is `jupyter`, the `jupyter` engine also encompasses translating the `.qmd` to an `.ipynb` and back again after execution---tasks that are handled by Quarto itself.
 
 Learn more about this process and troubleshooting in @sec-troubleshooting.
 

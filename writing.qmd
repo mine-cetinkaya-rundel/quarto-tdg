@@ -5,13 +5,13 @@ engine: markdown
 # Writing content {#sec-writing}
 
 Beyond the document header and executable code cells, the content of a Quarto document is written in markdown.
-But not just any flavor of markdown, Quarto's own flavor called **Quarto markdown**.
-In this chapter, you'll learn just enough about Quarto markdown to get you writing simple documents right away. 
-We'll tease you with some of the rich content you can create with Quarto markdown, but delay a comprehensive coverage of things like equations, cross-references, citations, callouts, figures and tables to @sec-authoring.
+But not just any flavor of markdown: Quarto's own flavor, called **Quarto markdown**.
+In this chapter, you'll learn just enough about Quarto markdown to get you writing simple documents right away.
+We'll tease you with some of the rich content you can create with Quarto markdown, but delay comprehensive coverage of things like equations, cross-references, citations, callouts, figures and tables to @sec-authoring.
 
 ## Basics
 
-Markdown is a plaintext syntax for describing document structure.
+Markdown is a plain text syntax for describing document structure.
 Here's the first section of `mochi.qmd`, the document from @sec-rendering:
 
 ````{.markdown .code-overflow-wrap filename="mochi.qmd"}
@@ -26,7 +26,7 @@ Mochi's dawn starts well before ours.
 ````
 
 Markdown is a popular format, so the syntax above may be familiar.
-You've likely used it if you've opened an issue on Github, or formatted some text in a Discord post.
+You've likely used it if you've opened an issue on GitHub, or formatted some text in a Discord post.
 However, as markdown's popularity has grown, so has the number of variants, or flavors, of the syntax.
 
 The example above illustrates components of markdown syntax that are common across many markdown variants:
@@ -35,27 +35,23 @@ The example above illustrates components of markdown syntax that are common acro
 
 * Paragraphs: text separated by blank lines.
 
-* Bold: text surrounded by `**`
+* Bold: text surrounded by `**`.
 
-* Italic: text surrounded by `_`
+* Italic: text surrounded by `_`.
 
-* Code: text surrounded by `` ` ``
+* Code: text surrounded by `` ` ``.
 
-* Links: text inside square brackets (`[]`) followed by a URL in parentheses (`()`)
+* Links: text inside square brackets (`[]`) followed by a URL in parentheses (`()`).
 
-When rendered the structure described by markdown is translated to the relevant components in the target format, e.g. HTML tags for `format: html`, or Typst functions for `format: typst`.
+When rendered, the structure described by markdown is translated to the relevant components in the target format, e.g., HTML tags for `format: html`, or Typst functions for `format: typst`.
 
 @fig-writing-basics-document shows this section of `mochi.qmd` rendered with `format: html` and with `format: typst`.
 
-::: todo
-[CVW] Retake both screenshots from `_examples/mochi/markdown/mochi.qmd`, cropped to the `#why-i-counted` section (`screenshots.yml` for html, `screenshots-typst.yml` for typst). Update the alt text. Then `_examples/writing/basics/` is no longer used.
-:::
-
 ::: {#fig-writing-basics-document}
 ::: {layout-ncol=2}
-![`format: html`](images/writing-basics-document-html.png){#fig-writing-basics-document-html .border fig-alt="A rendered HTML page with the heading My First Section, followed by two paragraphs. The paragraphs show bold text, italic text, the word code in a monospace font on a gray background, and an underlined blue link that reads link to Quarto."}
+![`format: html`](images/writing-basics-document-html.png){#fig-writing-basics-document-html .border fig-alt="A rendered HTML page with the heading Why I counted, underlined by a thin gray rule, followed by two paragraphs. The first paragraph shows Mochi in bold, feels in italics, and the word early in a monospace font on a gray background. In the second paragraph, the word crepuscular is an underlined blue link."}
 
-![`format: typst`](images/writing-basics-document-typst.png){#fig-writing-basics-document-typst .border fig-alt="A rendered PDF page with the heading My First Section in a serif font, followed by two paragraphs. The paragraphs show bold text, italic text, and the word code in a monospace font. The link text, link to Quarto, looks the same as the text around it."}
+![`format: typst`](images/writing-basics-document-typst.png){#fig-writing-basics-document-typst .border fig-alt="A rendered PDF page with the heading Why I counted in a serif font, followed by two paragraphs. The first paragraph shows Mochi in bold, feels in italics, and the word early in a monospace font. The link text, crepuscular, looks the same as the text around it."}
 :::
 
 The first section of `mochi.qmd` rendered to two formats.
@@ -110,13 +106,13 @@ Don't be fooled by @fig-mochi. By 6:00, Mochi is wide awake.
 ![Mochi, resting after a hard morning's work.](https://quarto-tpg.com/mochi.jpg){#fig-mochi width="60%"}
 ````
 
-It is important to remember that Quarto markdown is a specific flavor of markdown---although it shares much of its syntax with other variants you shouldn't expect a component of any arbitrary markdown variant to work with Quarto.
+It is important to remember that Quarto markdown is a specific flavor of markdown---although it shares much of its syntax with other variants, you shouldn't expect a component of any arbitrary markdown variant to work with Quarto.
 
 The above example illustrates two pieces of syntax you'll see often in Quarto markdown that you might not have seen in other variants:
 
-* Attributes: additional metadata for a component specified inside curly braces, e.g the `{#fig-mochi width="60%"}` on the image. You'll see lots of examples in @sec-authoring, and can specifically learn more in @tip-attributes.
+* Attributes: additional metadata for a component specified inside curly braces, e.g., the `{#fig-mochi width="60%"}` on the image. You'll see lots of examples in @sec-authoring, and you can learn more about them in @tip-attributes.
 
-* Fenced divs: blocks of content inside colon delimited sections, often with attributes attached, e.g. the callout:
+* Fenced divs: blocks of content inside colon-delimited sections, often with attributes attached, e.g., the callout:
   
   ```markdown
   ::: {.callout-note}
@@ -124,7 +120,7 @@ The above example illustrates two pieces of syntax you'll see often in Quarto ma
   :::
   ``` 
 
-  Fenced divs are used in Quarto to implement lots of different block level treatments: callouts, figure or table panels, and complex layouts.
+  Fenced divs are used in Quarto to implement lots of different block-level treatments: callouts, figure or table panels, and complex layouts.
 
 @sec-authoring covers the most useful features of Quarto markdown in more detail.
 For a quick tour, @tbl-writing-quick-reference shows an example of each feature, along with a pointer to the section of @sec-authoring where you can learn more.
@@ -182,7 +178,7 @@ Quick reference for common Quarto markdown syntax
 
 ## Things to watch out for
 
-### White space matters (sometimes)
+### Whitespace matters (sometimes)
 
 You can often ignore whitespace when you are writing Quarto markdown.
 For example, extra spaces inline with text are ignored, as are newlines within a paragraph.
@@ -197,9 +193,9 @@ This is on a new line.
 A sentence with weird spacing. And another. This is on a new line.
 ```
 
-However, there are some places white space is important:
+However, there are some places where whitespace is important:
 
-* **Blank lines**: you must have a blank line before the items in a list, and before a code block or cell. Without the blank line, Quarto won't identify the component correctly, so you'll get list items that all appear on a single line, or a code block syntax (the `` ``` ``) showing up in the rendered document.
+* **Blank lines**: you must have a blank line before the items in a list, and before a code block or cell. Without the blank line, Quarto won't identify the component correctly, so you'll get list items that all appear on a single line, or code block syntax (the `` ``` ``) showing up in the rendered document.
 
 * **Indentation**: items in a list need consistent indentation. Problems with indentation most often occur when an item has multiple paragraphs, or contains something like a code block. You'll notice that your items don't seem properly aligned in the output (usually not enough indentation), or something suddenly looks like a code block (usually too much indentation).
 
@@ -217,7 +213,7 @@ There is a distinction between **code cells** and **code blocks**:
     ```
     ````
 
-    Code cells are the subject of the next chapter, @sec-code
+    Code cells are the subject of the next chapter, @sec-code.
 
 * **Code blocks** are code that should be syntax highlighted but simply displayed, not executed. Code blocks use the syntax:
 
@@ -235,8 +231,8 @@ There is a distinction between **code cells** and **code blocks**:
     ```
     ````
 
-    You'll can more about code blocks in @sec-code-blocks.
+    You can learn more about code blocks in @sec-code-blocks.
 
 The syntax difference, as little as a `.`, means it is easy to mistake one for the other in your document.
-However, the differences in behavior are huge---code cells are handled by the computational engine, code blocks are not. 
-When you are reading examples, or trouble-shooting your own documents, keep that distinction in mind and be wary of trying to apply solutions for code blocks to code cells and vice versa.
+However, the differences in behavior are huge---code cells are handled by the computational engine, code blocks are not.
+When you are reading examples, or troubleshooting your own documents, keep that distinction in mind and be wary of trying to apply solutions for code blocks to code cells and vice versa.
