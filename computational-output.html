@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-35dfac793a4f5cffa57fc1e3ca2e7121.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1644,7 +1644,7 @@ Figure&nbsp;11.14: Result of rendering the code cell with multiple tables in <a 
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-14-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-1" role="tab" aria-controls="tabset-14-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-14-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-2" role="tab" aria-controls="tabset-14-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content" data-group="language">
 <div id="tabset-14-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-14-1-tab">
-<p><code>print()</code> each plot or table, and <code>cat("\n\n")</code> after it to separate it from the next heading:</p>
+<p><code>print()</code> each plot, and <code>cat("\n\n")</code> after it to separate it from the next heading. For tables, <code>print()</code> doesn’t give you output suited to your format; use <code>knitr::knit_child()</code> instead (<a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
@@ -1851,6 +1851,16 @@ Table&nbsp;11.3: Common problems with computational output
 <td style="text-align: left;">Figure size, format, or resolution</td>
 <td style="text-align: left;"><a href="#sec-figure-size" class="quarto-xref"><span>Section 11.2.2</span></a>, <a href="#sec-figure-format" class="quarto-xref"><span>Section 11.2.3</span></a></td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Output that looks different in HTML than in <code>typst</code> or <code>docx</code></td>
+<td style="text-align: left;">Each format gets a different version of the result</td>
+<td style="text-align: left;"><a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>, <a href="python.html#sec-df-print-python" class="quarto-xref"><span>Section 8.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A table’s HTML or CSS shown as text when it’s made in a loop (R)</td>
+<td style="text-align: left;"><code>print()</code> bypasses <code>knit_print()</code></td>
+<td style="text-align: left;"><a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1889,7 +1899,7 @@ Table&nbsp;11.3: Common problems with computational output
 <p>Tracking down problems here is tricky because they could be coming from the packages you are using, the engine, or the interaction between the two. Here are some strategies to help you isolate the source of the problem.</p>
 <section id="explore-package-options" class="level4" data-number="11.6.3.1">
 <h4 data-number="11.6.3.1" class="anchored" data-anchor-id="explore-package-options"><span class="header-section-number">11.6.3.1</span> Explore package options</h4>
-<p>Some packages are Quarto-aware (or <code>knitr</code>- or <code>jupyter</code>-aware), and will adjust their output based on the context of your document. Other packages aren’t Quarto-aware but provide options that force a format or omit extraneous markup. Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available.</p>
+<p>Some packages are Quarto-aware (or <code>knitr</code>- or <code>jupyter</code>-aware), and will adjust their output based on the context of your document. Other packages aren’t Quarto-aware but provide options that force a format or omit extraneous markup. Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available. In R, look for how the package’s objects print in knitr, through <code>knit_print()</code> (<a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>); in Python, look for which versions of a result the package offers (<a href="python.html#sec-df-print-python" class="quarto-xref"><span>Section 8.4</span></a>).</p>
 </section>
 <section id="separate-code-from-markdown" class="level4" data-number="11.6.3.2">
 <h4 data-number="11.6.3.2" class="anchored" data-anchor-id="separate-code-from-markdown"><span class="header-section-number">11.6.3.2</span> Separate code from markdown</h4>
