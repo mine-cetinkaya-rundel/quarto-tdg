@@ -1,0 +1,52 @@
+// Dark theme. Used after cosmo and quarto-tpg.scss (see theme in _quarto.yml),
+// so it only needs what differs from the light theme. Contrast ratios are
+// WCAG 2 against $body-bg unless noted.
+
+/*-- scss:defaults --*/
+
+$body-bg: #1e2227;
+$body-color: #dee2e6;      // 12.3:1
+$primary: #7fb2e0;         // 7.1:1; also the link color
+$body-secondary: #a3adb8;  // 7.0:1, captions and margin content
+// Code blocks. The a11y highlight style switches to a11y-dark in this theme;
+// its lowest-contrast token (#ffa07a) is 7.3:1 on this background.
+$code-block-bg: #262a30;
+// Inline code. Quarto's default purple (#7d12ba) is 2.0:1 here.
+$code-color: #d7a6ff;      // 8.2:1, 7.4:1 on $code-block-bg, 6.9:1 on $code-bg
+// cosmo sets these for a light page (black text on #f8f9fa).
+$code-bg: #2b3036;         // inline code
+$pre-bg: $code-block-bg;
+$pre-color: $body-color;   // plain output, 11.1:1 on $code-block-bg
+
+/*-- scss:rules --*/
+
+// Colors that quarto-tpg.scss sets directly, for the light background.
+.sidebar-title {
+  color: $primary;
+}
+
+.quarto-section-identifier {
+  color: $body-secondary;
+}
+
+// The bar above a code block with a filename. Quarto's grey
+// (rgba(219,219,219,.8)) is for light backgrounds.
+.code-with-filename .code-with-filename-file {
+  background-color: #31363d;
+
+  pre {
+    color: $body-color;      // 9.4:1
+  }
+}
+
+code a:any-link {
+  text-decoration-color: #6c757d;
+}
+
+// The SVG diagrams (anatomy, caption and cross-reference diagrams) have
+// dark text on a transparent background, so give them a light page to sit on.
+img[src$=".svg"] {
+  background-color: #fff;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
