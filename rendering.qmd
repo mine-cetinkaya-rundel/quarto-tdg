@@ -165,22 +165,17 @@ Save the file with a `.qmd` extension to enable Quarto features such as preview 
 ### Core features {#core-features-positron}
 
 Positron provides several features that make Quarto authoring efficient and productive.
-Here's an overview; the subsections that follow cover each in more depth:
+Here's an overview, with pointers to where each feature is covered:
 
-- Previewing: render `.qmd` files and view the result side by side with your source, using the **Quarto: Preview** command, {{< kbd mac=Shift-Command-K win=Ctrl-Shift-K linux=Ctrl-Shift-K >}}, or the **Preview** button in the toolbar (see [Previewing and rendering other formats](#previewing-and-rendering-other-formats-positron) and [Render on Save](#render-on-save-positron)).
+- Previewing: render `.qmd` files and view the result side by side with your source, using the **Quarto: Preview** command, {{< kbd mac=Shift-Command-K win=Ctrl-Shift-K linux=Ctrl-Shift-K >}}, or the **Preview** button in the toolbar (see @sec-writing-preview-format and @sec-render-on-save-positron).
 
-- Dual editor modes: switch between source and visual editing (see [Visual editor](#visual-editor-positron)).
+- Dual editor modes: switch between source and visual editing (see @sec-visual-editor-positron).
 
-- Polyglot language support: first-class support for R and Python makes Positron an excellent choice for Quarto projects with computational cells in either language or both languages (see [Contextual assistance](#contextual-assistance-positron)).
+- Polyglot language support: first-class support for R and Python makes Positron an excellent choice for Quarto projects with computational cells in either language or both languages (see @sec-code-interactive).
 
-- Interactive code execution: insert code cells and run them individually in the Console without rendering the entire document (see [Inserting code cells](#inserting-code-cells-positron), [Running code cells](#running-code-cells-positron), and [Inline output](#inline-output-positron)).
+- Interactive code execution: insert code cells and run them individually in the Console without rendering the entire document (see @sec-code-insert-cell and @sec-code-interactive).
 
-- Code completion and diagnostics: as you type, Positron suggests valid Quarto and YAML options and flags syntax errors, helping you catch problems before you render (see [YAML intelligence](#sec-yaml-intelligence-positron)).
-
-  ::: todo
-  [MCR] A screenshot of Quarto help that appears as you type?
-  [CVW] Source: `_examples/mochi/r/mochi.qmd`, cursor in the header under `html:`, completion list open after typing `to` (shows `toc`). The same picture works for @sec-options.
-  :::
+- Code completion and diagnostics: as you type, Positron suggests valid Quarto and YAML options and flags syntax errors, helping you catch problems before you render (see @sec-options-ide-help).
 
 ### Basic workflow {#basic-workflow-positron}
 
@@ -189,7 +184,7 @@ The typical workflow for authoring Quarto documents in Positron follows these st
 1. Create or open a `.qmd` file in the Editor.
 2. Preview your document by executing the **Quarto: Preview** command to render and display the output side by side with your source (@fig-positron-preview).
 3. Iterate on your content by making edits and re-running the preview. You can optionally enable the **Render on Save** checkbox to automatically update the preview whenever you save your file.
-4. Execute code interactively by running individual code cells using the **Run Cell** button, which allows you to test your code without rendering the entire document.
+4. Execute code interactively by running individual code cells using the **Run Cell** button, which allows you to test your code without rendering the entire document (@sec-code-interactive).
 
 ![A Quarto document open in Positron's Editor, with its rendered preview alongside.](images/rendering-positron-hello-python.png){#fig-positron-preview fig-alt="Positron with a Quarto document titled 'Penguins, meet Quarto!' open on the left side and the rendered version of the document on the right side."}
 
@@ -197,7 +192,7 @@ The typical workflow for authoring Quarto documents in Positron follows these st
 [CVW] Retake from `_examples/mochi/python/mochi.qmd`, with the HTML preview showing the `fig-early` plot. Update the alt text (it says "Penguins, meet Quarto!", but the current screenshot says "Hello, Quarto").
 :::
 
-### Visual editor {#visual-editor-positron}
+### Visual editor {#sec-visual-editor-positron}
 
 Positron's visual editor is a WYSIWYM ("what you see is what you mean") interface for editing Quarto markdown without working directly in the source.
 Use the **Edit in Visual Mode** and **Edit in Source Mode** commands or {{< kbd mac=Shift-Command-F4 win=Ctrl-Shift-F4 linux=Ctrl-Shift-F4 >}} to switch between modes.
@@ -210,7 +205,7 @@ We keep the coverage brief here and highlight visual-editor features throughout 
 [CVW] Source: `_examples/mochi/r/mochi.qmd` in the visual editor, scrolled to show the cat photo, the equation, and the callout.
 :::
 
-### Editing notebooks {#editing-notebooks-positron}
+### Editing notebooks {#sec-editing-notebooks-positron}
 
 In addition to the source and visual editors for `.qmd` files, Positron includes a Notebook Editor for authoring Jupyter notebooks (`.ipynb`).
 You can render Jupyter notebooks with Quarto just like you can `.qmd` files.
@@ -251,57 +246,9 @@ quarto convert mochi.qmd
 [CVW] Source: `quarto convert _examples/mochi/python/mochi.qmd`, then open `mochi.ipynb`. The first cell is the Raw header.
 :::
 
-### Inserting code cells {#inserting-code-cells-positron}
-
-To insert a new code cell in a `.qmd` file, click the **Insert Code Cell** button in the Editor toolbar, or run the **Quarto: Insert Code Cell** command from the Command Palette.
-You can also use the keyboard shortcut {{< kbd mac=Shift-Command-I win=Ctrl-Shift-I linux=Ctrl-Shift-I >}}.
-
-Positron chooses the language for the new cell as follows:
-
-1. If the cursor is inside a code cell, the command splits that cell in two at the cursor, so both halves keep the same language.
-2. Otherwise, it uses the language of the closest code cell above the cursor, or the first cell below the cursor if there is none above.
-3. If the document has no code cells yet, it uses the language of your foreground interpreter session, for example R or Python.
-4. If none of these apply, it offers a list of languages to choose from.
-
-If you have text selected, it is placed inside the new cell.
-
-### Running code cells {#running-code-cells-positron}
-
-Positron provides a full set of commands for running R and Python cells, with output appearing in the Console.
-You can run the current cell, the next or previous cell, all cells, the cells above or below the cursor, or just the selected line(s):
-
-| Command | Shortcut |
-|---|---|
-| **Run Current Cell** | {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} |
-| **Run Selected Line(s)** | {{< kbd mac=Command-Enter win=Ctrl-Enter linux=Ctrl-Enter >}} |
-| **Run Next Cell** | {{< kbd mac=Option-Command-N win=Ctrl-Alt-N linux=Ctrl-Alt-N >}} |
-| **Run Previous Cell** | {{< kbd mac=Option-Command-P win=Ctrl-Alt-P linux=Ctrl-Alt-P >}} |
-| **Run All Cells** | {{< kbd mac=Option-Command-R win=Ctrl-Alt-R linux=Ctrl-Alt-R >}} |
-| **Run Cells Above** | {{< kbd mac=Shift-Option-Command-P win=Ctrl-Shift-Alt-P linux=Ctrl-Shift-Alt-P >}} |
-| **Run Cells Below** | {{< kbd mac=Shift-Option-Command-N win=Ctrl-Shift-Alt-N linux=Ctrl-Shift-Alt-N >}} |
-
-Completion and execution for R and Python cells are built into Positron.
-To add completion and execution for Julia, install the Julia extension.
-
-### Inline output {#inline-output-positron}
-
-By default, running a code cell sends it to the Console, as described above.
-Positron can instead display cell output *inline*, directly beneath each cell in the Editor—much like a Jupyter notebook (@fig-positron-inline-output).
-To use this feature, you must first turn on the {{< fa cog >}} [**Quarto > Inline Output: Enabled**](https://positron.posit.co/quarto-inline-output.html) setting (`quarto.inlineOutput.enabled`) in your user or workspace settings.
-
-Turning on inline output also changes the execution model.
-Rather than sharing a single Console across every document, Positron gives each `.qmd` file its own isolated R or Python session, so objects you create in the Console or in another document aren't available to it.
-
-![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/rendering-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a document header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
-
-::: todo
-[CVW] Retake from `_examples/mochi/r/mochi.qmd`, showing the inline output of the `fig-early` cell. Update the caption and alt text.
-:::
-
 ### Contextual assistance {#contextual-assistance-positron}
 
-While you edit R and Python code cells, Positron offers the same assistance you'd get in a script or the Console: completion for functions and their arguments, help tooltips as you type or hover over a function, and full documentation in the Help pane when you press F1 with the cursor in a function.
-
+For help with the R and Python code in your cells, see @sec-code-interactive.
 For assistance with the prose and math around your code, run the **Quarto: Show Assist Panel** command to open a panel in the sidebar that updates based on where your cursor is.
 It shows a preview of LaTeX math as you edit an equation (@fig-positron-assist-panel-equation), and a thumbnail preview when your cursor is on a markdown image—handy for confirming you've referenced the right file.
 
@@ -324,25 +271,7 @@ You can see the live preview of an equation, beneath its source, in @fig-positro
 [CVW] Keep the "how Quarto renders" diagram, or retake with a Mochi diagram (Sunrise → Mochi wakes → First meow → I write down the time → Alarm at 6:30)? The Mochi diagram is not in `mochi.qmd`, so it would be a separate scratch file.
 :::
 
-### Previewing and rendering other formats {#previewing-and-rendering-other-formats-positron}
-
-The **Quarto: Preview** command renders and previews your document's *default* format.
-To preview a different format, use the **Quarto: Preview Format** command (@fig-positron-preview-format), which offers a list of formats to choose from—those declared in the document plus standard options like PDF and MS Word.
-After you preview a different format, the **Quarto: Preview** command and its keyboard shortcut rebind to that format for the duration of the preview; run the **Quarto: Preview Format** command again to switch back.
-
-::: todo
-[CVW] Retake from `_examples/mochi/r/mochi.qmd`, so `html` and `typst` both show under Declared Formats. Update the caption and alt text.
-:::
-
-![The list of formats offered by the **Quarto: Preview Format** command for a document that declares `format: html`.](images/rendering-positron-preview-format.png){#fig-positron-preview-format fig-alt="Positron's quick pick for the Quarto: Preview Format command, with an empty search box above four options. Preview HTML (format: html) is listed under Declared Formats and is highlighted. Preview PDF (Typst) (format: typst), Preview PDF (LaTeX) (format: pdf), and Preview MS Word (format: docx) are listed under Other Formats."}
-
-Embedded, side-by-side preview is available for HTML- and PDF-based formats, including `revealjs` and `beamer` slides.
-For Word and other formats, Positron renders the file, but you'll open it in an external application to view the result.
-
-Because preview renders only one format at a time, use the **Quarto: Render Document** command when a document declares multiple formats and you want to produce all of them.
-This command lets you render all declared formats at once, or selectively render any declared or standard format, such as PDF or MS Word.
-
-### Render on Save {#render-on-save-positron}
+### Render on Save {#sec-render-on-save-positron}
 
 By default, Positron does not re-render your document every time you save—rendering can be slow if it involves long-running computations, and it's useful to be able to save freely without triggering a full render.
 This differs from running `quarto preview` yourself in the Terminal (see @sec-quarto-cli): the **Quarto: Preview** command starts the preview with `--no-watch-inputs`, which turns off the automatic re-render on save, so Positron can decide when to re-render based on your **Render on Save** setting.
@@ -361,7 +290,7 @@ With **Render on Save** enabled, the preview refreshes automatically each time y
 
 ::: callout-note
 Jupyter notebooks (`.ipynb`) are the exception to this default.
-Once you start a preview of a notebook with the **Quarto: Preview** command, the preview refreshes each time you save the notebook, without you having to enable **Render on Save** (see [Editing notebooks](#editing-notebooks-positron)).
+Once you start a preview of a notebook with the **Quarto: Preview** command, the preview refreshes each time you save the notebook, without you having to enable **Render on Save** (see @sec-editing-notebooks-positron).
 :::
 
 ### External preview {#external-preview-positron}
@@ -369,20 +298,6 @@ Once you start a preview of a notebook with the **Quarto: Preview** command, the
 By default, the rendered preview opens in a side-by-side panel inside Positron.
 If you'd rather preview in an external browser—or suppress the automatic preview entirely—change the {{< fa cog >}} [**Quarto > Render: Preview Type**](https://quarto.org/docs/tools/positron/index.html#external-preview) setting (`quarto.render.previewType`).
 Search for `quarto preview type` in user or workspace settings to find the setting, which offers three choices: `internal` (the default side-by-side panel), `external` (open in your default browser), and `none` (render without opening a preview).
-
-### Projects {#projects-positron}
-
-To create a project for a Quarto document or a set of related documents, run the **Quarto: Create Project** command from the Command Palette, or choose **Quarto Project** from the **File > New File...** menu.
-Positron asks you to pick a project type (**Default**, **Website**, **Blog**, **Book**, or **Manuscript**), as shown in @fig-positron-create-project, then creates the project and opens its folder.
-
-![The first step of the **Quarto: Create Project** command, where you choose a project type.](images/rendering-positron-create-project.png){#fig-positron-create-project fig-alt="Positron's quick pick titled 'Create Quarto Project (1/2)' with a search box reading 'Select project type' above five options, each with a short description: Default Project (Simple project with starter document), Website Project (Website with index and about pages), Blog Project (Blog with index/about pages and posts), Book Project (Book with chapters and bibliography), and Manuscript Project (Scientific manuscript with multiple formats). Default Project is highlighted."}
-
-### YAML intelligence {#sec-yaml-intelligence-positron}
-
-Positron provides code completion for the YAML you write in Quarto documents, covering project files, the document header, and executable cell options.
-As you type, it suggests valid keys and values, which helps you discover options and avoid typos.
-To see suggestions without typing anything, for example to browse the options available at the top level of your document header, press {{< kbd mac=Ctrl-Space win=Ctrl-Space linux=Ctrl-Space >}}.
-If your YAML is invalid, Positron also flags it when you save the document, so you can fix it before rendering.
 
 ### Additional Positron features {#additional-features-positron}
 
@@ -420,28 +335,28 @@ This opens the New Quarto Document dialog, where you can give the document a tit
 ### Core features {#core-features-rstudio}
 
 Like Positron, RStudio provides several features that make Quarto authoring efficient and productive.
-Here's an overview; the subsections that follow cover each in more depth:
+Here's an overview, with pointers to where each feature is covered:
 
-- Rendering and preview: render `.qmd` files to HTML, PDF, Word, or other formats with the **Render** button or {{< kbd mac=Shift-Command-K win=Ctrl-Shift-K linux=Ctrl-Shift-K >}} (see [Previewing and rendering other formats](#previewing-and-rendering-other-formats-rstudio) and [Render on Save](#render-on-save-rstudio)).
+- Rendering and preview: render `.qmd` files to HTML, PDF, Word, or other formats with the **Render** button or {{< kbd mac=Shift-Command-K win=Ctrl-Shift-K linux=Ctrl-Shift-K >}} (see @sec-writing-preview-format and @sec-render-on-save-rstudio).
 
-- Dual editor modes: switch between source and visual editing (see [Visual editor](#visual-editor-rstudio)).
+- Dual editor modes: switch between source and visual editing (see @sec-visual-editor-rstudio).
 
-- Interactive code execution: run individual code cells without rendering the entire document (see [Running code cells](#running-code-cells-rstudio) and [Inline output](#inline-output-rstudio)).
+- Interactive code execution: run individual code cells without rendering the entire document (see @sec-code-interactive).
 
-- Code completion and diagnostics: as you type, RStudio suggests valid Quarto and YAML options and flags errors before you render (see [YAML intelligence](#sec-yaml-intelligence-rstudio)).
+- Code completion and diagnostics: as you type, RStudio suggests valid Quarto and YAML options and flags errors before you render (see @sec-options-ide-help).
 
 ### Basic workflow {#basic-workflow-rstudio}
 
 The authoring loop in RStudio mirrors the one described for Positron above: create or open a `.qmd` file, click the **Render** button (or press {{< kbd mac=Shift-Command-K win=Ctrl-Shift-K linux=Ctrl-Shift-K >}}) to preview the output, then iterate as you edit.
-You can enable **Render on Save** so the preview refreshes automatically, and run individual code cells as you go rather than rendering the whole document each time.
+You can enable **Render on Save** so the preview refreshes automatically, and run individual code cells as you go rather than rendering the whole document each time (@sec-code-interactive).
 
 ::: callout-note
 RStudio's **Render** button actually calls `quarto preview`.
 :::
 
-### Visual editor {#visual-editor-rstudio}
+### Visual editor {#sec-visual-editor-rstudio}
 
-RStudio pioneered the visual editor that Positron later inherited, so the experience described in the [Visual editor](#visual-editor-positron) section for Positron largely carries over: a WYSIWYM interface covering tables, citations, cross-references, footnotes, divs and spans, definition lists, attributes, and raw HTML or LaTeX.
+RStudio pioneered the visual editor that Positron later inherited, so the experience described for Positron in @sec-visual-editor-positron largely carries over: a WYSIWYM interface covering tables, citations, cross-references, footnotes, divs and spans, definition lists, attributes, and raw HTML or LaTeX.
 Switch between source and visual modes with the buttons in the Editor toolbar or {{< kbd mac=Shift-Command-F4 win=Ctrl-Shift-F4 linux=Ctrl-Shift-F4 >}}.
 
 ::: todo
@@ -449,51 +364,11 @@ Switch between source and visual modes with the buttons in the Editor toolbar or
 [CVW] Source: `_examples/mochi/r/mochi.qmd`, the same view as the Positron visual editor screenshot.
 :::
 
-### Inserting code cells {#inserting-code-cells-rstudio}
-
-To insert a new code cell in a `.qmd` file, click the **Insert a new code chunk** button in the Editor toolbar, choose **Code > Insert Chunk** from the menu, or use the keyboard shortcut {{< kbd mac=Option-Command-I win=Ctrl-Alt-I linux=Ctrl-Alt-I >}}.
-The button has a dropdown that lets you pick the language of the new cell, such as R or Python, while the menu and shortcut insert a cell in the document's default language.
-
-::: todo
-[MCR] Confirm the button's label, the menu path, and the shortcut, and how RStudio picks the language for the menu and shortcut (e.g., does it follow the previous cell?). Screenshot of the button's language dropdown?
-:::
-
-### Running code cells {#running-code-cells-rstudio}
-
-As in Positron, you can execute code cells interactively rather than rendering the whole document.
-Each cell has a **Run** button in its top-right corner, and {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} runs the current cell, with additional commands to run the next cell or all cells above or below.
-
-::: todo
-[MCR] Confirm RStudio's default cell-execution shortcuts against the current keyboard shortcut reference.
-:::
-
-### Inline output {#inline-output-rstudio}
-
-Cell output can appear directly beneath each cell in the Editor instead of in the Console (see the [Inline output](#inline-output-positron) section for the equivalent Positron feature).
-Toggle between inline and console output from the gear (settings) menu in the Editor toolbar, or set a default for all documents in RStudio's global options.
-
-::: todo
-[MCR] Confirm the exact menu path and labels for the inline-vs-console output toggle in RStudio.
-:::
-
-### Contextual assistance {#contextual-assistance-rstudio}
-
-While you edit cells, RStudio offers the same kinds of assistance as Positron: completion for functions and their arguments, and function documentation in the Help pane when you press F1.
-
-### Previewing and rendering other formats {#previewing-and-rendering-other-formats-rstudio}
-
-RStudio's **Render** button renders the format declared in your document header.
-To produce a different format, change the `format` in the document header—or pick one from the dropdown next to the **Render** button—and render again.
-
-::: todo
-[MCR] Confirm the **Render** button's format dropdown behavior in the current RStudio release.
-:::
-
-### Render on Save {#render-on-save-rstudio}
+### Render on Save {#sec-render-on-save-rstudio}
 
 Like Positron, RStudio can re-render your document automatically each time you save.
 Enable the **Render on Save** checkbox in the Editor toolbar; RStudio then refreshes the preview whenever you save the file.
-RStudio doesn't support the `editor: render-on-save` document header option (see [Render on Save](#render-on-save-positron)), so use the checkbox instead.
+RStudio doesn't support the `editor: render-on-save` document header option (see @sec-render-on-save-positron), so use the checkbox instead.
 
 ### External preview {#external-preview-rstudio}
 
@@ -502,32 +377,6 @@ You can change where previews appear—for example, opening them in a separate w
 
 ::: todo
 [MCR] Confirm the preview-location options and their labels (Viewer pane, Window, etc.) in RStudio's global options.
-:::
-
-### Projects {#projects-rstudio}
-
-To create a project for a Quarto document or a set of related documents, use the **File > New Project…** menu, choose **New Directory**, and then select a project type: **Quarto Project**, **Quarto Website**, **Quarto Blog**, **Quarto Book**, or **Quarto Manuscript**.
-
-The New Project wizard also provides options to initialize a [git](https://git-scm.com/) repository and set up an [renv](https://rstudio.github.io/renv/) environment, which help make your project reproducible from the start.
-
-::: todo
-[MCR] Screenshot of the Create Quarto Project wizard?
-:::
-
-### YAML intelligence {#sec-yaml-intelligence-rstudio}
-
-RStudio provides code completion for the YAML you write in Quarto documents, covering project files, the document header, and executable cell options.
-As you type, it suggests valid keys and values, which helps you discover options and avoid typos.
-To see suggestions without typing anything, press {{< kbd Tab >}} or {{< kbd Ctrl-Space >}}.
-If your YAML is invalid, RStudio also flags it when you save the document, underlining the problem so you can fix it before rendering.
-
-::: todo
-[MCR] Screenshots of YAML completion and diagnostics?
-[CVW] Source: `_examples/mochi/r/mochi.qmd`. Completion: the same as the Positron one. Diagnostics: change `toc: true` to `toc: yes please`.
-:::
-
-::: todo
-[MCR] Confirm the default shortcuts for triggering YAML completion in Positron (Ctrl-Space on all platforms?) and RStudio (Tab or Ctrl-Space?).
 :::
 
 ### Additional RStudio features {#additional-features-rstudio}
@@ -552,7 +401,7 @@ While Positron and RStudio offer rich, integrated experiences for Quarto authori
 ### VS Code
 
 Visual Studio Code with the Quarto extension provides excellent support for authoring Quarto documents.
-This is the same extension that Positron bundles, so most of the Quarto features described in @sec-positron—preview, the visual editor, completion for YAML options, the Assist Panel, and running code cells—work the same way in VS Code.
+This is the same extension that Positron bundles, so most of the Quarto features described for Positron work the same way in VS Code: preview, the visual editor, and the Assist Panel (@sec-positron), completion for YAML options (@sec-options-ide-help), and running code cells (@sec-code-interactive).
 The main difference is language support: Positron has R and Python support built in, while in VS Code you need to install the language extensions yourself to get completion and code execution in cells (the Python and Jupyter extensions for Python, the R extension for R, or the Julia extension for Julia).
 VS Code is particularly popular among Python developers and those who work across multiple programming languages.
 
@@ -564,7 +413,7 @@ Similar to Positron and RStudio, you can preview documents with the keyboard sho
 ### JupyterLab
 
 If you're already working with Jupyter notebooks (`.ipynb` files), you can use Quarto to render them to various output formats.
-JupyterLab provides an interactive environment for working with notebooks, and the Quarto CLI can render these notebooks just as it renders `.qmd` files.
+JupyterLab provides an interactive environment for working with notebooks, and the Quarto CLI can render these notebooks just as it renders `.qmd` files (@sec-render-notebooks-python).
 
 You can also install the Quarto JupyterLab extension, which displays Quarto-specific markdown—such as callouts, divs, and Mermaid diagrams—correctly in your notebook's markdown cells, and shows the document header as a title block.
 Rendering happens through the Quarto CLI, for example by running `quarto preview notebook.ipynb` in JupyterLab's Terminal.

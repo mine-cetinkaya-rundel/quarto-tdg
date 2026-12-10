@@ -99,11 +99,30 @@ Inside a code cell, you can only include:
 - Code comments (including special comments for options, see @sec-code-cell-options)
 - Blank lines
 
-::: {.callout-tip}
-## Add a code cell using a shortcut
+## Inserting code cells {#sec-code-insert-cell}
+
+You can type a code cell by hand, but your IDE can also insert one for you.
+
+::: positron
+To insert a new code cell in a `.qmd` file, click the **Insert Code Cell** button in the Editor toolbar, or run the **Quarto: Insert Code Cell** command from the Command Palette.
+You can also use the keyboard shortcut {{< kbd mac=Shift-Command-I win=Ctrl-Shift-I linux=Ctrl-Shift-I >}}.
+
+Positron chooses the language for the new cell as follows:
+
+1. If the cursor is inside a code cell, the command splits that cell in two at the cursor, so both halves keep the same language.
+2. Otherwise, it uses the language of the closest code cell above the cursor, or the first cell below the cursor if there is none above.
+3. If the document has no code cells yet, it uses the language of your foreground interpreter session, for example R or Python.
+4. If none of these apply, it offers a list of languages to choose from.
+
+If you have text selected, it is placed inside the new cell.
+:::
+
+::: rstudio
+To insert a new code cell in a `.qmd` file, click the **Insert a new code chunk** button in the Editor toolbar, choose **Code > Insert Chunk** from the menu, or use the keyboard shortcut {{< kbd mac=Option-Command-I win=Ctrl-Alt-I linux=Ctrl-Alt-I >}}.
+The button has a dropdown that lets you pick the language of the new cell, such as R or Python, while the menu and shortcut insert a cell in the document's default language.
 
 ::: todo
-[CVW] Link back to rendering.
+[MCR] Confirm the button's label, the menu path, and the shortcut, and how RStudio picks the language for the menu and shortcut (e.g., does it follow the previous cell?). Screenshot of the button's language dropdown?
 :::
 :::
 
@@ -258,7 +277,64 @@ Inline code cannot be used directly in YAML strings, such as titles or figure ca
 For dynamic captions, use the cross-reference div syntax instead (see @sec-dynamic-captions).
 :::
 
-## Basics of execution
+## Running code interactively {#sec-code-interactive}
+
+While you write code, you'll want to check that it works without rendering the whole document.
+Your IDE can run code cells one at a time and show their results, and it helps you write the code in them.
+Code that you run this way runs in your IDE's R or Python session, not in the fresh session that Quarto starts when you render (see @sec-code-execution-basics).
+
+::: positron
+Positron provides a full set of commands for running R and Python cells, with output appearing in the Console.
+You can run the current cell, the next or previous cell, all cells, the cells above or below the cursor, or just the selected line(s):
+
+| Command | Shortcut |
+|---|---|
+| **Run Current Cell** | {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} |
+| **Run Selected Line(s)** | {{< kbd mac=Command-Enter win=Ctrl-Enter linux=Ctrl-Enter >}} |
+| **Run Next Cell** | {{< kbd mac=Option-Command-N win=Ctrl-Alt-N linux=Ctrl-Alt-N >}} |
+| **Run Previous Cell** | {{< kbd mac=Option-Command-P win=Ctrl-Alt-P linux=Ctrl-Alt-P >}} |
+| **Run All Cells** | {{< kbd mac=Option-Command-R win=Ctrl-Alt-R linux=Ctrl-Alt-R >}} |
+| **Run Cells Above** | {{< kbd mac=Shift-Option-Command-P win=Ctrl-Shift-Alt-P linux=Ctrl-Shift-Alt-P >}} |
+| **Run Cells Below** | {{< kbd mac=Shift-Option-Command-N win=Ctrl-Shift-Alt-N linux=Ctrl-Shift-Alt-N >}} |
+
+Completion and execution for R and Python cells are built into Positron.
+To add completion and execution for Julia, install the Julia extension.
+
+By default, running a code cell sends it to the Console, as described above.
+Positron can instead display cell output *inline*, directly beneath each cell in the Editor—much like a Jupyter notebook (@fig-positron-inline-output).
+To use this feature, you must first turn on the {{< fa cog >}} [**Quarto > Inline Output: Enabled**](https://positron.posit.co/quarto-inline-output.html) setting (`quarto.inlineOutput.enabled`) in your user or workspace settings.
+
+Turning on inline output also changes the execution model.
+Rather than sharing a single Console across every document, Positron gives each `.qmd` file its own isolated R or Python session, so objects you create in the Console or in another document aren't available to it.
+
+![A Quarto document in Positron with inline output turned on: the plot from the code cell appears directly beneath the cell in the Editor.](images/code-positron-inline-output.png){#fig-positron-inline-output fig-alt="Positron's Editor showing a Quarto document with a document header (title 'Inline output', format html) and an R code cell containing plot(cars). Below the cell, a status line reads '42ms' with a green check mark, and below that a scatterplot of dist against speed appears inside the Editor, with buttons to close, copy, open, and save the plot."}
+
+::: todo
+[CVW] Retake from `_examples/mochi/r/mochi.qmd`, showing the inline output of the `fig-early` cell. Update the caption and alt text.
+:::
+
+While you edit R and Python code cells, Positron offers the same assistance you'd get in a script or the Console: completion for functions and their arguments, help tooltips as you type or hover over a function, and full documentation in the Help pane when you press F1 with the cursor in a function.
+:::
+
+::: rstudio
+You can execute code cells interactively rather than rendering the whole document.
+Each cell has a **Run** button in its top-right corner, and {{< kbd mac=Shift-Command-Enter win=Ctrl-Shift-Enter linux=Ctrl-Shift-Enter >}} runs the current cell, with additional commands to run the next cell or all cells above or below.
+
+::: todo
+[MCR] Confirm RStudio's default cell-execution shortcuts against the current keyboard shortcut reference.
+:::
+
+Cell output can appear directly beneath each cell in the Editor instead of in the Console.
+Toggle between inline and console output from the gear (settings) menu in the Editor toolbar, or set a default for all documents in RStudio's global options.
+
+::: todo
+[MCR] Confirm the exact menu path and labels for the inline-vs-console output toggle in RStudio.
+:::
+
+While you edit cells, RStudio offers the same kinds of assistance as Positron: completion for functions and their arguments, and function documentation in the Help pane when you press F1.
+:::
+
+## Basics of execution {#sec-code-execution-basics}
 
 When you render a Quarto document containing code cells, Quarto executes the code and incorporates the results into your output.
 

@@ -550,9 +550,18 @@ quarto preview analysis.py
 
 This lets you keep your analysis as a plain Python script that can also be run with `python analysis.py` or interactively, cell by cell, in your editor.
 
-### Rendering Python notebooks
+### Rendering Python notebooks {#sec-render-notebooks-python}
 
-Quarto can also render Jupyter notebooks (`.ipynb` files) directly, with one important difference: by default, it doesn't run the code in a notebook.
+Quarto can also render Jupyter notebooks (`.ipynb` files) directly.
+A notebook for Quarto has the same parts as a `.qmd` file, in cells:
+
+- The document header goes in the first cell, which should be a Raw cell.
+- Markdown cells hold Quarto markdown, including features such as cross-references.
+- Code cells hold code, with code cell options at the very start of the cell, using the same `#|` comment prefix as in a `.qmd` file.
+
+For editing notebooks in Positron's Notebook Editor, see @sec-editing-notebooks-positron.
+
+There is one important difference from rendering a `.qmd` file: by default, Quarto doesn't run the code in a notebook.
 Instead, it uses the outputs already saved in the notebook, so the rendered document shows whatever results were there when you last ran it.
 To have Quarto run the code when it renders, add the `--execute` flag:
 
@@ -567,6 +576,14 @@ To make this the default for a notebook, set the option in its document header:
 execute:
   enabled: true
 ---
+```
+
+You can convert a notebook to a `.qmd` file, and back, with `quarto convert`.
+A `.qmd` file is plain text, so it is easier to version control than a notebook:
+
+```bash
+quarto convert analysis.ipynb
+quarto convert analysis.qmd
 ```
 
 ## Environment {#sec-environment-python}

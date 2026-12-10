@@ -113,3 +113,17 @@ a.quarto-docs .docs-lead {
     margin-right: 0.2em;
   }
 }
+// Logos for the positron and rstudio callouts (defined under custom-callout
+// in _quarto.yml). The extension can only use emoji or Font Awesome icons, and
+// neither logo is in Font Awesome. Quarto resolves the url relative to this
+// file; the logos are also listed under project resources in _quarto.yml.
+@each $ide in positron, rstudio {
+  // Only the callout's own header, not callouts nested inside it
+  div.callout-#{$ide} > .callout-header .callout-icon::before {
+    content: "" !important;
+    background-image: url("images/logo-#{$ide}.png") !important;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
