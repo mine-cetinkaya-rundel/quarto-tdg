@@ -382,10 +382,27 @@ The `jupyter` engine supports a smaller set of cell-level options than `knitr`.
 
 For a complete list of `jupyter` cell options, see [Code Cells: Jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html) in the Quarto documentation.
 
-## Data frame printing {#sec-df-print-python}
+## How results are displayed {#sec-df-print-python}
+
+With the `jupyter` engine, Quarto decides how a result appears in your document.
+A result can offer several versions of itself, such as HTML, markdown, an image, and plain text, and Quarto picks the one that best suits the format you're rendering to.
+That's why the same code can produce different results in different formats: a polars data frame offers HTML and plain text, so you get an HTML table in HTML output, and Quarto converts the same HTML table to a native table in `typst` and `docx` output.
+Many interactive packages offer only HTML and plain text, so outside HTML you get the plain-text version (@sec-interactive-non-html).
+
+To choose a version yourself, pass `include` or `exclude` to `display()`.
+For example, this shows the plain-text version of the data frame in every format:
+
+```{{python}}
+display(penguins, exclude=["text/html"])
+```
+
+Jupyter shows only the value of the last expression in a cell (@sec-code-cell-results-python).
+To show the value of every top-level expression instead, set `ipynb-shell-interactivity: all` in your document header.
+
+### Data frame display
 
 Quarto's `df-print` option only applies to the `knitr` engine (@sec-df-print-r).
-With the `jupyter` engine, the data frame library decides how a data frame displays: Quarto includes whatever display the library provides, picking the HTML version for HTML output and the plain-text version for other formats.
+With the `jupyter` engine, the data frame library decides what its HTML and plain-text versions look like.
 
 For polars, you control the display with `pl.Config`.
 For example, to show more rows and widen string columns throughout a document, use these settings in a code cell near the top:

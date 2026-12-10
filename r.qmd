@@ -395,7 +395,13 @@ The `knitr` engine supports a large set of cell-level options.
 
 For a complete list of `knitr` cell options, see [Code Cells: Knitr](https://quarto.org/docs/reference/cells/cells-knitr.html) in the Quarto documentation.
 
-## Data frame printing {#sec-df-print-r}
+## How results are printed {#sec-df-print-r}
+
+With the `knitr` engine, the package that created a result decides how it appears in your document.
+Each visible value a code cell produces goes to `knitr::knit_print()`, and packages can provide a method for their own objects that writes output suited to the format you're rendering to.^[knitr also has a `render` cell option that replaces `knit_print()` for a single cell. You'll rarely need it.]
+That's why the same code can produce different results in different formats: a **gt** table becomes an HTML table in HTML output and a native Typst table in `typst` output, while an htmlwidget stops the render with an error outside HTML (@sec-interactive-non-html).
+
+### Data frame printing
 
 Quarto provides the `df-print` option to control how data frames appear in your output, and it can be set at the document level in the YAML header:
 
@@ -412,6 +418,31 @@ The `default` option uses the standard S3 print method, i.e., tables appear as t
 The `tibble` option prints the table as a plain text tibble, which is equivalent to converting the resulting table with `tibble::as_tibble()`.
 The `kable` option applies `knitr::kable()` and supports various output formats, including HTML, PDF, and Word.
 In HTML documents, the `paged` option enables interactive tables with pagination.
+
+### Printing inside a loop
+
+knitr only prints values at the top level of a code cell, so inside a loop or a function you might call `print()` yourself.
+But `print()` bypasses `knit_print()`, so you don't get the output suited to your format.
+For example, `print()` on a **gt** table always produces HTML: in an HTML document you see the table's HTML source as text, unless the cell has `output: asis`, and in a `typst` document you see its CSS as text.
+
+To get the format-aware output for each item, knit a small child document for each one with `knitr::knit_child()`, and set `output: asis` so that the result is included as markdown (@sec-raw-markdown-output):
+
+````{.markdown filename="report.qmd"}
+```{{r}}
+#| output: asis
+for (sp in levels(penguins$species)) {
+  cat(knitr::knit_child(text = c(
+    paste("###", sp, "penguins"),
+    "",
+    "```{r}",
+    "penguins |> filter(species == sp) |> count(island) |> gt::gt()",
+    "```"
+  ), envir = environment(), quiet = TRUE), sep = "\n")
+}
+```
+````
+
+Each child document is knitted like a small Quarto document, so its code cell goes through `knit_print()`, and `envir = environment()` lets it use `sp` from the loop.
 
 ## Figure formats {#sec-figure-formats-r}
 

@@ -1049,7 +1049,8 @@ To include figures or tables in the generated sections, output each plot or tabl
 
 ## R
 
-`print()` each plot or table, and `cat("\n\n")` after it to separate it from the next heading:
+`print()` each plot, and `cat("\n\n")` after it to separate it from the next heading.
+For tables, `print()` doesn't give you output suited to your format; use `knitr::knit_child()` instead (@sec-df-print-r).
 
 ````{.markdown .code-overflow-wrap}
 ```{r}
@@ -1217,6 +1218,8 @@ The sections after it provide some tips for doing this.
 | A knitr error about HTML output in a non-HTML format              | An interactive widget in a `typst` or `docx` document      | @sec-interactive-non-html                            |
 | Text like `Map(...)`, or nothing at all, in `typst` or `docx`     | Jupyter falling back to the plain-text version of the output | @sec-interactive-non-html                          |
 | A figure that's too big, too small, or blurry                     | Figure size, format, or resolution                         | @sec-figure-size, @sec-figure-format                 |
+| Output that looks different in HTML than in `typst` or `docx`     | Each format gets a different version of the result         | @sec-df-print-r, @sec-df-print-python                |
+| A table's HTML or CSS shown as text when it's made in a loop (R)  | `print()` bypasses `knit_print()`                          | @sec-df-print-r                                      |
 
 : Common problems with computational output {#tbl-common-problems tbl-colwidths="[40,35,25]"}
 
@@ -1276,6 +1279,7 @@ Here are some strategies to help you isolate the source of the problem.
 Some packages are Quarto-aware (or `knitr`- or `jupyter`-aware), and will adjust their output based on the context of your document.
 Other packages aren't Quarto-aware but provide options that force a format or omit extraneous markup.
 Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available.
+In R, look for how the package's objects print in knitr, through `knit_print()` (@sec-df-print-r); in Python, look for which versions of a result the package offers (@sec-df-print-python).
 
 #### Separate code from markdown
 
