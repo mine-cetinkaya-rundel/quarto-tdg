@@ -1292,6 +1292,34 @@ format:
 
 ### Testing
 
-Before presenting, consider navigating your presentation using only the keyboard (arrow keys, Tab, Enter) to verify that all content is reachable. 
-If possible, you can use a screen reader to confirm that slide content is announced correctly and in a logical order. 
+Before presenting, run Quarto's automated accessibility checks.
+As for an HTML document (@sec-html-axe), set `output: document` under the `axe` option:
+
+```{.yaml filename="presentation.qmd"}
+---
+format:
+  revealjs:
+    axe:
+      output: document
+---
+```
+
+In a presentation, the report doesn't cover the bottom of the page.
+Instead, it is an extra slide, titled "Accessibility Report", at the end of your slides, as shown in @fig-presentations-axe.
+The checks cover every slide, not only the one on screen when the presentation loads.
+Remove the `axe` option before you present or share your slides, so your audience doesn't see the report slide.
+
+::: {#fig-presentations-axe layout-ncol="2"}
+
+![A slide with an image that has no alternative text](images/presentations-accessibility-axe-slide-1.png){#fig-presentations-axe-slide .border fig-alt="A slide titled On-time rates with a bar chart of on-time rates for five routes, all between roughly 85% and 95%, captioned On-time rate by route."}
+
+![The report slide that `axe` adds at the end](images/presentations-accessibility-axe-slide-2.png){#fig-presentations-axe-report .border fig-alt="A slide titled Accessibility Report that reads: Critical, WCAG 2.0 A (1.1.1): Ensure img elements have alternative text or a role of none or presentation. Images must have alternative text. Below that is a link reading img."}
+
+The `axe` report in a presentation: (a) the slide with the problem and (b) the report slide.
+
+:::
+
+Automated checks find only some problems (@sec-html-axe-limits), so also test your slides yourself.
+Navigate your presentation using only the keyboard (arrow keys, Tab, Enter) to verify that all content is reachable.
+If possible, use a screen reader to confirm that slide content is announced correctly and in a logical order.
 You'll also want to check that all interactive elements (e.g., links, tabs, and buttons) are focusable and have appropriate labels.
