@@ -85,7 +85,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cc715f85c37742aef90c665a2f7689fb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a63e182970c6f9bdeb04a091ece24edd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2000,7 +2000,55 @@ Figure&nbsp;14.9: Speaker view for a slide with notes
 </section>
 <section id="testing" class="level3" data-number="14.10.6">
 <h3 data-number="14.10.6" class="anchored" data-anchor-id="testing"><span class="header-section-number">14.10.6</span> Testing</h3>
-<p>Before presenting, consider navigating your presentation using only the keyboard (arrow keys, Tab, Enter) to verify that all content is reachable. If possible, you can use a screen reader to confirm that slide content is announced correctly and in a logical order. You’ll also want to check that all interactive elements (e.g., links, tabs, and buttons) are focusable and have appropriate labels.</p>
+<p>Before presenting, run Quarto’s automated accessibility checks. As for an HTML document (<a href="html.html#sec-html-axe" class="quarto-xref"><span>Section 12.15.1</span></a>), set <code>output: document</code> under the <code>axe</code> option:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>presentation.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71" data-filename="presentation.qmd"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">revealjs</span><span class="kw">:</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">axe</span><span class="kw">:</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">output</span><span class="kw">:</span><span class="at"> document</span></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In a presentation, the report doesn’t cover the bottom of the page. Instead, it is an extra slide, titled “Accessibility Report”, at the end of your slides, as shown in <a href="#fig-presentations-axe" class="quarto-xref">Figure&nbsp;<span>14.10</span></a>. The checks cover every slide, not only the one on screen when the presentation loads. Remove the <code>axe</code> option before you present or share your slides, so your audience doesn’t see the report slide.</p>
+<div id="fig-presentations-axe" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-presentations-axe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-presentations-axe" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-presentations-axe-slide" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A slide titled On-time rates with a bar chart of on-time rates for five routes, all between roughly 85% and 95%, captioned On-time rate by route.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-presentations-axe-slide-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/presentations-accessibility-axe-slide-1.png" class="border img-fluid figure-img" data-ref-parent="fig-presentations-axe" alt="A slide titled On-time rates with a bar chart of on-time rates for five routes, all between roughly 85% and 95%, captioned On-time rate by route.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-presentations-axe-slide-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) A slide with an image that has no alternative text
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-presentations-axe" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-presentations-axe-report" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A slide titled Accessibility Report that reads: Critical, WCAG 2.0 A (1.1.1): Ensure img elements have alternative text or a role of none or presentation. Images must have alternative text. Below that is a link reading img.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-presentations-axe-report-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/presentations-accessibility-axe-slide-2.png" class="border img-fluid figure-img" data-ref-parent="fig-presentations-axe" alt="A slide titled Accessibility Report that reads: Critical, WCAG 2.0 A (1.1.1): Ensure img elements have alternative text or a role of none or presentation. Images must have alternative text. Below that is a link reading img.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-presentations-axe-report-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) The report slide that <code>axe</code> adds at the end
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-presentations-axe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.10: The <code>axe</code> report in a presentation: (a) the slide with the problem and (b) the report slide.
+</figcaption>
+</figure>
+</div>
+<p>Automated checks find only some problems (<a href="html.html#sec-html-axe-limits" class="quarto-xref"><span>Section 12.15.2</span></a>), so also test your slides yourself. Navigate your presentation using only the keyboard (arrow keys, Tab, Enter) to verify that all content is reachable. If possible, use a screen reader to confirm that slide content is announced correctly and in a logical order. You’ll also want to check that all interactive elements (e.g., links, tabs, and buttons) are focusable and have appropriate labels.</p>
 
 
 </section>
