@@ -106,9 +106,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-35dfac793a4f5cffa57fc1e3ca2e7121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-9202ee24cb20491e05399aa6d372f3f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-35dfac793a4f5cffa57fc1e3ca2e7121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c4bc255d4fc7ef5043c99018b173bbcd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -934,7 +934,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <section id="sec-parameters-r" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-parameters-r"><span class="header-section-number">7.2</span> Parameters</h2>
 <p>Every example so far has summarized all the penguins at once. Suppose you want the same report for each species instead: the same table, plot, and sentences, but for Adelie, Chinstrap, and Gentoo penguins separately. You could make three copies of the document and edit each one, but then every later change has to be made three times. Parameters let you write the document once and choose which variation to produce when you render it.</p>
-<p>You can define parameters in your YAML header using the <code>params</code> key, giving each one a default value:</p>
+<p>You can define parameters in your document header using the <code>params</code> option, giving each one a default value:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Penguin Report</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
@@ -961,7 +961,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> params<span class="sc">$</span>species) <span class="sc">|&gt;</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is also possible to override parameters declared in the YAML header from the command line using the <code>-P</code> flag:</p>
+<p>It is also possible to override parameters declared in the document header from the command line using the <code>-P</code> flag:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render report.qmd <span class="at">-P</span> species:Gentoo <span class="at">-P</span> year:2009</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To keep a set of parameter values together, you can put them in a YAML file:</p>
 <div class="code-with-filename">
@@ -1012,7 +1012,7 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <li><code>include</code>: Whether to include any output at all</li>
 </ul>
 <p>Additionally, <code>fig-width</code> and <code>fig-height</code> can be set at the document level to define default figure dimensions in inches.</p>
-<p>Furthermore, the <code>knitr</code> engine has additional options that you can set at the document level using the <code>knitr</code> key. These map directly to knitr’s chunk options:</p>
+<p>Furthermore, the <code>knitr</code> engine has additional options that you can set at the document level using the <code>knitr</code> option. These map directly to knitr’s chunk options:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Document</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">knitr</span><span class="kw">:</span></span>
@@ -1068,10 +1068,10 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 </section>
 <section id="sec-df-print-r" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="sec-df-print-r"><span class="header-section-number">7.4</span> How results are printed</h2>
-<p>With the <code>knitr</code> engine, the package that created a result decides how it appears in your document. Each visible value a code cell produces goes to <code>knitr::knit_print()</code>, and packages can provide a method for their own objects that writes output suited to the format you’re rendering to.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> That’s why the same code can produce different results in different formats: a <strong>gt</strong> table becomes an HTML table in HTML output and a native Typst table in <code>typst</code> output, while an htmlwidget stops the render with an error outside HTML (<a href="computational-output.html#sec-interactive-non-html" class="quarto-xref"><span>Section 11.4.1</span></a>).</p>
+<p>With the <code>knitr</code> engine, the package that created a result decides how it appears in your document. Each visible value a code cell produces goes to <code>knitr::knit_print()</code>, and packages can provide a method for their own objects that writes output suited to the format you’re rendering to.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> That’s why the same code can produce different results in different formats: a <strong>gt</strong> table becomes an HTML table in HTML output, a LaTeX table in <code>format: pdf</code> output, and a Word table in <code>docx</code> output, while an htmlwidget stops the render with an error outside HTML (<a href="computational-output.html#sec-interactive-non-html" class="quarto-xref"><span>Section 11.4.1</span></a>).</p>
 <section id="data-frame-printing" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="data-frame-printing"><span class="header-section-number">7.4.1</span> Data frame printing</h3>
-<p>Quarto provides the <code>df-print</code> option to control how data frames appear in your output, and it can be set at the document level in the YAML header:</p>
+<p>Quarto provides the <code>df-print</code> option to control how data frames appear in your output, and it can be set at the document level in the document header:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> My Analysis</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
@@ -1174,8 +1174,8 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># HTML-specific code</span></span>
 <span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Because Quarto only sets <code>QUARTO_EXECUTE_INFO</code> while rendering, this code fails when you run it interactively: <code>Sys.getenv()</code> returns an empty string, and <code>fromJSON()</code> stops with a parse error.</p>
 <p>This provides finer-grained format details than <code>knitr::pandoc_to()</code>, such as sub-format identifiers and format options.</p>
+<p>Because Quarto only sets <code>QUARTO_EXECUTE_INFO</code> while rendering, this code fails when you run it interactively: <code>Sys.getenv()</code> returns an empty string, and <code>fromJSON()</code> stops with a parse error.</p>
 </section>
 <section id="sec-rendering-r" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="sec-rendering-r"><span class="header-section-number">7.7</span> Rendering</h2>
@@ -1287,13 +1287,14 @@ Figure&nbsp;7.1: Penguins with longer flippers tend to be heavier.
 <p>To see which R installation Quarto is currently using, run <code>quarto check</code> from the terminal:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check knitr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The output will include the detected R version and path, along with the knitr and rmarkdown package versions, e.g.:</p>
+<!-- The paths in this output are generic on purpose. If you update it from a new run of `quarto check`, replace your local paths before committing. -->
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Quarto</span> 1.11.9</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="ex">[✓]</span> Checking R installation...........OK</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>      <span class="ex">Version:</span> 4.6.2</span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>      <span class="ex">Path:</span> /Library/Frameworks/R.framework/Resources</span>
 <span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>      <span class="ex">LibPaths:</span></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>        <span class="ex">-</span> /Users/mine/Desktop/posit/quarto-tpg/renv/library/R-4.6/aarch64-apple-darwin23</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>        <span class="ex">-</span> /Users/mine/Library/Caches/org.R-project.R/R/renv/sandbox/R-4.6/aarch64-apple-darwin23/46003b10</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>        <span class="ex">-</span> /Users/sam/penguins/renv/library/R-4.6/aarch64-apple-darwin23</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>        <span class="ex">-</span> /Users/sam/Library/Caches/org.R-project.R/R/renv/sandbox/R-4.6/aarch64-apple-darwin23/a1b2c3d4</span>
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>      <span class="ex">knitr:</span> 1.51</span>
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>      <span class="ex">rmarkdown:</span> 2.31</span>
 <span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a></span>
