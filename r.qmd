@@ -8,6 +8,15 @@ When you include R code cells in your document, Quarto uses the `knitr` engine t
 The basics of code cells, including syntax and common options like `echo` and `include`, are covered in @sec-code.
 This chapter covers the features specific to R and the `knitr` engine.
 
+::: callout-tip
+## Coming from R Markdown?
+
+You can generally render an existing `.Rmd` file with Quarto without any changes.
+What knitr and R Markdown call *chunks*, Quarto calls *cells*.
+The main difference is where cell options go: instead of on the line that opens the cell, as in `{r, echo=FALSE}`, Quarto puts each option on its own `#|` line at the top of the cell (@sec-code-cell-options).
+These options are written in YAML, so `echo=FALSE` becomes `echo: false`, and an R expression as a value needs `!expr` (@sec-parameters-r).
+:::
+
 @sec-code-cell-results-r walks through the most common kinds of results R code cells produce (a single value, a data frame, and a plot), and the options you are most likely to reach for with each.
 
 You'll then see how parameters let one document produce many variations of a report (@sec-parameters-r).
