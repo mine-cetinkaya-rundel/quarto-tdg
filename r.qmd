@@ -95,7 +95,7 @@ The average penguin weighs `{{r}} round(avg_mass)` grams.
 {{< include _examples/r/_code-snippets/avg-mass.R >}}
 ```
 
-This renders as: 
+This renders as:
 
 > The average penguin weighs `{r} round(avg_mass)` grams.
 
@@ -244,7 +244,7 @@ Suppose you want the same report for each species instead: the same table, plot,
 You could make three copies of the document and edit each one, but then every later change has to be made three times.
 Parameters let you write the document once and choose which variation to produce when you render it.
 
-You can define parameters in your YAML header using the `params` key, giving each one a default value:
+You can define parameters in your document header using the `params` option, giving each one a default value:
 
 ```yaml
 ---
@@ -277,7 +277,7 @@ penguins |>
   summary()
 ```
 
-It is also possible to override parameters declared in the YAML header from the command line using the `-P` flag:
+It is also possible to override parameters declared in the document header from the command line using the `-P` flag:
 
 ```bash
 quarto render report.qmd -P species:Gentoo -P year:2009
@@ -343,7 +343,7 @@ Common document-level execution options include the following, which take `true`
 
 Additionally, `fig-width` and `fig-height` can be set at the document level to define default figure dimensions in inches.
 
-Furthermore, the `knitr` engine has additional options that you can set at the document level using the `knitr` key.
+Furthermore, the `knitr` engine has additional options that you can set at the document level using the `knitr` option.
 These map directly to knitr's chunk options:
 
 ```yaml
@@ -408,11 +408,11 @@ For a complete list of `knitr` cell options, see [Code Cells: Knitr](https://qua
 
 With the `knitr` engine, the package that created a result decides how it appears in your document.
 Each visible value a code cell produces goes to `knitr::knit_print()`, and packages can provide a method for their own objects that writes output suited to the format you're rendering to.^[knitr also has a `render` cell option that replaces `knit_print()` for a single cell. You'll rarely need it.]
-That's why the same code can produce different results in different formats: a **gt** table becomes an HTML table in HTML output and a native Typst table in `typst` output, while an htmlwidget stops the render with an error outside HTML (@sec-interactive-non-html).
+That's why the same code can produce different results in different formats: a **gt** table becomes an HTML table in HTML output, a LaTeX table in `format: pdf` output, and a Word table in `docx` output, while an htmlwidget stops the render with an error outside HTML (@sec-interactive-non-html).
 
 ### Data frame printing
 
-Quarto provides the `df-print` option to control how data frames appear in your output, and it can be set at the document level in the YAML header:
+Quarto provides the `df-print` option to control how data frames appear in your output, and it can be set at the document level in the document header:
 
 ```yaml
 ---
@@ -546,9 +546,9 @@ if (format_name == "html") {
 }
 ```
 
-Because Quarto only sets `QUARTO_EXECUTE_INFO` while rendering, this code fails when you run it interactively: `Sys.getenv()` returns an empty string, and `fromJSON()` stops with a parse error.
-
 This provides finer-grained format details than `knitr::pandoc_to()`, such as sub-format identifiers and format options.
+
+Because Quarto only sets `QUARTO_EXECUTE_INFO` while rendering, this code fails when you run it interactively: `Sys.getenv()` returns an empty string, and `fromJSON()` stops with a parse error.
 
 ## Rendering {#sec-rendering-r}
 
@@ -688,14 +688,16 @@ quarto check knitr
 
 The output will include the detected R version and path, along with the knitr and rmarkdown package versions, e.g.:
 
+<!-- The paths in this output are generic on purpose. If you update it from a new run of `quarto check`, replace your local paths before committing. -->
+
 ```bash
 Quarto 1.11.9
 [✓] Checking R installation...........OK
       Version: 4.6.2
       Path: /Library/Frameworks/R.framework/Resources
       LibPaths:
-        - /Users/mine/Desktop/posit/quarto-tpg/renv/library/R-4.6/aarch64-apple-darwin23
-        - /Users/mine/Library/Caches/org.R-project.R/R/renv/sandbox/R-4.6/aarch64-apple-darwin23/46003b10
+        - /Users/sam/penguins/renv/library/R-4.6/aarch64-apple-darwin23
+        - /Users/sam/Library/Caches/org.R-project.R/R/renv/sandbox/R-4.6/aarch64-apple-darwin23/a1b2c3d4
       knitr: 1.51
       rmarkdown: 2.31
 

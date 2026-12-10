@@ -30,6 +30,14 @@ Let's add a code cell to import them first:
 {{< include _examples/python/_code-snippets/setup.py >}}
 ```
 
+```{python}
+#| include: false
+# Not shown in the book: print warnings without the file path, so the
+# rendered output doesn't contain local paths from the machine that built it.
+import warnings
+warnings.formatwarning = lambda message, category, *args, **kwargs: f"{category.__name__}: {message}\n"
+```
+
 `load_penguins()` returns a pandas data frame, so `pl.from_pandas()` converts it to a polars data frame.
 
 When you render, Quarto runs this code in a fresh Jupyter kernel.
@@ -147,7 +155,7 @@ By default, a data frame displays as it would in a Jupyter notebook:
 :::
 
 Polars shows the shape of the data frame, the type of each column, and the first and last five rows as an HTML table.
-In formats that can't display HTML, such as PDF, you get a plain-text version of the same table instead.
+In other formats, such as PDF or Word, Quarto converts the same HTML table into a native table for that format.
 @sec-df-print-python shows how to change this display, for example to show more rows.
 
 When a table is part of what you're reporting, rather than a quick look at the data, you will want to build it explicitly.
@@ -230,7 +238,7 @@ Suppose you want the same report for each species instead: the same table, plot,
 You could make three copies of the document and edit each one, but then every later change has to be made three times.
 Parameters let you write the document once and choose which variation to produce when you render it.
 
-With the `jupyter` engine, you define parameters in a code cell by assigning each parameter a default value, and adding the `parameters` tag to the code cell:
+With the `jupyter` engine, you define parameters in a code cell by assigning each parameter a default value and adding the `parameters` tag to the code cell:
 
 ```{{python}}
 #| tags: [parameters]
@@ -604,7 +612,7 @@ quarto render analysis.ipynb --execute
 
 To make this the default for a notebook, set the option in its document header:
 
-```{.markdown filename="notebook.ipynb"}
+```{.markdown filename="analysis.ipynb"}
 ---
 execute:
   enabled: true
@@ -658,11 +666,13 @@ quarto check jupyter
 
 The output will include the detected Python version and path, along with the Jupyter version and the available kernels, e.g.:
 
+<!-- The paths in this output are generic on purpose. If you update it from a new run of `quarto check`, replace your local paths before committing. -->
+
 ```bash
 Quarto 1.11.9
 [✓] Checking Python 3 installation....OK
       Version: 3.14.3
-      Path: /Users/mine/Desktop/posit/quarto-tpg/.venv/bin/python3
+      Path: /Users/sam/penguins/.venv/bin/python3
       Jupyter: 5.9.1
       Kernels: python3
 
@@ -708,6 +718,8 @@ quarto check jupyter --log-level debug
 
 The output lists the Python executables Quarto tries in order, identifies the one it finds, and names the kernel it prefers (the output below is trimmed):
 
+<!-- The paths in this output are generic on purpose. If you update it from a new run of `quarto check`, replace your local paths before committing. -->
+
 ```bash
 Quarto version: 1.11.9
 Quarto 1.11.9
@@ -717,9 +729,9 @@ Looking for Jupyter capabilities from conda 'python' binary
 [execProcess] Success: true, code: 0
 [execProcess] python3 /Applications/quarto/share/capabilities/jupyter.py
 [execProcess] Success: true, code: 0
-Python found at '/Users/mine/Desktop/posit/quarto-tpg/.venv/bin/python3'
+Python found at '/Users/sam/penguins/.venv/bin/python3'
 ...
-Preferring a venv-based python kernel at /Users/mine/Desktop/posit/quarto-tpg/.venv/share/jupyter/kernels/python3
+Preferring a venv-based python kernel at /Users/sam/penguins/.venv/share/jupyter/kernels/python3
 ```
 
 This is the quickest way to tell whether a stale `QUARTO_PYTHON` or an unexpected `PATH` is redirecting Quarto to a Python installation you didn't intend.
@@ -737,7 +749,6 @@ When a project calls for more than one language, you have several options, depen
   Each language can then read the other's objects directly, as described in @sec-multiple-languages-r.
   Use this when one step of your analysis is easier in one language and the next step is easier in the other, for example fitting a model in Python and then plotting its predictions with ggplot2.
 
-
 - **Python and Observable JS.**
   `{ojs}` cells aren't run by an engine at all: Quarto passes them through to the HTML output, and they run in the reader's browser.
   They therefore work alongside Python cells in a document that uses the `jupyter` engine.
@@ -749,7 +760,7 @@ When a project calls for more than one language, you have several options, depen
   The `jupyter` engine isn't limited to Python.
   If you install an R kernel, such as [IRkernel](https://irkernel.github.io/), and set `jupyter: ir` in your document header, your `{r}` cells run through the `jupyter` engine instead of `knitr`.
   Use this if you prefer working in Jupyter notebooks and want the same tools and workflow for R as for Python.
-  However note that you lose `knitr`-specific features, like `df-print` and graphics devices.
+  However, note that you lose `knitr`-specific features, like `df-print` and graphics devices.
 
 - **Different languages in different documents.**
   Within a project, each document chooses its own engine, so one file can use `knitr` and R while another uses `jupyter` and Python.
